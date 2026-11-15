@@ -60,6 +60,28 @@ SCORE_WEIGHTS = {
 ATR_STOP_MULTIPLIER = 1.5    # ضریب استاپ لاس بر اساس ATR
 ATR_TARGET_MULTIPLIER = 3.0  # ضریب هدف سود (Risk/Reward = 1:2)
 
+# ============ لیست سیاه استیبل‌کوین‌ها و توکن‌های هم‌ارز ============
+# این توکن‌ها قیمت ثابتی دارند یا قیمت آن‌ها با دارایی پایه هماهنگ است
+# و برای معامله لانگ/شورت مناسب نیستند
+STABLECOINS_BLACKLIST = {
+    # استیبل‌کوین‌های USD
+    'USDT', 'USDC', 'BUSD', 'DAI', 'TUSD', 'USDP', 'FDUSD', 'USDD',
+    'USDE', 'USD1', 'RLUSD', 'PYUSD', 'GUSD', 'PAX', 'SUSD', 'USDS',
+    'FRAX', 'LUSD', 'SUSDE', 'USD0', 'USDY', 'USTC', 'CUSD', 'BSCUSD',
+    'USDX', 'XUSD', 'DOLA', 'ZUSD', 'USDK', 'MIM', 'ALUSD', 'LUSD',
+    'EURS', 'EURT', 'AEUR', 'GBPT', 'XEUR', 'TRYB', 'BIDR', 'IDRT',
+    # توکن‌های استیبل مالی
+    'STUSD', 'USDJ', 'HUSD', 'USDV', 'USDF', 'RUSD', 'USDO',
+    # توکن‌های اهرمی/پایدار (Yield Bearing)
+    'SUSDS', 'USDS', 'PAXG', 'XAUT',  # XAUT و PAXG هم به طلا متصلند
+    # توکن‌های استیک شده که با دارایی پایه هماهنگند (اختیاری)
+    'STETH', 'BBSOL', 'CBETH', 'WBETH', 'RETH', 'STBTC', 'WBTC',
+}
+
+# ============ تنظیمات تلگرام (اختیاری - برای ارسال خودکار) ============
+TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '')
+TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID', '')  # chat_id یا channel username
+
 # ============ مسیر خروجی ============
 OUTPUT_DIR = '/home/z/my-project/download/crypto_scanner/output'
 OUTPUT_FILE = 'crypto_signals_{timestamp}.xlsx'

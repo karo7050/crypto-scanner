@@ -111,6 +111,11 @@ class DataFetcher:
             logger.warning("هیچ کوینی شرط مارکت کپ را نداشت. استفاده از همه کوین‌های پرحجم.")
             filtered = coins
 
+        # فیلتر استیبل‌کوین‌ها و توکن‌های هم‌ارز
+        before_stable_filter = len(filtered)
+        filtered = [c for c in filtered if c.get('symbol', '').upper() not in config.STABLECOINS_BLACKLIST]
+        logger.info(f"حذف استیبل‌کوین‌ها: {before_stable_filter - len(filtered)} مورد حذف شد، {len(filtered)} مورد باقی ماند")
+
         # تطبیق با سیمبل‌های صرافی (USDT pairs)
         # symbols می‌تواند dict یا list باشد بسته به نسخه ccxt
         symbols_obj = self.exchange.symbols
@@ -143,6 +148,7 @@ class DataFetcher:
         """
         Fallback: استفاده از پرحجم‌ترین کوین‌های صرافی به جای CoinGecko
         در حالت fallback، مارکت کپ دقیق در دسترس نیست، پس از volume استفاده می‌کنیم
+        استیبل‌کوین‌ها حذف می‌شوند
         """
         try:
             tickers = self.exchange.fetch_tickers()
@@ -151,8 +157,8 @@ class DataFetcher:
             for symbol, t in tickers.items():
                 if symbol.endswith('/USDT') and t.get('quoteVolume', 0) > 0:
                     base = symbol.replace('/USDT', '')
-                    # نادیده گرفتن استیبل‌کوین‌ها
-                    if base in ['USDC', 'USDT', 'BUSD', 'DAI', 'TUSD', 'USDP', 'FDUSD']:
+                    # حذف استیبل‌کوین‌ها و توکن‌های هم‌ارز با استفاده از لیست سیاه
+                    if base in config.STABLECOINS_BLACKLIST:
                         continue
                     usdt_tickers.append({
                         'symbol': base,
@@ -166,7 +172,7 @@ class DataFetcher:
 
             # مرتب‌سازی بر اساس حجم نقدی نزولی
             usdt_tickers.sort(key=lambda x: x['total_volume'], reverse=True)
-            logger.info(f"fallback: {len(usdt_tickers)} کوین USDT از صرافی")
+            logger.info(f"fallback: {len(usdt_tickers)} کوین USDT از صرافی (بعد از حذف استیبل‌کوین‌ها)")
             return usdt_tickers
         except Exception as e:
             logger.error(f"خطا در fallback: {e}")
