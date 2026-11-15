@@ -32,6 +32,7 @@ from multi_tf import MultiTimeframeAnalyzer
 from signal_engine import SignalEngine
 from entry_exit import EntryExitCalculator
 from report import ReportGenerator
+from pdf_report import generate_pdf
 
 logging.basicConfig(
     level=logging.INFO,
@@ -208,6 +209,15 @@ def main():
 
     filepath = ReportGenerator.generate(top_signals_final, all_scored, scan_summary)
 
+    # تولید گزارش PDF
+    logger.info("تولید گزارش PDF...")
+    try:
+        pdf_filepath = generate_pdf(top_signals_final, all_scored, scan_summary)
+        logger.info(f"فایل PDF تولید شد: {pdf_filepath}")
+    except Exception as e:
+        logger.warning(f"خطا در تولید PDF: {e}")
+        pdf_filepath = None
+
     # ============ چاپ خلاصه ============
     print()
     print("=" * 70)
@@ -234,7 +244,9 @@ def main():
 
     print()
     print("=" * 70)
-    print(f"فایل خروجی: {filepath}")
+    print(f"فایل Excel: {filepath}")
+    if pdf_filepath:
+        print(f"فایل PDF:   {pdf_filepath}")
     print("=" * 70)
 
     return filepath
