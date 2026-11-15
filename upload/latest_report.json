@@ -1,0 +1,4791 @@
+{
+  "version": "0.10.5",
+  "generated_at_utc": "2026-11-15T14:09:29.137199+00:00",
+  "main_universe_policy": "Top 20 CoinGecko assets by market-cap rank, minimum market cap $25,000,000, and an OPEN Bitunix USDT perpetual pair are all required. Meme tokens outside these conditions remain only in the independent DEX meme scanner.",
+  "purpose": "Directional market screening for manual LONG/SHORT technical review; not trade execution or signals",
+  "exchange_policy": "Bitunix USDT futures is the primary source for closed 15m/1h/4h candles; free public Binance USD-M and Bybit USDT linear perpetual klines are explicitly labelled per-timeframe fallbacks. Coinalyze is used for OI/funding only; Coinalyze OHLCV is disabled after repeated 429/read failures. CoinGecko is primary universe; LiveCoinWatch optional cross-check.",
+  "provider_status": {
+    "CoinGecko": "connected",
+    "LiveCoinWatch": "connected",
+    "Coinalyze": "connected",
+    "Coinalyze_OHLCV": "disabled_unreliable_quota",
+    "Bitunix_Futures_Klines": "connected",
+    "News_RSS": "partial",
+    "DEX_Screener": "connected"
+  },
+  "provider_notes": {
+    "Coinalyze": "5763 contracts scanned; mapped 10 assets to preferred stable-margined perpetuals; OI and funding fetched",
+    "Coinalyze_exchanges": 28,
+    "Coinalyze_OHLCV": "Disabled as candle provider after repeated HTTP 429/IncompleteRead; not used for technical candles.",
+    "Bitunix_Futures_Klines": "mapped 13/16 Bitunix USDT perpetuals; complete 3-TF coverage 13/13; public fallbacks used: 0; required candles/TF: 22; fallback candle sources are explicitly labelled per timeframe",
+    "Main_Universe_Filter": "CoinGecko top 20 by market-cap rank; minimum market cap $25,000,000; Bitunix OPEN USDT perpetual required; 13/16 eligible",
+    "LiveCoinWatch": "Optional cross-check only; a timeout does not stop the scan.",
+    "News_RSS": {
+      "CoinDesk": "connected",
+      "Cointelegraph": "connected",
+      "The Block": "connected",
+      "Decrypt": "connected",
+      "CryptoSlate": "failed",
+      "Google News": "connected"
+    }
+  },
+  "provider_errors": [
+    "News RSS: CryptoSlate: 403 Client Error: Forbidden for url: https://cryptoslate.com/feed/"
+  ],
+  "universe_candidates": 16,
+  "selected_count": 13,
+  "meme_discovery": {
+    "discovered_tokens": 58,
+    "pairs_returned": 56,
+    "qualified_tokens": 3,
+    "min_liquidity_usd": 100000.0,
+    "errors": []
+  },
+  "meme_discovery_policy": "All chains exposed by DEX Screener latest profile/boost discovery; minimum pool liquidity $100,000; no token-age limit. This is not an exhaustive scan of every DEX token.",
+  "long_count": 0,
+  "short_count": 0,
+  "neutral_or_insufficient_count": 12,
+  "early_opportunities_count": 1,
+  "accumulation_count": 3,
+  "liquidity_policy": "CoinGecko 24h aggregate volume and volume/market-cap ratio are screening proxies only. This build does not claim spot-only volume, futures-only volume, order-book depth, or bid-ask spread. Missing values remain N/A. Directional scores require technical candle evidence; headline keyword classification is preliminary and must be reviewed. News titles/links only are stored, not full article text. Funding unit/interval is not annualized or used as directional proof.",
+  "news_articles_fetched": 195,
+  "news_feed_status": {
+    "CoinDesk": "connected",
+    "Cointelegraph": "connected",
+    "The Block": "connected",
+    "Decrypt": "connected",
+    "CryptoSlate": "failed",
+    "Google News": "connected"
+  },
+  "top_priority_picks": [],
+  "top_priority_picks_count": 0,
+  "priority_pick_method": "Strict 4h/1h directional alignment plus 15m closed-candle breakout/breakdown; 15m prior-20-candle range edge as stop reference; mechanical 1R/2R/3R targets; manual retest and live-liquidity verification required. No forced picks.",
+  "long_watchlist": [],
+  "short_watchlist": [],
+  "early_opportunities": [
+    {
+      "coin_name": "Ethereum",
+      "symbol": "ETH",
+      "coingecko_id": "ethereum",
+      "market_cap_rank": 2,
+      "price_usd": 1821.33,
+      "market_cap_usd": 222605353911,
+      "fully_diluted_valuation_usd": 222605353911,
+      "volume_24h_usd": 21853454525,
+      "volume_to_market_cap_pct": 9.8171,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 122221530.60130492,
+      "total_supply": 122221530.60130492,
+      "max_supply": null,
+      "ath_usd": 4946.05,
+      "ath_change_pct": -63.1761,
+      "price_change_24h_pct": -2.8024,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "ETHUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 1375418180.5149,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.001243,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "CoinDesk",
+          "title": "Ethereum scaling project MegaETH slashes staff by 20% as it pursues AI business",
+          "url": "https://www.coindesk.com/business/2026/11/14/ethereum-scaling-project-megaeth-slashes-staff-by-20-as-it-pursues-ai-business",
+          "published_at": "Sat, 14 Nov 2026 16:33:23 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Ethereum treasury firm BTCS sold ether at a loss to keep $64 million Aave loan healthy",
+          "url": "https://www.coindesk.com/markets/2026/11/13/ethereum-treasury-firm-btcs-sold-ether-at-a-loss-to-keep-usd64-million-aave-loan-healthy",
+          "published_at": "Fri, 13 Nov 2026 07:05:29 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "MegaETH parent cuts 20% of staff amid restructuring, AI push",
+          "url": "https://cointelegraph.com/news/megaeth-parent-cuts-20-percent-staff-ai-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "published_at": "Sat, 14 Nov 2026 08:12:30 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "The Block",
+          "title": "MEGA cuts 20% of workforce as former MegaETH Foundation restructures",
+          "url": "https://www.theblock.co/news/business/2026-11-13-megaeth-mega-layoffs-20-percent-restructuring-440206",
+          "published_at": "Fri, 13 Nov 2026 19:26:53 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "The Block",
+          "title": "Ethereum and Layer 1s Explained",
+          "url": "https://www.theblock.co/learn/campus/ethereum-and-layer-1s-explained-435883",
+          "published_at": "Fri, 13 Nov 2026 14:12:23 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Peter Schiff Warns Of ‘A Black Monday’ For BitMine And Ethereum ETFs If ETH Loses Key Support - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZ1UzV2hkbjRfQTB6ZjFIU3ZxV2hxN1B5MGZnSy1PeGxlSEdiekNhTWpYTzBmRmk4OE1qVFNZSS1jdVBQUW5aWWlDX2dfQlBXcDRTdmwyY09lZmU5Z19UTm1jX1hRLTNIT28zSkZ3WGZuVGtKTkE1VTNqaUVRWnBvdDh1R1lOTXo1TV80bFVwU1EyczdUTldhMS1YWGs?oc=5",
+          "published_at": "Sun, 15 Nov 2026 10:26:05 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum scaling project MegaETH slashes staff by 20% as it pursues AI business - CoinDesk",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeVUzWkdWN3k3TlAycEdwT21HZmgwNUh2Sms2YzMzS2Qzc3BKV1FqNENqLWJLdGlXU1NhYkhlbXg2TjlicUxVel9PME1kSW8tRVJuMEVoNm5TUnpNVjVLb0thMHBoVTlVVTNxSnowc1JsMGVmd25Nem5uLUtGcFo1dzZUTzV5ZEZLd3pkc251Mmg4MEE4TmViRkdCOEEzRml5bGQzaU4wRzVsUFFpdjBiSkdjOVJJZ0ZWZ3NOR0l0NUw?oc=5",
+          "published_at": "Sat, 14 Nov 2026 16:33:23 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "🚨 Bitcoin and Ethereum are BOUNCING BACK HARD! - Moomoo",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZVcwZ3o5bDBReno5RURiUDd5MERZX01Wem01UGZsZjZyX0hCZkFpOE8ycE9KbjdSdEo1MlVCbm5YQzNfOU9tQTh3dVZETHdLakgtUkhaSW5DZDBPU0NGTFZ6Tk0xc3UwNWMzbXhVU18tODRpWVV0TGpxQWpCVy1xSEhzZ1ltMUYyQlJaZV9OdzUtOGI3NXhveHd1TVhINUx3NjJKWjdzdzdhZXp2eHU1LQ?oc=5",
+          "published_at": "Sun, 15 Nov 2026 09:17:52 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum Flashes Death Cross as ETF Outflows Surge, Futures Open Interest Dives - Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRXJfZUgxeXcwejNwdUJLRFBMc2xsOC1oUkFoVFREY19CZC1KaHRXRUtsQm1SVXJEd2RhNzEyVTBCcUx2WTR1LWtXcmx3TjBzNlltdkNQV3owNE5GMGdUQTEwUXVvaEhxREo3QlZrY2pZNXp5S2FUT1FpQ0NNX0l1RnVfbUNwWnI1LW5IbDlDbU5TeV9oeDNrQmJOZHo2QnpHNEZNMFR3UUtLNkh4bF9JZkJCRHR2dEJBbUtWV1lwdHI1d1U?oc=5",
+          "published_at": "Sat, 14 Nov 2026 19:30:05 GMT",
+          "news_direction": "negative",
+          "keyword_signal": "negative"
+        },
+        {
+          "source": "Google News",
+          "title": "Almost $1.5 Billion Withdrawn From Bitcoin and Ethereum ETFs in a Single Week - CryptoPotato",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYnpxd28tUFcwYVo2ZU5wUGwyVkc0R0Via3hzTmtlS1ZUaDA1V09haHhESFBkV0RPajZVbW5jSUU0Q1J1MjRqSU5LWTBKYnEyRm1FYkhGSW1uMXUxaXFKRVh3b2RMMENMVUJPYjdRMHkwRkhFYjYwTHJEeFBrSGhMeERsak9pU3NPVjhxM2JhZnFUN216Z1dvNHNDY3BOSXRlTHhOZg?oc=5",
+          "published_at": "Sun, 15 Nov 2026 12:52:00 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum Tumbles As Rising Fed Rate Hike Odds Trigger Crypto Selloff - MarketForces Africa",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOM1hiLS15amtGVVYtdUpRTDZtZjFqM0dNNkFhN1otMHlBUFJFMUNfNlZZdXdCaXRBY3BiTFVCaEM0SUowdlZtYVVHNXBMdXp1X0ExV2NvWXZkdDdwdnA5cndNWlRYOGR1T2U5UHlSN0l5VVZ4Ti1zSlNpWWZlWXZJTW9EY3VXZXJWTGFITDF1a1VGalp4dHhiWkRtQQ?oc=5",
+          "published_at": "Sun, 15 Nov 2026 10:51:07 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum treasury firm BTCS sold ether at a loss to keep $64 million Aave loan healthy - CoinDesk",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRHFhRk1sNXA0eVBZTHM2TXZRNXNPbl9DS1l2QmE4UGVSM2tEN2Z6RUJWa2JVVW4ta1BaSkpxVHpxMWZoejZtRl85WEY5b1JlZzFid3R0bUVvSHJmQUhxeDM2cXdCOGd1c1RWek8tUnRfZGQyeGF0cHpUMlM3dWhlSkVESWpWa1hsYXVTbVk4bk5uWExBc21jbFF0SzVtWHB4R2FXNUNNTkpVZ01iRVFMWm11cndISGhzSVNfSnRGQlRadERic2U1ZGpKcE0?oc=5",
+          "published_at": "Fri, 13 Nov 2026 07:05:29 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum Price Analysis: Can ETH Bounce Back Before $1.5K Comes Into Play? - CryptoPotato",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxORlhtdXBFQzk5YVJNUjRjX2VHdkVjaDlHZTgxMmNFckxwUl9VVFcxNWpObHdwWXBLY0hQT3Q1a3dXRU9SZWpzbllLVC1UX3pEV0pQTklCcS1IU3FFQWxuRGxUWEZESUhtUkVtVzhWaXkzTm4tWjhjaFhyWld2ZWd1dUtkMDBhdTZJR2o1T0RvMDJQMlpOUk0yUDhxRGRydw?oc=5",
+          "published_at": "Sun, 15 Nov 2026 11:40:00 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum reserves on Binance hit five-year low as ETH price falls - Crypto News",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9HWWFBTFN6VV9xcFpTMWE4TlZNV2RxNm1ZalJwSUFlNm13UzJzSTdzYldGelFOSHhucDJWZzF0MElKc2xkSTZHSVpoX2w2Yy1laC1CRnoxdU5fVlVUUm5Tb3c0cS1KaHJZTEFUWFo3RGp6Sl9rTFE?oc=5",
+          "published_at": "Sun, 15 Nov 2026 10:12:12 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 14,
+      "lcw_market_cap_usd": 223141241705,
+      "lcw_volume_24h_usd": 24118824748,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1844.12,
+          "range_low": 1797.01,
+          "last_close": 1829.83,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1857.55,
+          "range_low": 1710.3,
+          "last_close": 1829.83,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 2065.61,
+          "range_low": 1710.3,
+          "last_close": 1822.77,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 16,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative",
+        "1 negative headline(s) matched"
+      ],
+      "directional_status": "MIXED_OR_EARLY",
+      "screening_status": "MIXED_OR_EARLY"
+    }
+  ],
+  "accumulation_watchlist": [
+    {
+      "coin_name": "Big Guy",
+      "symbol": "BIG",
+      "chain_id": "solana",
+      "token_address": "34DXEU2ttEtBSb1TqGJm7izgvYTTkqKcCoiNWdPDpump",
+      "pair_address": "5TecgcpFLdBnJvBrpjvk32UAYABPRA1HgeFPEUjQQkYK",
+      "dex_name": "pumpswap",
+      "pair_url": "https://dexscreener.com/solana/5tecgcpfldbnjvbrpjvk32uayabpra1hgefpeujqqkyk",
+      "quote_symbol": "TTWO",
+      "price_usd": 0.001376,
+      "liquidity_usd": 108036.49,
+      "volume_24h_usd": 51740.12,
+      "volume_6h_usd": 14168.33,
+      "volume_1h_usd": 5711.98,
+      "buys_24h": 24480.0,
+      "sells_24h": 23831.0,
+      "buys_1h": 1062.0,
+      "sells_1h": 997.0,
+      "price_change_24h_pct": 14.76,
+      "price_change_1h_pct": 7.03,
+      "pair_created_at_ms": 1794154309000,
+      "fdv_usd": 1306935.0,
+      "market_cap_usd": 1306935.0,
+      "dex_data_source": "DEX Screener",
+      "buy_transaction_share_24h_pct": 50.67,
+      "volume_to_liquidity_24h": 0.479,
+      "accumulation_score": 45,
+      "accumulation_reasons": [
+        "pool liquidity meets $100k minimum",
+        "24h turnover is active relative to pool liquidity",
+        "latest-hour volume exceeds preceding 5h hourly average"
+      ],
+      "accumulation_data_gaps": [],
+      "accumulation_status": "ACCUMULATION_CANDIDATE",
+      "accumulation_method_note": "DEX pool heuristic using liquidity, transaction-count buy/sell balance, turnover and price compression; not wallet-level proof and not trade-size-weighted CVD."
+    },
+    {
+      "coin_name": "Macca the Gator",
+      "symbol": "MACCA",
+      "chain_id": "ethereum",
+      "token_address": "0x37f5dAd784304aC1911B95046134c1B74e4D72A9",
+      "pair_address": "0xc8348da228ba2b0940f2e569a15270927ee05307e0bcf65e19702c3cbede270a",
+      "dex_name": "uniswap",
+      "pair_url": "https://dexscreener.com/ethereum/0xc8348da228ba2b0940f2e569a15270927ee05307e0bcf65e19702c3cbede270a",
+      "quote_symbol": "ETH",
+      "price_usd": 0.01045,
+      "liquidity_usd": 274324.26,
+      "volume_24h_usd": 2532664.55,
+      "volume_6h_usd": 364872.18,
+      "volume_1h_usd": 131424.68,
+      "buys_24h": 1759.0,
+      "sells_24h": 546.0,
+      "buys_1h": 132.0,
+      "sells_1h": 39.0,
+      "price_change_24h_pct": 1260.0,
+      "price_change_1h_pct": 33.45,
+      "pair_created_at_ms": 1794662651000,
+      "fdv_usd": 10458458.0,
+      "market_cap_usd": 10458458.0,
+      "dex_data_source": "DEX Screener",
+      "buy_transaction_share_24h_pct": 76.31,
+      "volume_to_liquidity_24h": 9.232,
+      "accumulation_score": 42,
+      "accumulation_reasons": [
+        "pool liquidity meets $100k minimum",
+        "buy transaction count exceeds sell count materially",
+        "extreme turnover may indicate volatility/wash activity",
+        "price already expanded; not a quiet accumulation profile",
+        "latest-hour volume exceeds preceding 5h hourly average"
+      ],
+      "accumulation_data_gaps": [],
+      "accumulation_status": "WATCH_EARLY",
+      "accumulation_method_note": "DEX pool heuristic using liquidity, transaction-count buy/sell balance, turnover and price compression; not wallet-level proof and not trade-size-weighted CVD."
+    },
+    {
+      "coin_name": "Hypurr",
+      "symbol": "PURR",
+      "chain_id": "solana",
+      "token_address": "8RNUw4N655VSrZKuhGdywhbSMDTrheguFPfxbpE2NZHQ",
+      "pair_address": "Ad7pbBvVRNofo96WR6eHwmU2o4naZ6Lao1J98hW8a1TQ",
+      "dex_name": "raydium",
+      "pair_url": "https://dexscreener.com/solana/ad7pbbvvrnofo96wr6ehwmu2o4naz6lao1j98hw8a1tq",
+      "quote_symbol": "HYPE",
+      "price_usd": 0.002013,
+      "liquidity_usd": 186059.68,
+      "volume_24h_usd": 66520.5,
+      "volume_6h_usd": 16899.84,
+      "volume_1h_usd": 1845.36,
+      "buys_24h": 373.0,
+      "sells_24h": 341.0,
+      "buys_1h": 17.0,
+      "sells_1h": 20.0,
+      "price_change_24h_pct": 33.45,
+      "price_change_1h_pct": -2.76,
+      "pair_created_at_ms": 1787188020000,
+      "fdv_usd": 2013844.0,
+      "market_cap_usd": 2013844.0,
+      "dex_data_source": "DEX Screener",
+      "buy_transaction_share_24h_pct": 52.24,
+      "volume_to_liquidity_24h": 0.358,
+      "accumulation_score": 37,
+      "accumulation_reasons": [
+        "pool liquidity meets $100k minimum",
+        "buy transaction count slightly exceeds sell count",
+        "24h turnover is active relative to pool liquidity",
+        "price already expanded; not a quiet accumulation profile"
+      ],
+      "accumulation_data_gaps": [],
+      "accumulation_status": "WATCH_EARLY",
+      "accumulation_method_note": "DEX pool heuristic using liquidity, transaction-count buy/sell balance, turnover and price compression; not wallet-level proof and not trade-size-weighted CVD."
+    }
+  ],
+  "meme_watchlist": [
+    {
+      "coin_name": "Big Guy",
+      "symbol": "BIG",
+      "chain_id": "solana",
+      "token_address": "34DXEU2ttEtBSb1TqGJm7izgvYTTkqKcCoiNWdPDpump",
+      "pair_address": "5TecgcpFLdBnJvBrpjvk32UAYABPRA1HgeFPEUjQQkYK",
+      "dex_name": "pumpswap",
+      "pair_url": "https://dexscreener.com/solana/5tecgcpfldbnjvbrpjvk32uayabpra1hgefpeujqqkyk",
+      "quote_symbol": "TTWO",
+      "price_usd": 0.001376,
+      "liquidity_usd": 108036.49,
+      "volume_24h_usd": 51740.12,
+      "volume_6h_usd": 14168.33,
+      "volume_1h_usd": 5711.98,
+      "buys_24h": 24480.0,
+      "sells_24h": 23831.0,
+      "buys_1h": 1062.0,
+      "sells_1h": 997.0,
+      "price_change_24h_pct": 14.76,
+      "price_change_1h_pct": 7.03,
+      "pair_created_at_ms": 1794154309000,
+      "fdv_usd": 1306935.0,
+      "market_cap_usd": 1306935.0,
+      "dex_data_source": "DEX Screener",
+      "buy_transaction_share_24h_pct": 50.67,
+      "volume_to_liquidity_24h": 0.479,
+      "accumulation_score": 45,
+      "accumulation_reasons": [
+        "pool liquidity meets $100k minimum",
+        "24h turnover is active relative to pool liquidity",
+        "latest-hour volume exceeds preceding 5h hourly average"
+      ],
+      "accumulation_data_gaps": [],
+      "accumulation_status": "ACCUMULATION_CANDIDATE",
+      "accumulation_method_note": "DEX pool heuristic using liquidity, transaction-count buy/sell balance, turnover and price compression; not wallet-level proof and not trade-size-weighted CVD."
+    },
+    {
+      "coin_name": "Macca the Gator",
+      "symbol": "MACCA",
+      "chain_id": "ethereum",
+      "token_address": "0x37f5dAd784304aC1911B95046134c1B74e4D72A9",
+      "pair_address": "0xc8348da228ba2b0940f2e569a15270927ee05307e0bcf65e19702c3cbede270a",
+      "dex_name": "uniswap",
+      "pair_url": "https://dexscreener.com/ethereum/0xc8348da228ba2b0940f2e569a15270927ee05307e0bcf65e19702c3cbede270a",
+      "quote_symbol": "ETH",
+      "price_usd": 0.01045,
+      "liquidity_usd": 274324.26,
+      "volume_24h_usd": 2532664.55,
+      "volume_6h_usd": 364872.18,
+      "volume_1h_usd": 131424.68,
+      "buys_24h": 1759.0,
+      "sells_24h": 546.0,
+      "buys_1h": 132.0,
+      "sells_1h": 39.0,
+      "price_change_24h_pct": 1260.0,
+      "price_change_1h_pct": 33.45,
+      "pair_created_at_ms": 1794662651000,
+      "fdv_usd": 10458458.0,
+      "market_cap_usd": 10458458.0,
+      "dex_data_source": "DEX Screener",
+      "buy_transaction_share_24h_pct": 76.31,
+      "volume_to_liquidity_24h": 9.232,
+      "accumulation_score": 42,
+      "accumulation_reasons": [
+        "pool liquidity meets $100k minimum",
+        "buy transaction count exceeds sell count materially",
+        "extreme turnover may indicate volatility/wash activity",
+        "price already expanded; not a quiet accumulation profile",
+        "latest-hour volume exceeds preceding 5h hourly average"
+      ],
+      "accumulation_data_gaps": [],
+      "accumulation_status": "WATCH_EARLY",
+      "accumulation_method_note": "DEX pool heuristic using liquidity, transaction-count buy/sell balance, turnover and price compression; not wallet-level proof and not trade-size-weighted CVD."
+    },
+    {
+      "coin_name": "Hypurr",
+      "symbol": "PURR",
+      "chain_id": "solana",
+      "token_address": "8RNUw4N655VSrZKuhGdywhbSMDTrheguFPfxbpE2NZHQ",
+      "pair_address": "Ad7pbBvVRNofo96WR6eHwmU2o4naZ6Lao1J98hW8a1TQ",
+      "dex_name": "raydium",
+      "pair_url": "https://dexscreener.com/solana/ad7pbbvvrnofo96wr6ehwmu2o4naz6lao1j98hw8a1tq",
+      "quote_symbol": "HYPE",
+      "price_usd": 0.002013,
+      "liquidity_usd": 186059.68,
+      "volume_24h_usd": 66520.5,
+      "volume_6h_usd": 16899.84,
+      "volume_1h_usd": 1845.36,
+      "buys_24h": 373.0,
+      "sells_24h": 341.0,
+      "buys_1h": 17.0,
+      "sells_1h": 20.0,
+      "price_change_24h_pct": 33.45,
+      "price_change_1h_pct": -2.76,
+      "pair_created_at_ms": 1787188020000,
+      "fdv_usd": 2013844.0,
+      "market_cap_usd": 2013844.0,
+      "dex_data_source": "DEX Screener",
+      "buy_transaction_share_24h_pct": 52.24,
+      "volume_to_liquidity_24h": 0.358,
+      "accumulation_score": 37,
+      "accumulation_reasons": [
+        "pool liquidity meets $100k minimum",
+        "buy transaction count slightly exceeds sell count",
+        "24h turnover is active relative to pool liquidity",
+        "price already expanded; not a quiet accumulation profile"
+      ],
+      "accumulation_data_gaps": [],
+      "accumulation_status": "WATCH_EARLY",
+      "accumulation_method_note": "DEX pool heuristic using liquidity, transaction-count buy/sell balance, turnover and price compression; not wallet-level proof and not trade-size-weighted CVD."
+    }
+  ],
+  "neutral_or_insufficient": [
+    {
+      "coin_name": "Bitcoin",
+      "symbol": "BTC",
+      "coingecko_id": "bitcoin",
+      "market_cap_rank": 1,
+      "price_usd": 65176,
+      "market_cap_usd": 1310849797377,
+      "fully_diluted_valuation_usd": 1310851035730,
+      "volume_24h_usd": 54795226358,
+      "volume_to_market_cap_pct": 4.1801,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 20112318.0,
+      "total_supply": 20112337.0,
+      "max_supply": 21000000.0,
+      "ath_usd": 126080,
+      "ath_change_pct": -48.30542,
+      "price_change_24h_pct": -1.96739,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "BTCUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 4654714134.39,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.001788,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin crashes to 3-month low below $63,000 as analyst flags fourth capitulation wave",
+          "url": "https://www.coindesk.com/markets/2026/11/14/bitcoin-drifts-back-to-usd65-000-deep-value-zone-says-analyst",
+          "published_at": "Sat, 14 Nov 2026 16:33:29 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Britain could turn wasted Scottish wind power into bitcoin to cut its $1.3 billion grid bill",
+          "url": "https://www.coindesk.com/policy/2026/11/13/britain-could-turn-wasted-scottish-wind-power-into-bitcoin-to-cut-its-usd1-3-billion-grid-bill",
+          "published_at": "Sat, 14 Nov 2026 13:00:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "A behind the scenes force may amplify bitcoin and ether price volatility",
+          "url": "https://www.coindesk.com/markets/2026/11/14/a-behind-the-scenes-force-may-amplify-bitcoin-and-ether-price-volatility",
+          "published_at": "Sat, 14 Nov 2026 12:57:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Satoshi-era wallet served in a $260 billion lawsuit moves 75 BTC it held since 2011",
+          "url": "https://www.coindesk.com/markets/2026/11/13/satoshi-era-wallet-served-in-a-usd260-billion-lawsuit-moves-75-btc-it-held-since-2011",
+          "published_at": "Sat, 14 Nov 2026 04:30:00 +0000",
+          "news_direction": "negative",
+          "keyword_signal": "negative"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin miners pay Paraguay $350 million a year, but AI is pushing them out",
+          "url": "https://www.coindesk.com/tech/2026/11/13/bitcoin-miners-pay-paraguay-usd350-million-a-year-but-ai-is-pushing-them-out",
+          "published_at": "Fri, 13 Nov 2026 23:30:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin plunges to $68,000 as Anthropic IPO frenzy adds to market jitters",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-slides-to-usd68k-as-nvidia-turmoil-anthropic-ipo-fuel-broader-market-sell-off",
+          "published_at": "Fri, 13 Nov 2026 18:39:58 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin heads for sixth weekly loss as Anthropic’s blockbuster IPO looms",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-heads-for-sixth-weekly-loss-as-anthropic-s-blockbuster-ipo-looms",
+          "published_at": "Fri, 13 Nov 2026 16:01:27 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin's momentum gauge is turning red, could send prices back below $60,000",
+          "url": "https://www.coindesk.com/daybook-us/2026/11/13/bitcoin-s-momentum-gauge-is-turning-red-could-send-prices-back-below-usd60-000",
+          "published_at": "Fri, 13 Nov 2026 12:14:22 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin hits 12-week low as dollar rallies on interest-rate outlook, liquidations top $1.6 billion",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-hits-12-week-low-as-dollar-rallies-on-interest-rate-outlook-liquidations-top-usd1-6-billion",
+          "published_at": "Fri, 13 Nov 2026 11:52:25 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin eyes bear market lows as late summer rally mostly wiped out",
+          "url": "https://www.coindesk.com/tech/2026/11/13/live-news-bitcoin-drops-below-200-week-moving-average-as-dollar-strength-pressures-risk-assets",
+          "published_at": "Fri, 13 Nov 2026 09:16:58 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin firm Nakamoto pushes $60 million Kraken loan repayment to 2027 to extend its 'runway'",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-firm-nakamoto-owes-kraken-usd165-million-more-than-its-entire-market-value",
+          "published_at": "Fri, 13 Nov 2026 06:03:41 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin ETFs are now down over $1.5 billion in net outflows for the year",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-etfs-are-now-down-over-usd1-5-billion-in-net-outflows-for-the-year",
+          "published_at": "Fri, 13 Nov 2026 05:45:26 +0000",
+          "news_direction": "negative",
+          "keyword_signal": "negative"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "SpaceX-Tesla merger talks put 30,000 bitcoin back in focus",
+          "url": "https://www.coindesk.com/markets/2026/11/13/spacex-tesla-merger-talks-put-30-000-bitcoin-back-in-focus",
+          "published_at": "Fri, 13 Nov 2026 05:08:59 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin dips below $70,000 as Dollar Index hits 19-month high",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-dips-below-usd70-000-as-selloff-gathers-pace",
+          "published_at": "Fri, 13 Nov 2026 03:37:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Bitcoin falls to four-month low near $62K as crypto selloff deepens",
+          "url": "https://cointelegraph.com/markets/bitcoin-four-month-low-62k-crypto-market-selloff?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "published_at": "Sun, 15 Nov 2026 10:23:17 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 15,
+      "lcw_market_cap_usd": 1311530239080,
+      "lcw_volume_24h_usd": 46020542421,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 66092.3,
+          "range_low": 64637.8,
+          "last_close": 65406.3,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 66163.5,
+          "range_low": 61962.5,
+          "last_close": 65406.3,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 74191.8,
+          "range_low": 61962.5,
+          "last_close": 65327.5,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 7,
+      "long_reasons": [],
+      "short_reasons": [
+        "2 negative headline(s) matched"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "BNB",
+      "symbol": "BNB",
+      "coingecko_id": "binancecoin",
+      "market_cap_rank": 4,
+      "price_usd": 593.68,
+      "market_cap_usd": 78075637443,
+      "fully_diluted_valuation_usd": 78075637443,
+      "volume_24h_usd": 1283598923,
+      "volume_to_market_cap_pct": 1.644,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 131510556.79,
+      "total_supply": 131510556.79,
+      "max_supply": 200000000.0,
+      "ath_usd": 1369.99,
+      "ath_change_pct": -56.66518,
+      "price_change_24h_pct": -1.91653,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "BNBUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 332744783.96209997,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 60572947670,
+      "lcw_volume_24h_usd": 1093029665,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 599.91,
+          "range_low": 588.67,
+          "last_close": 596.91,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 599.91,
+          "range_low": 566.09,
+          "last_close": 596.91,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 683.07,
+          "range_low": 566.09,
+          "last_close": 596.14,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "XRP",
+      "symbol": "XRP",
+      "coingecko_id": "ripple",
+      "market_cap_rank": 6,
+      "price_usd": 0.9646,
+      "market_cap_usd": 61268111514,
+      "fully_diluted_valuation_usd": 96446081724,
+      "volume_24h_usd": 3922349570,
+      "volume_to_market_cap_pct": 6.4019,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 63516606953.0,
+      "total_supply": 99985583260.0,
+      "max_supply": 100000000000.0,
+      "ath_usd": 3.65,
+      "ath_change_pct": -73.54635,
+      "price_change_24h_pct": -2.58,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "XRPUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 280178484.16067,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.000152,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [
+        {
+          "source": "CoinDesk",
+          "title": "XRP crashes to its lowest since November 2024 as money leaves crypto",
+          "url": "https://www.coindesk.com/markets/2026/11/15/xrp-crashes-to-its-lowest-since-november-2024-as-money-leaves-crypto",
+          "published_at": "Sun, 15 Nov 2026 02:50:57 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Crypto Market Downturn Leaves Ether, XRP and Solana Down 22% - Bitcoin Foundation",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdnY1YmdIbXBNWERaVVI1bUhZRGxCeFg3N3V1cHo2NHp4b0s1eklXQWxPcmNLelI1Zzl3akVDUzk4dDJjSm5mUVBVX2dPeTgzUlBZSXhYM01UOGdIQTFyczBlMHU3Q05TRTQ3RXA4ZVdCNWs5c2NjR3owakNXT21iVF9NUGJXaHUtTVk0LWxmUlVUNXE4RW9PSm9tSkR0ZTVLYUQ3eFpn?oc=5",
+          "published_at": "Sun, 15 Nov 2026 08:56:46 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 2,
+      "lcw_market_cap_usd": 61332390229,
+      "lcw_volume_24h_usd": 3157801341,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.9776,
+          "range_low": 0.9499,
+          "last_close": 0.9686,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.9787,
+          "range_low": 0.8923,
+          "last_close": 0.9686,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1.0608,
+          "range_low": 0.8923,
+          "last_close": 0.9623,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Solana",
+      "symbol": "SOL",
+      "coingecko_id": "solana",
+      "market_cap_rank": 7,
+      "price_usd": 72.22,
+      "market_cap_usd": 42729818764,
+      "fully_diluted_valuation_usd": 46051165939,
+      "volume_24h_usd": 5019352127,
+      "volume_to_market_cap_pct": 11.7467,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 591629119.3452015,
+      "total_supply": 637615874.2796812,
+      "max_supply": null,
+      "ath_usd": 293.31,
+      "ath_change_pct": -75.37637,
+      "price_change_24h_pct": -3.8001,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "SOLUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 648766464.0175,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.001273,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [
+        {
+          "source": "Decrypt",
+          "title": "DTCC to Bring Tokenized Stocks and Treasuries to Solana in 2027",
+          "url": "https://decrypt.co/383132/dtcc-to-bring-tokenized-stocks-and-treasuries-to-solana-in-2027",
+          "published_at": "Thu, 12 Nov 2026 13:25:47 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Crypto Market Downturn Leaves Ether, XRP and Solana Down 22% - Bitcoin Foundation",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdnY1YmdIbXBNWERaVVI1bUhZRGxCeFg3N3V1cHo2NHp4b0s1eklXQWxPcmNLelI1Zzl3akVDUzk4dDJjSm5mUVBVX2dPeTgzUlBZSXhYM01UOGdIQTFyczBlMHU3Q05TRTQ3RXA4ZVdCNWs5c2NjR3owakNXT21iVF9NUGJXaHUtTVk0LWxmUlVUNXE4RW9PSm9tSkR0ZTVLYUQ3eFpn?oc=5",
+          "published_at": "Sun, 15 Nov 2026 08:56:46 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 2,
+      "lcw_market_cap_usd": 42788480357,
+      "lcw_volume_24h_usd": 5074726989,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 73.22,
+          "range_low": 70.46,
+          "last_close": 72.57,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 73.6,
+          "range_low": 67.35,
+          "last_close": 72.57,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 83.9,
+          "range_low": 67.35,
+          "last_close": 72.26,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "TRON",
+      "symbol": "TRX",
+      "coingecko_id": "tron",
+      "market_cap_rank": 8,
+      "price_usd": 0.30684,
+      "market_cap_usd": 29162723576,
+      "fully_diluted_valuation_usd": 29162769886,
+      "volume_24h_usd": 417995536,
+      "volume_to_market_cap_pct": 1.4333,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 95042001136.59187,
+      "total_supply": 95042152063.68297,
+      "max_supply": null,
+      "ath_usd": 0.431288,
+      "ath_change_pct": -28.85494,
+      "price_change_24h_pct": -1.61565,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "TRXUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 67986178.28214,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.020666,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [
+        {
+          "source": "Decrypt",
+          "title": "Tron, Tether and Chainalysis Form a New Crypto-Crime Task Force—Replacing One That Just Collapsed",
+          "url": "https://decrypt.co/383139/tron-tether-chainalysis-new-crypto-crime-task-force-replacing-trm",
+          "published_at": "Thu, 12 Nov 2026 16:36:02 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "lcw_market_cap_usd": 26649762288,
+      "lcw_volume_24h_usd": 468694421,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.31029,
+          "range_low": 0.30596,
+          "last_close": 0.30699,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.31029,
+          "range_low": 0.30462,
+          "last_close": 0.30699,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.3175,
+          "range_low": 0.30462,
+          "last_close": 0.30895,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Hyperliquid",
+      "symbol": "HYPE",
+      "coingecko_id": "hyperliquid",
+      "market_cap_rank": 10,
+      "price_usd": 67.35,
+      "market_cap_usd": 16011902636,
+      "fully_diluted_valuation_usd": 63976122709,
+      "volume_24h_usd": 1782775053,
+      "volume_to_market_cap_pct": 11.1341,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 237730949.46000004,
+      "total_supply": 949862408.0,
+      "max_supply": 1000000000.0,
+      "ath_usd": 97.96,
+      "ath_change_pct": -31.24637,
+      "price_change_24h_pct": 0.03504,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "HYPEUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 230218459.64145,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.01,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "The Block",
+          "title": "Hyperliquid leapfrogs Bybit, Kraken and OKX in open interest as Q3 positions grow 80%",
+          "url": "https://www.theblock.co/news/markets/2026-11-13-hyperliquid-leapfrogs-bybit-kraken-okx-open-interest-q3-positions-grow-440053",
+          "published_at": "Fri, 13 Nov 2026 16:37:26 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "Coinalyze"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 68.975,
+          "range_low": 65.373,
+          "last_close": 67.989,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 68.975,
+          "range_low": 60.017,
+          "last_close": 67.989,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 75.312,
+          "range_low": 60.017,
+          "last_close": 67.823,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Zcash",
+      "symbol": "ZEC",
+      "coingecko_id": "zcash",
+      "market_cap_rank": 11,
+      "price_usd": 897.01,
+      "market_cap_usd": 15287563257,
+      "fully_diluted_valuation_usd": 15287806083,
+      "volume_24h_usd": 1179923125,
+      "volume_to_market_cap_pct": 7.7182,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 17042769.43656204,
+      "total_supply": 17043040.14213469,
+      "max_supply": 21000000.0,
+      "ath_usd": 3191.93,
+      "ath_change_pct": -71.89751,
+      "price_change_24h_pct": 0.98931,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "ZECUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 140301801.5104,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.01,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 13589071437,
+      "lcw_volume_24h_usd": 1300321844,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 928.07,
+          "range_low": 891.67,
+          "last_close": 908.53,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 929.89,
+          "range_low": 800.99,
+          "last_close": 908.53,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1006.31,
+          "range_low": 800.99,
+          "last_close": 918.54,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Monero",
+      "symbol": "XMR",
+      "coingecko_id": "monero",
+      "market_cap_rank": 12,
+      "price_usd": 501.52,
+      "market_cap_usd": 9444267469,
+      "fully_diluted_valuation_usd": 9444267469,
+      "volume_24h_usd": 161455598,
+      "volume_to_market_cap_pct": 1.7096,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 18831329.57165555,
+      "total_supply": 18831329.57165555,
+      "max_supply": null,
+      "ath_usd": 797.73,
+      "ath_change_pct": -37.13212,
+      "price_change_24h_pct": -4.45865,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "XMRUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 45770649.23891,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.01,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 9472375040,
+      "lcw_volume_24h_usd": 209694106,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 509.45,
+          "range_low": 483.65,
+          "last_close": 506.51,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 514.61,
+          "range_low": 455.03,
+          "last_close": 506.51,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 584.23,
+          "range_low": 455.03,
+          "last_close": 503.51,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Dogecoin",
+      "symbol": "DOGE",
+      "coingecko_id": "dogecoin",
+      "market_cap_rank": 13,
+      "price_usd": 0.058935,
+      "market_cap_usd": 9238466882,
+      "fully_diluted_valuation_usd": 9238590646,
+      "volume_24h_usd": 1127097915,
+      "volume_to_market_cap_pct": 12.2001,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 156756772860.16806,
+      "total_supply": 156758872860.16806,
+      "max_supply": null,
+      "ath_usd": 0.731578,
+      "ath_change_pct": -91.94412,
+      "price_change_24h_pct": -5.06023,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "DOGEUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 73344763.19794,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.000752,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "Google News",
+          "title": "Bitcoin Slides, Dogecoin Evolves and Kevin O’Leary Demands Clarity: Crypto Stories From This Week - Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZ005ejZYQ3BVVll6TWlXZkF2bjFyUGRYN0VkZVZLaTRGUFYxSEFjOEY1OXRkRTVTdGg4UzM2LUpqeUVGb0ZpSnNIOXhaSXE0Ykg0Q0NUeHZZTTZ1SWs2WHd1OUs4OGFDQXVxdG5KTlkxd1JyR3otajl0NDlRWUJVSW5xR25TMWtUYV83RzdZSkRLeVFLdlBmQTNiVGx3M1U?oc=5",
+          "published_at": "Sun, 15 Nov 2026 13:00:06 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "lcw_market_cap_usd": 7837798194,
+      "lcw_volume_24h_usd": 889357621,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.05961,
+          "range_low": 0.05783,
+          "last_close": 0.05921,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.06099,
+          "range_low": 0.05538,
+          "last_close": 0.05921,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.0679,
+          "range_low": 0.05538,
+          "last_close": 0.05902,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Chainlink",
+      "symbol": "LINK",
+      "coingecko_id": "chainlink",
+      "market_cap_rank": 17,
+      "price_usd": 9.27,
+      "market_cap_usd": 7110124407,
+      "fully_diluted_valuation_usd": 9271858488,
+      "volume_24h_usd": 435573282,
+      "volume_to_market_cap_pct": 6.1261,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 766849970.424884,
+      "total_supply": 1000000000.0,
+      "max_supply": 1000000000.0,
+      "ath_usd": 52.7,
+      "ath_change_pct": -82.40514,
+      "price_change_24h_pct": -2.19266,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_exchange_name": null,
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 7124674972,
+      "lcw_volume_24h_usd": 387750430,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 9.361,
+          "range_low": 9.067,
+          "last_close": 9.309,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 9.348,
+          "range_low": 8.567,
+          "last_close": 9.309,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 10.252,
+          "range_low": 8.567,
+          "last_close": 9.228,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Cardano",
+      "symbol": "ADA",
+      "coingecko_id": "cardano",
+      "market_cap_rank": 18,
+      "price_usd": 0.154371,
+      "market_cap_usd": 5799238403,
+      "fully_diluted_valuation_usd": 6946686274,
+      "volume_24h_usd": 495902803,
+      "volume_to_market_cap_pct": 8.5512,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 37566937361.013245,
+      "total_supply": 45000000000.0,
+      "max_supply": 45000000000.0,
+      "ath_usd": 3.09,
+      "ath_change_pct": -94.99918,
+      "price_change_24h_pct": -3.2381,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_exchange_name": null,
+      "news": [
+        {
+          "source": "Decrypt",
+          "title": "‘Roadmap is Complete,' Cardano Founder Charles Hoskinson Says",
+          "url": "https://decrypt.co/383221/roadmap-is-complete-cardano-founder-charles-hoskinson-says",
+          "published_at": "Fri, 13 Nov 2026 13:36:29 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "lcw_market_cap_usd": 6027753873,
+      "lcw_volume_24h_usd": 418147232,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.1564,
+          "range_low": 0.1496,
+          "last_close": 0.155,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.1575,
+          "range_low": 0.1425,
+          "last_close": 0.155,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.1755,
+          "range_low": 0.1425,
+          "last_close": 0.1547,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Stellar",
+      "symbol": "XLM",
+      "coingecko_id": "stellar",
+      "market_cap_rank": 20,
+      "price_usd": 0.138723,
+      "market_cap_usd": 4911828969,
+      "fully_diluted_valuation_usd": 6936378237,
+      "volume_24h_usd": 306601591,
+      "volume_to_market_cap_pct": 6.2421,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 35407559490.36014,
+      "total_supply": 50001786837.39707,
+      "max_supply": null,
+      "ath_usd": 0.875563,
+      "ath_change_pct": -84.15618,
+      "price_change_24h_pct": -1.90157,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_exchange_name": null,
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 4921955547,
+      "lcw_volume_24h_usd": 373334314,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.14091,
+          "range_low": 0.13727,
+          "last_close": 0.13966,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.14056,
+          "range_low": 0.1303,
+          "last_close": 0.13966,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.15065,
+          "range_low": 0.1303,
+          "last_close": 0.13911,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    }
+  ],
+  "selected_assets": [
+    {
+      "coin_name": "Bitcoin",
+      "symbol": "BTC",
+      "coingecko_id": "bitcoin",
+      "market_cap_rank": 1,
+      "price_usd": 65176,
+      "market_cap_usd": 1310849797377,
+      "fully_diluted_valuation_usd": 1310851035730,
+      "volume_24h_usd": 54795226358,
+      "volume_to_market_cap_pct": 4.1801,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 20112318.0,
+      "total_supply": 20112337.0,
+      "max_supply": 21000000.0,
+      "ath_usd": 126080,
+      "ath_change_pct": -48.30542,
+      "price_change_24h_pct": -1.96739,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "BTCUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 4654714134.39,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.001788,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin crashes to 3-month low below $63,000 as analyst flags fourth capitulation wave",
+          "url": "https://www.coindesk.com/markets/2026/11/14/bitcoin-drifts-back-to-usd65-000-deep-value-zone-says-analyst",
+          "published_at": "Sat, 14 Nov 2026 16:33:29 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Britain could turn wasted Scottish wind power into bitcoin to cut its $1.3 billion grid bill",
+          "url": "https://www.coindesk.com/policy/2026/11/13/britain-could-turn-wasted-scottish-wind-power-into-bitcoin-to-cut-its-usd1-3-billion-grid-bill",
+          "published_at": "Sat, 14 Nov 2026 13:00:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "A behind the scenes force may amplify bitcoin and ether price volatility",
+          "url": "https://www.coindesk.com/markets/2026/11/14/a-behind-the-scenes-force-may-amplify-bitcoin-and-ether-price-volatility",
+          "published_at": "Sat, 14 Nov 2026 12:57:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Satoshi-era wallet served in a $260 billion lawsuit moves 75 BTC it held since 2011",
+          "url": "https://www.coindesk.com/markets/2026/11/13/satoshi-era-wallet-served-in-a-usd260-billion-lawsuit-moves-75-btc-it-held-since-2011",
+          "published_at": "Sat, 14 Nov 2026 04:30:00 +0000",
+          "news_direction": "negative",
+          "keyword_signal": "negative"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin miners pay Paraguay $350 million a year, but AI is pushing them out",
+          "url": "https://www.coindesk.com/tech/2026/11/13/bitcoin-miners-pay-paraguay-usd350-million-a-year-but-ai-is-pushing-them-out",
+          "published_at": "Fri, 13 Nov 2026 23:30:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin plunges to $68,000 as Anthropic IPO frenzy adds to market jitters",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-slides-to-usd68k-as-nvidia-turmoil-anthropic-ipo-fuel-broader-market-sell-off",
+          "published_at": "Fri, 13 Nov 2026 18:39:58 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin heads for sixth weekly loss as Anthropic’s blockbuster IPO looms",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-heads-for-sixth-weekly-loss-as-anthropic-s-blockbuster-ipo-looms",
+          "published_at": "Fri, 13 Nov 2026 16:01:27 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin's momentum gauge is turning red, could send prices back below $60,000",
+          "url": "https://www.coindesk.com/daybook-us/2026/11/13/bitcoin-s-momentum-gauge-is-turning-red-could-send-prices-back-below-usd60-000",
+          "published_at": "Fri, 13 Nov 2026 12:14:22 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin hits 12-week low as dollar rallies on interest-rate outlook, liquidations top $1.6 billion",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-hits-12-week-low-as-dollar-rallies-on-interest-rate-outlook-liquidations-top-usd1-6-billion",
+          "published_at": "Fri, 13 Nov 2026 11:52:25 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin eyes bear market lows as late summer rally mostly wiped out",
+          "url": "https://www.coindesk.com/tech/2026/11/13/live-news-bitcoin-drops-below-200-week-moving-average-as-dollar-strength-pressures-risk-assets",
+          "published_at": "Fri, 13 Nov 2026 09:16:58 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin firm Nakamoto pushes $60 million Kraken loan repayment to 2027 to extend its 'runway'",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-firm-nakamoto-owes-kraken-usd165-million-more-than-its-entire-market-value",
+          "published_at": "Fri, 13 Nov 2026 06:03:41 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin ETFs are now down over $1.5 billion in net outflows for the year",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-etfs-are-now-down-over-usd1-5-billion-in-net-outflows-for-the-year",
+          "published_at": "Fri, 13 Nov 2026 05:45:26 +0000",
+          "news_direction": "negative",
+          "keyword_signal": "negative"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "SpaceX-Tesla merger talks put 30,000 bitcoin back in focus",
+          "url": "https://www.coindesk.com/markets/2026/11/13/spacex-tesla-merger-talks-put-30-000-bitcoin-back-in-focus",
+          "published_at": "Fri, 13 Nov 2026 05:08:59 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin dips below $70,000 as Dollar Index hits 19-month high",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-dips-below-usd70-000-as-selloff-gathers-pace",
+          "published_at": "Fri, 13 Nov 2026 03:37:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Bitcoin falls to four-month low near $62K as crypto selloff deepens",
+          "url": "https://cointelegraph.com/markets/bitcoin-four-month-low-62k-crypto-market-selloff?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "published_at": "Sun, 15 Nov 2026 10:23:17 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 15,
+      "lcw_market_cap_usd": 1311530239080,
+      "lcw_volume_24h_usd": 46020542421,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 66092.3,
+          "range_low": 64637.8,
+          "last_close": 65406.3,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 66163.5,
+          "range_low": 61962.5,
+          "last_close": 65406.3,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 74191.8,
+          "range_low": 61962.5,
+          "last_close": 65327.5,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 7,
+      "long_reasons": [],
+      "short_reasons": [
+        "2 negative headline(s) matched"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Ethereum",
+      "symbol": "ETH",
+      "coingecko_id": "ethereum",
+      "market_cap_rank": 2,
+      "price_usd": 1821.33,
+      "market_cap_usd": 222605353911,
+      "fully_diluted_valuation_usd": 222605353911,
+      "volume_24h_usd": 21853454525,
+      "volume_to_market_cap_pct": 9.8171,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 122221530.60130492,
+      "total_supply": 122221530.60130492,
+      "max_supply": null,
+      "ath_usd": 4946.05,
+      "ath_change_pct": -63.1761,
+      "price_change_24h_pct": -2.8024,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "ETHUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 1375418180.5149,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.001243,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "CoinDesk",
+          "title": "Ethereum scaling project MegaETH slashes staff by 20% as it pursues AI business",
+          "url": "https://www.coindesk.com/business/2026/11/14/ethereum-scaling-project-megaeth-slashes-staff-by-20-as-it-pursues-ai-business",
+          "published_at": "Sat, 14 Nov 2026 16:33:23 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Ethereum treasury firm BTCS sold ether at a loss to keep $64 million Aave loan healthy",
+          "url": "https://www.coindesk.com/markets/2026/11/13/ethereum-treasury-firm-btcs-sold-ether-at-a-loss-to-keep-usd64-million-aave-loan-healthy",
+          "published_at": "Fri, 13 Nov 2026 07:05:29 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "MegaETH parent cuts 20% of staff amid restructuring, AI push",
+          "url": "https://cointelegraph.com/news/megaeth-parent-cuts-20-percent-staff-ai-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "published_at": "Sat, 14 Nov 2026 08:12:30 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "The Block",
+          "title": "MEGA cuts 20% of workforce as former MegaETH Foundation restructures",
+          "url": "https://www.theblock.co/news/business/2026-11-13-megaeth-mega-layoffs-20-percent-restructuring-440206",
+          "published_at": "Fri, 13 Nov 2026 19:26:53 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "The Block",
+          "title": "Ethereum and Layer 1s Explained",
+          "url": "https://www.theblock.co/learn/campus/ethereum-and-layer-1s-explained-435883",
+          "published_at": "Fri, 13 Nov 2026 14:12:23 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Peter Schiff Warns Of ‘A Black Monday’ For BitMine And Ethereum ETFs If ETH Loses Key Support - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZ1UzV2hkbjRfQTB6ZjFIU3ZxV2hxN1B5MGZnSy1PeGxlSEdiekNhTWpYTzBmRmk4OE1qVFNZSS1jdVBQUW5aWWlDX2dfQlBXcDRTdmwyY09lZmU5Z19UTm1jX1hRLTNIT28zSkZ3WGZuVGtKTkE1VTNqaUVRWnBvdDh1R1lOTXo1TV80bFVwU1EyczdUTldhMS1YWGs?oc=5",
+          "published_at": "Sun, 15 Nov 2026 10:26:05 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum scaling project MegaETH slashes staff by 20% as it pursues AI business - CoinDesk",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeVUzWkdWN3k3TlAycEdwT21HZmgwNUh2Sms2YzMzS2Qzc3BKV1FqNENqLWJLdGlXU1NhYkhlbXg2TjlicUxVel9PME1kSW8tRVJuMEVoNm5TUnpNVjVLb0thMHBoVTlVVTNxSnowc1JsMGVmd25Nem5uLUtGcFo1dzZUTzV5ZEZLd3pkc251Mmg4MEE4TmViRkdCOEEzRml5bGQzaU4wRzVsUFFpdjBiSkdjOVJJZ0ZWZ3NOR0l0NUw?oc=5",
+          "published_at": "Sat, 14 Nov 2026 16:33:23 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "🚨 Bitcoin and Ethereum are BOUNCING BACK HARD! - Moomoo",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZVcwZ3o5bDBReno5RURiUDd5MERZX01Wem01UGZsZjZyX0hCZkFpOE8ycE9KbjdSdEo1MlVCbm5YQzNfOU9tQTh3dVZETHdLakgtUkhaSW5DZDBPU0NGTFZ6Tk0xc3UwNWMzbXhVU18tODRpWVV0TGpxQWpCVy1xSEhzZ1ltMUYyQlJaZV9OdzUtOGI3NXhveHd1TVhINUx3NjJKWjdzdzdhZXp2eHU1LQ?oc=5",
+          "published_at": "Sun, 15 Nov 2026 09:17:52 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum Flashes Death Cross as ETF Outflows Surge, Futures Open Interest Dives - Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRXJfZUgxeXcwejNwdUJLRFBMc2xsOC1oUkFoVFREY19CZC1KaHRXRUtsQm1SVXJEd2RhNzEyVTBCcUx2WTR1LWtXcmx3TjBzNlltdkNQV3owNE5GMGdUQTEwUXVvaEhxREo3QlZrY2pZNXp5S2FUT1FpQ0NNX0l1RnVfbUNwWnI1LW5IbDlDbU5TeV9oeDNrQmJOZHo2QnpHNEZNMFR3UUtLNkh4bF9JZkJCRHR2dEJBbUtWV1lwdHI1d1U?oc=5",
+          "published_at": "Sat, 14 Nov 2026 19:30:05 GMT",
+          "news_direction": "negative",
+          "keyword_signal": "negative"
+        },
+        {
+          "source": "Google News",
+          "title": "Almost $1.5 Billion Withdrawn From Bitcoin and Ethereum ETFs in a Single Week - CryptoPotato",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYnpxd28tUFcwYVo2ZU5wUGwyVkc0R0Via3hzTmtlS1ZUaDA1V09haHhESFBkV0RPajZVbW5jSUU0Q1J1MjRqSU5LWTBKYnEyRm1FYkhGSW1uMXUxaXFKRVh3b2RMMENMVUJPYjdRMHkwRkhFYjYwTHJEeFBrSGhMeERsak9pU3NPVjhxM2JhZnFUN216Z1dvNHNDY3BOSXRlTHhOZg?oc=5",
+          "published_at": "Sun, 15 Nov 2026 12:52:00 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum Tumbles As Rising Fed Rate Hike Odds Trigger Crypto Selloff - MarketForces Africa",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOM1hiLS15amtGVVYtdUpRTDZtZjFqM0dNNkFhN1otMHlBUFJFMUNfNlZZdXdCaXRBY3BiTFVCaEM0SUowdlZtYVVHNXBMdXp1X0ExV2NvWXZkdDdwdnA5cndNWlRYOGR1T2U5UHlSN0l5VVZ4Ti1zSlNpWWZlWXZJTW9EY3VXZXJWTGFITDF1a1VGalp4dHhiWkRtQQ?oc=5",
+          "published_at": "Sun, 15 Nov 2026 10:51:07 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum treasury firm BTCS sold ether at a loss to keep $64 million Aave loan healthy - CoinDesk",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRHFhRk1sNXA0eVBZTHM2TXZRNXNPbl9DS1l2QmE4UGVSM2tEN2Z6RUJWa2JVVW4ta1BaSkpxVHpxMWZoejZtRl85WEY5b1JlZzFid3R0bUVvSHJmQUhxeDM2cXdCOGd1c1RWek8tUnRfZGQyeGF0cHpUMlM3dWhlSkVESWpWa1hsYXVTbVk4bk5uWExBc21jbFF0SzVtWHB4R2FXNUNNTkpVZ01iRVFMWm11cndISGhzSVNfSnRGQlRadERic2U1ZGpKcE0?oc=5",
+          "published_at": "Fri, 13 Nov 2026 07:05:29 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum Price Analysis: Can ETH Bounce Back Before $1.5K Comes Into Play? - CryptoPotato",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxORlhtdXBFQzk5YVJNUjRjX2VHdkVjaDlHZTgxMmNFckxwUl9VVFcxNWpObHdwWXBLY0hQT3Q1a3dXRU9SZWpzbllLVC1UX3pEV0pQTklCcS1IU3FFQWxuRGxUWEZESUhtUkVtVzhWaXkzTm4tWjhjaFhyWld2ZWd1dUtkMDBhdTZJR2o1T0RvMDJQMlpOUk0yUDhxRGRydw?oc=5",
+          "published_at": "Sun, 15 Nov 2026 11:40:00 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum reserves on Binance hit five-year low as ETH price falls - Crypto News",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9HWWFBTFN6VV9xcFpTMWE4TlZNV2RxNm1ZalJwSUFlNm13UzJzSTdzYldGelFOSHhucDJWZzF0MElKc2xkSTZHSVpoX2w2Yy1laC1CRnoxdU5fVlVUUm5Tb3c0cS1KaHJZTEFUWFo3RGp6Sl9rTFE?oc=5",
+          "published_at": "Sun, 15 Nov 2026 10:12:12 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 14,
+      "lcw_market_cap_usd": 223141241705,
+      "lcw_volume_24h_usd": 24118824748,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1844.12,
+          "range_low": 1797.01,
+          "last_close": 1829.83,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1857.55,
+          "range_low": 1710.3,
+          "last_close": 1829.83,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 2065.61,
+          "range_low": 1710.3,
+          "last_close": 1822.77,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 16,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative",
+        "1 negative headline(s) matched"
+      ],
+      "directional_status": "MIXED_OR_EARLY",
+      "screening_status": "MIXED_OR_EARLY"
+    },
+    {
+      "coin_name": "BNB",
+      "symbol": "BNB",
+      "coingecko_id": "binancecoin",
+      "market_cap_rank": 4,
+      "price_usd": 593.68,
+      "market_cap_usd": 78075637443,
+      "fully_diluted_valuation_usd": 78075637443,
+      "volume_24h_usd": 1283598923,
+      "volume_to_market_cap_pct": 1.644,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 131510556.79,
+      "total_supply": 131510556.79,
+      "max_supply": 200000000.0,
+      "ath_usd": 1369.99,
+      "ath_change_pct": -56.66518,
+      "price_change_24h_pct": -1.91653,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "BNBUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 332744783.96209997,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 60572947670,
+      "lcw_volume_24h_usd": 1093029665,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 599.91,
+          "range_low": 588.67,
+          "last_close": 596.91,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 599.91,
+          "range_low": 566.09,
+          "last_close": 596.91,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 683.07,
+          "range_low": 566.09,
+          "last_close": 596.14,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "XRP",
+      "symbol": "XRP",
+      "coingecko_id": "ripple",
+      "market_cap_rank": 6,
+      "price_usd": 0.9646,
+      "market_cap_usd": 61268111514,
+      "fully_diluted_valuation_usd": 96446081724,
+      "volume_24h_usd": 3922349570,
+      "volume_to_market_cap_pct": 6.4019,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 63516606953.0,
+      "total_supply": 99985583260.0,
+      "max_supply": 100000000000.0,
+      "ath_usd": 3.65,
+      "ath_change_pct": -73.54635,
+      "price_change_24h_pct": -2.58,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "XRPUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 280178484.16067,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.000152,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [
+        {
+          "source": "CoinDesk",
+          "title": "XRP crashes to its lowest since November 2024 as money leaves crypto",
+          "url": "https://www.coindesk.com/markets/2026/11/15/xrp-crashes-to-its-lowest-since-november-2024-as-money-leaves-crypto",
+          "published_at": "Sun, 15 Nov 2026 02:50:57 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Crypto Market Downturn Leaves Ether, XRP and Solana Down 22% - Bitcoin Foundation",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdnY1YmdIbXBNWERaVVI1bUhZRGxCeFg3N3V1cHo2NHp4b0s1eklXQWxPcmNLelI1Zzl3akVDUzk4dDJjSm5mUVBVX2dPeTgzUlBZSXhYM01UOGdIQTFyczBlMHU3Q05TRTQ3RXA4ZVdCNWs5c2NjR3owakNXT21iVF9NUGJXaHUtTVk0LWxmUlVUNXE4RW9PSm9tSkR0ZTVLYUQ3eFpn?oc=5",
+          "published_at": "Sun, 15 Nov 2026 08:56:46 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 2,
+      "lcw_market_cap_usd": 61332390229,
+      "lcw_volume_24h_usd": 3157801341,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.9776,
+          "range_low": 0.9499,
+          "last_close": 0.9686,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.9787,
+          "range_low": 0.8923,
+          "last_close": 0.9686,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1.0608,
+          "range_low": 0.8923,
+          "last_close": 0.9623,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Solana",
+      "symbol": "SOL",
+      "coingecko_id": "solana",
+      "market_cap_rank": 7,
+      "price_usd": 72.22,
+      "market_cap_usd": 42729818764,
+      "fully_diluted_valuation_usd": 46051165939,
+      "volume_24h_usd": 5019352127,
+      "volume_to_market_cap_pct": 11.7467,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 591629119.3452015,
+      "total_supply": 637615874.2796812,
+      "max_supply": null,
+      "ath_usd": 293.31,
+      "ath_change_pct": -75.37637,
+      "price_change_24h_pct": -3.8001,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "SOLUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 648766464.0175,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.001273,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [
+        {
+          "source": "Decrypt",
+          "title": "DTCC to Bring Tokenized Stocks and Treasuries to Solana in 2027",
+          "url": "https://decrypt.co/383132/dtcc-to-bring-tokenized-stocks-and-treasuries-to-solana-in-2027",
+          "published_at": "Thu, 12 Nov 2026 13:25:47 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Crypto Market Downturn Leaves Ether, XRP and Solana Down 22% - Bitcoin Foundation",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdnY1YmdIbXBNWERaVVI1bUhZRGxCeFg3N3V1cHo2NHp4b0s1eklXQWxPcmNLelI1Zzl3akVDUzk4dDJjSm5mUVBVX2dPeTgzUlBZSXhYM01UOGdIQTFyczBlMHU3Q05TRTQ3RXA4ZVdCNWs5c2NjR3owakNXT21iVF9NUGJXaHUtTVk0LWxmUlVUNXE4RW9PSm9tSkR0ZTVLYUQ3eFpn?oc=5",
+          "published_at": "Sun, 15 Nov 2026 08:56:46 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 2,
+      "lcw_market_cap_usd": 42788480357,
+      "lcw_volume_24h_usd": 5074726989,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 73.22,
+          "range_low": 70.46,
+          "last_close": 72.57,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 73.6,
+          "range_low": 67.35,
+          "last_close": 72.57,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 83.9,
+          "range_low": 67.35,
+          "last_close": 72.26,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "TRON",
+      "symbol": "TRX",
+      "coingecko_id": "tron",
+      "market_cap_rank": 8,
+      "price_usd": 0.30684,
+      "market_cap_usd": 29162723576,
+      "fully_diluted_valuation_usd": 29162769886,
+      "volume_24h_usd": 417995536,
+      "volume_to_market_cap_pct": 1.4333,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 95042001136.59187,
+      "total_supply": 95042152063.68297,
+      "max_supply": null,
+      "ath_usd": 0.431288,
+      "ath_change_pct": -28.85494,
+      "price_change_24h_pct": -1.61565,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "TRXUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 67986178.28214,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.020666,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [
+        {
+          "source": "Decrypt",
+          "title": "Tron, Tether and Chainalysis Form a New Crypto-Crime Task Force—Replacing One That Just Collapsed",
+          "url": "https://decrypt.co/383139/tron-tether-chainalysis-new-crypto-crime-task-force-replacing-trm",
+          "published_at": "Thu, 12 Nov 2026 16:36:02 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "lcw_market_cap_usd": 26649762288,
+      "lcw_volume_24h_usd": 468694421,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.31029,
+          "range_low": 0.30596,
+          "last_close": 0.30699,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.31029,
+          "range_low": 0.30462,
+          "last_close": 0.30699,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.3175,
+          "range_low": 0.30462,
+          "last_close": 0.30895,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Hyperliquid",
+      "symbol": "HYPE",
+      "coingecko_id": "hyperliquid",
+      "market_cap_rank": 10,
+      "price_usd": 67.35,
+      "market_cap_usd": 16011902636,
+      "fully_diluted_valuation_usd": 63976122709,
+      "volume_24h_usd": 1782775053,
+      "volume_to_market_cap_pct": 11.1341,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 237730949.46000004,
+      "total_supply": 949862408.0,
+      "max_supply": 1000000000.0,
+      "ath_usd": 97.96,
+      "ath_change_pct": -31.24637,
+      "price_change_24h_pct": 0.03504,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "HYPEUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 230218459.64145,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.01,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "The Block",
+          "title": "Hyperliquid leapfrogs Bybit, Kraken and OKX in open interest as Q3 positions grow 80%",
+          "url": "https://www.theblock.co/news/markets/2026-11-13-hyperliquid-leapfrogs-bybit-kraken-okx-open-interest-q3-positions-grow-440053",
+          "published_at": "Fri, 13 Nov 2026 16:37:26 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "Coinalyze"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 68.975,
+          "range_low": 65.373,
+          "last_close": 67.989,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 68.975,
+          "range_low": 60.017,
+          "last_close": 67.989,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 75.312,
+          "range_low": 60.017,
+          "last_close": 67.823,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Zcash",
+      "symbol": "ZEC",
+      "coingecko_id": "zcash",
+      "market_cap_rank": 11,
+      "price_usd": 897.01,
+      "market_cap_usd": 15287563257,
+      "fully_diluted_valuation_usd": 15287806083,
+      "volume_24h_usd": 1179923125,
+      "volume_to_market_cap_pct": 7.7182,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 17042769.43656204,
+      "total_supply": 17043040.14213469,
+      "max_supply": 21000000.0,
+      "ath_usd": 3191.93,
+      "ath_change_pct": -71.89751,
+      "price_change_24h_pct": 0.98931,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "ZECUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 140301801.5104,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.01,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 13589071437,
+      "lcw_volume_24h_usd": 1300321844,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 928.07,
+          "range_low": 891.67,
+          "last_close": 908.53,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 929.89,
+          "range_low": 800.99,
+          "last_close": 908.53,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1006.31,
+          "range_low": 800.99,
+          "last_close": 918.54,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Monero",
+      "symbol": "XMR",
+      "coingecko_id": "monero",
+      "market_cap_rank": 12,
+      "price_usd": 501.52,
+      "market_cap_usd": 9444267469,
+      "fully_diluted_valuation_usd": 9444267469,
+      "volume_24h_usd": 161455598,
+      "volume_to_market_cap_pct": 1.7096,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 18831329.57165555,
+      "total_supply": 18831329.57165555,
+      "max_supply": null,
+      "ath_usd": 797.73,
+      "ath_change_pct": -37.13212,
+      "price_change_24h_pct": -4.45865,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "XMRUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 45770649.23891,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.01,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 9472375040,
+      "lcw_volume_24h_usd": 209694106,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 509.45,
+          "range_low": 483.65,
+          "last_close": 506.51,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 514.61,
+          "range_low": 455.03,
+          "last_close": 506.51,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 584.23,
+          "range_low": 455.03,
+          "last_close": 503.51,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Dogecoin",
+      "symbol": "DOGE",
+      "coingecko_id": "dogecoin",
+      "market_cap_rank": 13,
+      "price_usd": 0.058935,
+      "market_cap_usd": 9238466882,
+      "fully_diluted_valuation_usd": 9238590646,
+      "volume_24h_usd": 1127097915,
+      "volume_to_market_cap_pct": 12.2001,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 156756772860.16806,
+      "total_supply": 156758872860.16806,
+      "max_supply": null,
+      "ath_usd": 0.731578,
+      "ath_change_pct": -91.94412,
+      "price_change_24h_pct": -5.06023,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "DOGEUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 73344763.19794,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.000752,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "Google News",
+          "title": "Bitcoin Slides, Dogecoin Evolves and Kevin O’Leary Demands Clarity: Crypto Stories From This Week - Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZ005ejZYQ3BVVll6TWlXZkF2bjFyUGRYN0VkZVZLaTRGUFYxSEFjOEY1OXRkRTVTdGg4UzM2LUpqeUVGb0ZpSnNIOXhaSXE0Ykg0Q0NUeHZZTTZ1SWs2WHd1OUs4OGFDQXVxdG5KTlkxd1JyR3otajl0NDlRWUJVSW5xR25TMWtUYV83RzdZSkRLeVFLdlBmQTNiVGx3M1U?oc=5",
+          "published_at": "Sun, 15 Nov 2026 13:00:06 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "lcw_market_cap_usd": 7837798194,
+      "lcw_volume_24h_usd": 889357621,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.05961,
+          "range_low": 0.05783,
+          "last_close": 0.05921,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.06099,
+          "range_low": 0.05538,
+          "last_close": 0.05921,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.0679,
+          "range_low": 0.05538,
+          "last_close": 0.05902,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Chainlink",
+      "symbol": "LINK",
+      "coingecko_id": "chainlink",
+      "market_cap_rank": 17,
+      "price_usd": 9.27,
+      "market_cap_usd": 7110124407,
+      "fully_diluted_valuation_usd": 9271858488,
+      "volume_24h_usd": 435573282,
+      "volume_to_market_cap_pct": 6.1261,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 766849970.424884,
+      "total_supply": 1000000000.0,
+      "max_supply": 1000000000.0,
+      "ath_usd": 52.7,
+      "ath_change_pct": -82.40514,
+      "price_change_24h_pct": -2.19266,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_exchange_name": null,
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 7124674972,
+      "lcw_volume_24h_usd": 387750430,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 9.361,
+          "range_low": 9.067,
+          "last_close": 9.309,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 9.348,
+          "range_low": 8.567,
+          "last_close": 9.309,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 10.252,
+          "range_low": 8.567,
+          "last_close": 9.228,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Cardano",
+      "symbol": "ADA",
+      "coingecko_id": "cardano",
+      "market_cap_rank": 18,
+      "price_usd": 0.154371,
+      "market_cap_usd": 5799238403,
+      "fully_diluted_valuation_usd": 6946686274,
+      "volume_24h_usd": 495902803,
+      "volume_to_market_cap_pct": 8.5512,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 37566937361.013245,
+      "total_supply": 45000000000.0,
+      "max_supply": 45000000000.0,
+      "ath_usd": 3.09,
+      "ath_change_pct": -94.99918,
+      "price_change_24h_pct": -3.2381,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_exchange_name": null,
+      "news": [
+        {
+          "source": "Decrypt",
+          "title": "‘Roadmap is Complete,' Cardano Founder Charles Hoskinson Says",
+          "url": "https://decrypt.co/383221/roadmap-is-complete-cardano-founder-charles-hoskinson-says",
+          "published_at": "Fri, 13 Nov 2026 13:36:29 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "lcw_market_cap_usd": 6027753873,
+      "lcw_volume_24h_usd": 418147232,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.1564,
+          "range_low": 0.1496,
+          "last_close": 0.155,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.1575,
+          "range_low": 0.1425,
+          "last_close": 0.155,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.1755,
+          "range_low": 0.1425,
+          "last_close": 0.1547,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Stellar",
+      "symbol": "XLM",
+      "coingecko_id": "stellar",
+      "market_cap_rank": 20,
+      "price_usd": 0.138723,
+      "market_cap_usd": 4911828969,
+      "fully_diluted_valuation_usd": 6936378237,
+      "volume_24h_usd": 306601591,
+      "volume_to_market_cap_pct": 6.2421,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 35407559490.36014,
+      "total_supply": 50001786837.39707,
+      "max_supply": null,
+      "ath_usd": 0.875563,
+      "ath_change_pct": -84.15618,
+      "price_change_24h_pct": -1.90157,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_exchange_name": null,
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 4921955547,
+      "lcw_volume_24h_usd": 373334314,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.14091,
+          "range_low": 0.13727,
+          "last_close": 0.13966,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.14056,
+          "range_low": 0.1303,
+          "last_close": 0.13966,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.15065,
+          "range_low": 0.1303,
+          "last_close": 0.13911,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    }
+  ],
+  "results": [
+    {
+      "coin_name": "Ethereum",
+      "symbol": "ETH",
+      "coingecko_id": "ethereum",
+      "market_cap_rank": 2,
+      "price_usd": 1821.33,
+      "market_cap_usd": 222605353911,
+      "fully_diluted_valuation_usd": 222605353911,
+      "volume_24h_usd": 21853454525,
+      "volume_to_market_cap_pct": 9.8171,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 122221530.60130492,
+      "total_supply": 122221530.60130492,
+      "max_supply": null,
+      "ath_usd": 4946.05,
+      "ath_change_pct": -63.1761,
+      "price_change_24h_pct": -2.8024,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "ETHUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 1375418180.5149,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.001243,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "CoinDesk",
+          "title": "Ethereum scaling project MegaETH slashes staff by 20% as it pursues AI business",
+          "url": "https://www.coindesk.com/business/2026/11/14/ethereum-scaling-project-megaeth-slashes-staff-by-20-as-it-pursues-ai-business",
+          "published_at": "Sat, 14 Nov 2026 16:33:23 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Ethereum treasury firm BTCS sold ether at a loss to keep $64 million Aave loan healthy",
+          "url": "https://www.coindesk.com/markets/2026/11/13/ethereum-treasury-firm-btcs-sold-ether-at-a-loss-to-keep-usd64-million-aave-loan-healthy",
+          "published_at": "Fri, 13 Nov 2026 07:05:29 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "MegaETH parent cuts 20% of staff amid restructuring, AI push",
+          "url": "https://cointelegraph.com/news/megaeth-parent-cuts-20-percent-staff-ai-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "published_at": "Sat, 14 Nov 2026 08:12:30 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "The Block",
+          "title": "MEGA cuts 20% of workforce as former MegaETH Foundation restructures",
+          "url": "https://www.theblock.co/news/business/2026-11-13-megaeth-mega-layoffs-20-percent-restructuring-440206",
+          "published_at": "Fri, 13 Nov 2026 19:26:53 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "The Block",
+          "title": "Ethereum and Layer 1s Explained",
+          "url": "https://www.theblock.co/learn/campus/ethereum-and-layer-1s-explained-435883",
+          "published_at": "Fri, 13 Nov 2026 14:12:23 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Peter Schiff Warns Of ‘A Black Monday’ For BitMine And Ethereum ETFs If ETH Loses Key Support - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZ1UzV2hkbjRfQTB6ZjFIU3ZxV2hxN1B5MGZnSy1PeGxlSEdiekNhTWpYTzBmRmk4OE1qVFNZSS1jdVBQUW5aWWlDX2dfQlBXcDRTdmwyY09lZmU5Z19UTm1jX1hRLTNIT28zSkZ3WGZuVGtKTkE1VTNqaUVRWnBvdDh1R1lOTXo1TV80bFVwU1EyczdUTldhMS1YWGs?oc=5",
+          "published_at": "Sun, 15 Nov 2026 10:26:05 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum scaling project MegaETH slashes staff by 20% as it pursues AI business - CoinDesk",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeVUzWkdWN3k3TlAycEdwT21HZmgwNUh2Sms2YzMzS2Qzc3BKV1FqNENqLWJLdGlXU1NhYkhlbXg2TjlicUxVel9PME1kSW8tRVJuMEVoNm5TUnpNVjVLb0thMHBoVTlVVTNxSnowc1JsMGVmd25Nem5uLUtGcFo1dzZUTzV5ZEZLd3pkc251Mmg4MEE4TmViRkdCOEEzRml5bGQzaU4wRzVsUFFpdjBiSkdjOVJJZ0ZWZ3NOR0l0NUw?oc=5",
+          "published_at": "Sat, 14 Nov 2026 16:33:23 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "🚨 Bitcoin and Ethereum are BOUNCING BACK HARD! - Moomoo",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZVcwZ3o5bDBReno5RURiUDd5MERZX01Wem01UGZsZjZyX0hCZkFpOE8ycE9KbjdSdEo1MlVCbm5YQzNfOU9tQTh3dVZETHdLakgtUkhaSW5DZDBPU0NGTFZ6Tk0xc3UwNWMzbXhVU18tODRpWVV0TGpxQWpCVy1xSEhzZ1ltMUYyQlJaZV9OdzUtOGI3NXhveHd1TVhINUx3NjJKWjdzdzdhZXp2eHU1LQ?oc=5",
+          "published_at": "Sun, 15 Nov 2026 09:17:52 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum Flashes Death Cross as ETF Outflows Surge, Futures Open Interest Dives - Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRXJfZUgxeXcwejNwdUJLRFBMc2xsOC1oUkFoVFREY19CZC1KaHRXRUtsQm1SVXJEd2RhNzEyVTBCcUx2WTR1LWtXcmx3TjBzNlltdkNQV3owNE5GMGdUQTEwUXVvaEhxREo3QlZrY2pZNXp5S2FUT1FpQ0NNX0l1RnVfbUNwWnI1LW5IbDlDbU5TeV9oeDNrQmJOZHo2QnpHNEZNMFR3UUtLNkh4bF9JZkJCRHR2dEJBbUtWV1lwdHI1d1U?oc=5",
+          "published_at": "Sat, 14 Nov 2026 19:30:05 GMT",
+          "news_direction": "negative",
+          "keyword_signal": "negative"
+        },
+        {
+          "source": "Google News",
+          "title": "Almost $1.5 Billion Withdrawn From Bitcoin and Ethereum ETFs in a Single Week - CryptoPotato",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYnpxd28tUFcwYVo2ZU5wUGwyVkc0R0Via3hzTmtlS1ZUaDA1V09haHhESFBkV0RPajZVbW5jSUU0Q1J1MjRqSU5LWTBKYnEyRm1FYkhGSW1uMXUxaXFKRVh3b2RMMENMVUJPYjdRMHkwRkhFYjYwTHJEeFBrSGhMeERsak9pU3NPVjhxM2JhZnFUN216Z1dvNHNDY3BOSXRlTHhOZg?oc=5",
+          "published_at": "Sun, 15 Nov 2026 12:52:00 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum Tumbles As Rising Fed Rate Hike Odds Trigger Crypto Selloff - MarketForces Africa",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOM1hiLS15amtGVVYtdUpRTDZtZjFqM0dNNkFhN1otMHlBUFJFMUNfNlZZdXdCaXRBY3BiTFVCaEM0SUowdlZtYVVHNXBMdXp1X0ExV2NvWXZkdDdwdnA5cndNWlRYOGR1T2U5UHlSN0l5VVZ4Ti1zSlNpWWZlWXZJTW9EY3VXZXJWTGFITDF1a1VGalp4dHhiWkRtQQ?oc=5",
+          "published_at": "Sun, 15 Nov 2026 10:51:07 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum treasury firm BTCS sold ether at a loss to keep $64 million Aave loan healthy - CoinDesk",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRHFhRk1sNXA0eVBZTHM2TXZRNXNPbl9DS1l2QmE4UGVSM2tEN2Z6RUJWa2JVVW4ta1BaSkpxVHpxMWZoejZtRl85WEY5b1JlZzFid3R0bUVvSHJmQUhxeDM2cXdCOGd1c1RWek8tUnRfZGQyeGF0cHpUMlM3dWhlSkVESWpWa1hsYXVTbVk4bk5uWExBc21jbFF0SzVtWHB4R2FXNUNNTkpVZ01iRVFMWm11cndISGhzSVNfSnRGQlRadERic2U1ZGpKcE0?oc=5",
+          "published_at": "Fri, 13 Nov 2026 07:05:29 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum Price Analysis: Can ETH Bounce Back Before $1.5K Comes Into Play? - CryptoPotato",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxORlhtdXBFQzk5YVJNUjRjX2VHdkVjaDlHZTgxMmNFckxwUl9VVFcxNWpObHdwWXBLY0hQT3Q1a3dXRU9SZWpzbllLVC1UX3pEV0pQTklCcS1IU3FFQWxuRGxUWEZESUhtUkVtVzhWaXkzTm4tWjhjaFhyWld2ZWd1dUtkMDBhdTZJR2o1T0RvMDJQMlpOUk0yUDhxRGRydw?oc=5",
+          "published_at": "Sun, 15 Nov 2026 11:40:00 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Ethereum reserves on Binance hit five-year low as ETH price falls - Crypto News",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9HWWFBTFN6VV9xcFpTMWE4TlZNV2RxNm1ZalJwSUFlNm13UzJzSTdzYldGelFOSHhucDJWZzF0MElKc2xkSTZHSVpoX2w2Yy1laC1CRnoxdU5fVlVUUm5Tb3c0cS1KaHJZTEFUWFo3RGp6Sl9rTFE?oc=5",
+          "published_at": "Sun, 15 Nov 2026 10:12:12 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 14,
+      "lcw_market_cap_usd": 223141241705,
+      "lcw_volume_24h_usd": 24118824748,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1844.12,
+          "range_low": 1797.01,
+          "last_close": 1829.83,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1857.55,
+          "range_low": 1710.3,
+          "last_close": 1829.83,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 2065.61,
+          "range_low": 1710.3,
+          "last_close": 1822.77,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 16,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative",
+        "1 negative headline(s) matched"
+      ],
+      "directional_status": "MIXED_OR_EARLY",
+      "screening_status": "MIXED_OR_EARLY"
+    },
+    {
+      "coin_name": "XRP",
+      "symbol": "XRP",
+      "coingecko_id": "ripple",
+      "market_cap_rank": 6,
+      "price_usd": 0.9646,
+      "market_cap_usd": 61268111514,
+      "fully_diluted_valuation_usd": 96446081724,
+      "volume_24h_usd": 3922349570,
+      "volume_to_market_cap_pct": 6.4019,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 63516606953.0,
+      "total_supply": 99985583260.0,
+      "max_supply": 100000000000.0,
+      "ath_usd": 3.65,
+      "ath_change_pct": -73.54635,
+      "price_change_24h_pct": -2.58,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "XRPUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 280178484.16067,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.000152,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [
+        {
+          "source": "CoinDesk",
+          "title": "XRP crashes to its lowest since November 2024 as money leaves crypto",
+          "url": "https://www.coindesk.com/markets/2026/11/15/xrp-crashes-to-its-lowest-since-november-2024-as-money-leaves-crypto",
+          "published_at": "Sun, 15 Nov 2026 02:50:57 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Crypto Market Downturn Leaves Ether, XRP and Solana Down 22% - Bitcoin Foundation",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdnY1YmdIbXBNWERaVVI1bUhZRGxCeFg3N3V1cHo2NHp4b0s1eklXQWxPcmNLelI1Zzl3akVDUzk4dDJjSm5mUVBVX2dPeTgzUlBZSXhYM01UOGdIQTFyczBlMHU3Q05TRTQ3RXA4ZVdCNWs5c2NjR3owakNXT21iVF9NUGJXaHUtTVk0LWxmUlVUNXE4RW9PSm9tSkR0ZTVLYUQ3eFpn?oc=5",
+          "published_at": "Sun, 15 Nov 2026 08:56:46 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 2,
+      "lcw_market_cap_usd": 61332390229,
+      "lcw_volume_24h_usd": 3157801341,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.9776,
+          "range_low": 0.9499,
+          "last_close": 0.9686,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.9787,
+          "range_low": 0.8923,
+          "last_close": 0.9686,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1.0608,
+          "range_low": 0.8923,
+          "last_close": 0.9623,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Solana",
+      "symbol": "SOL",
+      "coingecko_id": "solana",
+      "market_cap_rank": 7,
+      "price_usd": 72.22,
+      "market_cap_usd": 42729818764,
+      "fully_diluted_valuation_usd": 46051165939,
+      "volume_24h_usd": 5019352127,
+      "volume_to_market_cap_pct": 11.7467,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 591629119.3452015,
+      "total_supply": 637615874.2796812,
+      "max_supply": null,
+      "ath_usd": 293.31,
+      "ath_change_pct": -75.37637,
+      "price_change_24h_pct": -3.8001,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "SOLUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 648766464.0175,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.001273,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [
+        {
+          "source": "Decrypt",
+          "title": "DTCC to Bring Tokenized Stocks and Treasuries to Solana in 2027",
+          "url": "https://decrypt.co/383132/dtcc-to-bring-tokenized-stocks-and-treasuries-to-solana-in-2027",
+          "published_at": "Thu, 12 Nov 2026 13:25:47 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Google News",
+          "title": "Crypto Market Downturn Leaves Ether, XRP and Solana Down 22% - Bitcoin Foundation",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdnY1YmdIbXBNWERaVVI1bUhZRGxCeFg3N3V1cHo2NHp4b0s1eklXQWxPcmNLelI1Zzl3akVDUzk4dDJjSm5mUVBVX2dPeTgzUlBZSXhYM01UOGdIQTFyczBlMHU3Q05TRTQ3RXA4ZVdCNWs5c2NjR3owakNXT21iVF9NUGJXaHUtTVk0LWxmUlVUNXE4RW9PSm9tSkR0ZTVLYUQ3eFpn?oc=5",
+          "published_at": "Sun, 15 Nov 2026 08:56:46 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 2,
+      "lcw_market_cap_usd": 42788480357,
+      "lcw_volume_24h_usd": 5074726989,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 73.22,
+          "range_low": 70.46,
+          "last_close": 72.57,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 73.6,
+          "range_low": 67.35,
+          "last_close": 72.57,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 83.9,
+          "range_low": 67.35,
+          "last_close": 72.26,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Monero",
+      "symbol": "XMR",
+      "coingecko_id": "monero",
+      "market_cap_rank": 12,
+      "price_usd": 501.52,
+      "market_cap_usd": 9444267469,
+      "fully_diluted_valuation_usd": 9444267469,
+      "volume_24h_usd": 161455598,
+      "volume_to_market_cap_pct": 1.7096,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 18831329.57165555,
+      "total_supply": 18831329.57165555,
+      "max_supply": null,
+      "ath_usd": 797.73,
+      "ath_change_pct": -37.13212,
+      "price_change_24h_pct": -4.45865,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "XMRUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 45770649.23891,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.01,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 9472375040,
+      "lcw_volume_24h_usd": 209694106,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 509.45,
+          "range_low": 483.65,
+          "last_close": 506.51,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 514.61,
+          "range_low": 455.03,
+          "last_close": 506.51,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 584.23,
+          "range_low": 455.03,
+          "last_close": 503.51,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Dogecoin",
+      "symbol": "DOGE",
+      "coingecko_id": "dogecoin",
+      "market_cap_rank": 13,
+      "price_usd": 0.058935,
+      "market_cap_usd": 9238466882,
+      "fully_diluted_valuation_usd": 9238590646,
+      "volume_24h_usd": 1127097915,
+      "volume_to_market_cap_pct": 12.2001,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 156756772860.16806,
+      "total_supply": 156758872860.16806,
+      "max_supply": null,
+      "ath_usd": 0.731578,
+      "ath_change_pct": -91.94412,
+      "price_change_24h_pct": -5.06023,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "DOGEUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 73344763.19794,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.000752,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "Google News",
+          "title": "Bitcoin Slides, Dogecoin Evolves and Kevin O’Leary Demands Clarity: Crypto Stories From This Week - Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZ005ejZYQ3BVVll6TWlXZkF2bjFyUGRYN0VkZVZLaTRGUFYxSEFjOEY1OXRkRTVTdGg4UzM2LUpqeUVGb0ZpSnNIOXhaSXE0Ykg0Q0NUeHZZTTZ1SWs2WHd1OUs4OGFDQXVxdG5KTlkxd1JyR3otajl0NDlRWUJVSW5xR25TMWtUYV83RzdZSkRLeVFLdlBmQTNiVGx3M1U?oc=5",
+          "published_at": "Sun, 15 Nov 2026 13:00:06 GMT",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "lcw_market_cap_usd": 7837798194,
+      "lcw_volume_24h_usd": 889357621,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.05961,
+          "range_low": 0.05783,
+          "last_close": 0.05921,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.06099,
+          "range_low": 0.05538,
+          "last_close": 0.05921,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.0679,
+          "range_low": 0.05538,
+          "last_close": 0.05902,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Chainlink",
+      "symbol": "LINK",
+      "coingecko_id": "chainlink",
+      "market_cap_rank": 17,
+      "price_usd": 9.27,
+      "market_cap_usd": 7110124407,
+      "fully_diluted_valuation_usd": 9271858488,
+      "volume_24h_usd": 435573282,
+      "volume_to_market_cap_pct": 6.1261,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 766849970.424884,
+      "total_supply": 1000000000.0,
+      "max_supply": 1000000000.0,
+      "ath_usd": 52.7,
+      "ath_change_pct": -82.40514,
+      "price_change_24h_pct": -2.19266,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_exchange_name": null,
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 7124674972,
+      "lcw_volume_24h_usd": 387750430,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 9.361,
+          "range_low": 9.067,
+          "last_close": 9.309,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 9.348,
+          "range_low": 8.567,
+          "last_close": 9.309,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 10.252,
+          "range_low": 8.567,
+          "last_close": 9.228,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Cardano",
+      "symbol": "ADA",
+      "coingecko_id": "cardano",
+      "market_cap_rank": 18,
+      "price_usd": 0.154371,
+      "market_cap_usd": 5799238403,
+      "fully_diluted_valuation_usd": 6946686274,
+      "volume_24h_usd": 495902803,
+      "volume_to_market_cap_pct": 8.5512,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 37566937361.013245,
+      "total_supply": 45000000000.0,
+      "max_supply": 45000000000.0,
+      "ath_usd": 3.09,
+      "ath_change_pct": -94.99918,
+      "price_change_24h_pct": -3.2381,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_exchange_name": null,
+      "news": [
+        {
+          "source": "Decrypt",
+          "title": "‘Roadmap is Complete,' Cardano Founder Charles Hoskinson Says",
+          "url": "https://decrypt.co/383221/roadmap-is-complete-cardano-founder-charles-hoskinson-says",
+          "published_at": "Fri, 13 Nov 2026 13:36:29 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "lcw_market_cap_usd": 6027753873,
+      "lcw_volume_24h_usd": 418147232,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.1564,
+          "range_low": 0.1496,
+          "last_close": 0.155,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.1575,
+          "range_low": 0.1425,
+          "last_close": 0.155,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.1755,
+          "range_low": 0.1425,
+          "last_close": 0.1547,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 10,
+      "long_reasons": [],
+      "short_reasons": [
+        "24h price change negative"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Bitcoin",
+      "symbol": "BTC",
+      "coingecko_id": "bitcoin",
+      "market_cap_rank": 1,
+      "price_usd": 65176,
+      "market_cap_usd": 1310849797377,
+      "fully_diluted_valuation_usd": 1310851035730,
+      "volume_24h_usd": 54795226358,
+      "volume_to_market_cap_pct": 4.1801,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 20112318.0,
+      "total_supply": 20112337.0,
+      "max_supply": 21000000.0,
+      "ath_usd": 126080,
+      "ath_change_pct": -48.30542,
+      "price_change_24h_pct": -1.96739,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "BTCUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 4654714134.39,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.001788,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin crashes to 3-month low below $63,000 as analyst flags fourth capitulation wave",
+          "url": "https://www.coindesk.com/markets/2026/11/14/bitcoin-drifts-back-to-usd65-000-deep-value-zone-says-analyst",
+          "published_at": "Sat, 14 Nov 2026 16:33:29 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Britain could turn wasted Scottish wind power into bitcoin to cut its $1.3 billion grid bill",
+          "url": "https://www.coindesk.com/policy/2026/11/13/britain-could-turn-wasted-scottish-wind-power-into-bitcoin-to-cut-its-usd1-3-billion-grid-bill",
+          "published_at": "Sat, 14 Nov 2026 13:00:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "A behind the scenes force may amplify bitcoin and ether price volatility",
+          "url": "https://www.coindesk.com/markets/2026/11/14/a-behind-the-scenes-force-may-amplify-bitcoin-and-ether-price-volatility",
+          "published_at": "Sat, 14 Nov 2026 12:57:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Satoshi-era wallet served in a $260 billion lawsuit moves 75 BTC it held since 2011",
+          "url": "https://www.coindesk.com/markets/2026/11/13/satoshi-era-wallet-served-in-a-usd260-billion-lawsuit-moves-75-btc-it-held-since-2011",
+          "published_at": "Sat, 14 Nov 2026 04:30:00 +0000",
+          "news_direction": "negative",
+          "keyword_signal": "negative"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin miners pay Paraguay $350 million a year, but AI is pushing them out",
+          "url": "https://www.coindesk.com/tech/2026/11/13/bitcoin-miners-pay-paraguay-usd350-million-a-year-but-ai-is-pushing-them-out",
+          "published_at": "Fri, 13 Nov 2026 23:30:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin plunges to $68,000 as Anthropic IPO frenzy adds to market jitters",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-slides-to-usd68k-as-nvidia-turmoil-anthropic-ipo-fuel-broader-market-sell-off",
+          "published_at": "Fri, 13 Nov 2026 18:39:58 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin heads for sixth weekly loss as Anthropic’s blockbuster IPO looms",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-heads-for-sixth-weekly-loss-as-anthropic-s-blockbuster-ipo-looms",
+          "published_at": "Fri, 13 Nov 2026 16:01:27 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin's momentum gauge is turning red, could send prices back below $60,000",
+          "url": "https://www.coindesk.com/daybook-us/2026/11/13/bitcoin-s-momentum-gauge-is-turning-red-could-send-prices-back-below-usd60-000",
+          "published_at": "Fri, 13 Nov 2026 12:14:22 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin hits 12-week low as dollar rallies on interest-rate outlook, liquidations top $1.6 billion",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-hits-12-week-low-as-dollar-rallies-on-interest-rate-outlook-liquidations-top-usd1-6-billion",
+          "published_at": "Fri, 13 Nov 2026 11:52:25 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin eyes bear market lows as late summer rally mostly wiped out",
+          "url": "https://www.coindesk.com/tech/2026/11/13/live-news-bitcoin-drops-below-200-week-moving-average-as-dollar-strength-pressures-risk-assets",
+          "published_at": "Fri, 13 Nov 2026 09:16:58 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin firm Nakamoto pushes $60 million Kraken loan repayment to 2027 to extend its 'runway'",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-firm-nakamoto-owes-kraken-usd165-million-more-than-its-entire-market-value",
+          "published_at": "Fri, 13 Nov 2026 06:03:41 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin ETFs are now down over $1.5 billion in net outflows for the year",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-etfs-are-now-down-over-usd1-5-billion-in-net-outflows-for-the-year",
+          "published_at": "Fri, 13 Nov 2026 05:45:26 +0000",
+          "news_direction": "negative",
+          "keyword_signal": "negative"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "SpaceX-Tesla merger talks put 30,000 bitcoin back in focus",
+          "url": "https://www.coindesk.com/markets/2026/11/13/spacex-tesla-merger-talks-put-30-000-bitcoin-back-in-focus",
+          "published_at": "Fri, 13 Nov 2026 05:08:59 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "CoinDesk",
+          "title": "Bitcoin dips below $70,000 as Dollar Index hits 19-month high",
+          "url": "https://www.coindesk.com/markets/2026/11/13/bitcoin-dips-below-usd70-000-as-selloff-gathers-pace",
+          "published_at": "Fri, 13 Nov 2026 03:37:00 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        },
+        {
+          "source": "Cointelegraph",
+          "title": "Bitcoin falls to four-month low near $62K as crypto selloff deepens",
+          "url": "https://cointelegraph.com/markets/bitcoin-four-month-low-62k-crypto-market-selloff?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+          "published_at": "Sun, 15 Nov 2026 10:23:17 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 15,
+      "lcw_market_cap_usd": 1311530239080,
+      "lcw_volume_24h_usd": 46020542421,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 66092.3,
+          "range_low": 64637.8,
+          "last_close": 65406.3,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 66163.5,
+          "range_low": 61962.5,
+          "last_close": 65406.3,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 74191.8,
+          "range_low": 61962.5,
+          "last_close": 65327.5,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 7,
+      "long_reasons": [],
+      "short_reasons": [
+        "2 negative headline(s) matched"
+      ],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "BNB",
+      "symbol": "BNB",
+      "coingecko_id": "binancecoin",
+      "market_cap_rank": 4,
+      "price_usd": 593.68,
+      "market_cap_usd": 78075637443,
+      "fully_diluted_valuation_usd": 78075637443,
+      "volume_24h_usd": 1283598923,
+      "volume_to_market_cap_pct": 1.644,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 131510556.79,
+      "total_supply": 131510556.79,
+      "max_supply": 200000000.0,
+      "ath_usd": 1369.99,
+      "ath_change_pct": -56.66518,
+      "price_change_24h_pct": -1.91653,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "BNBUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 332744783.96209997,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 60572947670,
+      "lcw_volume_24h_usd": 1093029665,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 599.91,
+          "range_low": 588.67,
+          "last_close": 596.91,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 599.91,
+          "range_low": 566.09,
+          "last_close": 596.91,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 683.07,
+          "range_low": 566.09,
+          "last_close": 596.14,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "TRON",
+      "symbol": "TRX",
+      "coingecko_id": "tron",
+      "market_cap_rank": 8,
+      "price_usd": 0.30684,
+      "market_cap_usd": 29162723576,
+      "fully_diluted_valuation_usd": 29162769886,
+      "volume_24h_usd": 417995536,
+      "volume_to_market_cap_pct": 1.4333,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 95042001136.59187,
+      "total_supply": 95042152063.68297,
+      "max_supply": null,
+      "ath_usd": 0.431288,
+      "ath_change_pct": -28.85494,
+      "price_change_24h_pct": -1.61565,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "TRXUSDT_PERP.A",
+      "coinalyze_exchange": "A",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 67986178.28214,
+      "oi_timestamp_utc": null,
+      "funding_rate": -0.020666,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Binance",
+      "news": [
+        {
+          "source": "Decrypt",
+          "title": "Tron, Tether and Chainalysis Form a New Crypto-Crime Task Force—Replacing One That Just Collapsed",
+          "url": "https://decrypt.co/383139/tron-tether-chainalysis-new-crypto-crime-task-force-replacing-trm",
+          "published_at": "Thu, 12 Nov 2026 16:36:02 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "lcw_market_cap_usd": 26649762288,
+      "lcw_volume_24h_usd": 468694421,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.31029,
+          "range_low": 0.30596,
+          "last_close": 0.30699,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.31029,
+          "range_low": 0.30462,
+          "last_close": 0.30699,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.3175,
+          "range_low": 0.30462,
+          "last_close": 0.30895,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Hyperliquid",
+      "symbol": "HYPE",
+      "coingecko_id": "hyperliquid",
+      "market_cap_rank": 10,
+      "price_usd": 67.35,
+      "market_cap_usd": 16011902636,
+      "fully_diluted_valuation_usd": 63976122709,
+      "volume_24h_usd": 1782775053,
+      "volume_to_market_cap_pct": 11.1341,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 237730949.46000004,
+      "total_supply": 949862408.0,
+      "max_supply": 1000000000.0,
+      "ath_usd": 97.96,
+      "ath_change_pct": -31.24637,
+      "price_change_24h_pct": 0.03504,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "HYPEUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 230218459.64145,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.01,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [
+        {
+          "source": "The Block",
+          "title": "Hyperliquid leapfrogs Bybit, Kraken and OKX in open interest as Q3 positions grow 80%",
+          "url": "https://www.theblock.co/news/markets/2026-11-13-hyperliquid-leapfrogs-bybit-kraken-okx-open-interest-q3-positions-grow-440053",
+          "published_at": "Fri, 13 Nov 2026 16:37:26 +0000",
+          "news_direction": "neutral",
+          "keyword_signal": "neutral"
+        }
+      ],
+      "news_count": 1,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "Coinalyze"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 68.975,
+          "range_low": 65.373,
+          "last_close": 67.989,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 68.975,
+          "range_low": 60.017,
+          "last_close": 67.989,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 75.312,
+          "range_low": 60.017,
+          "last_close": 67.823,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Zcash",
+      "symbol": "ZEC",
+      "coingecko_id": "zcash",
+      "market_cap_rank": 11,
+      "price_usd": 897.01,
+      "market_cap_usd": 15287563257,
+      "fully_diluted_valuation_usd": 15287806083,
+      "volume_24h_usd": 1179923125,
+      "volume_to_market_cap_pct": 7.7182,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 17042769.43656204,
+      "total_supply": 17043040.14213469,
+      "max_supply": 21000000.0,
+      "ath_usd": 3191.93,
+      "ath_change_pct": -71.89751,
+      "price_change_24h_pct": 0.98931,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_contract": "ZECUSDT.6",
+      "coinalyze_exchange": "6",
+      "coinalyze_market_type": "stable-margined perpetual",
+      "oi": 140301801.5104,
+      "oi_timestamp_utc": null,
+      "funding_rate": 0.01,
+      "funding_timestamp_utc": null,
+      "coinalyze_data_source": "Coinalyze",
+      "coinalyze_data_available": true,
+      "coinalyze_exchange_name": "Bybit",
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 13589071437,
+      "lcw_volume_24h_usd": 1300321844,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch",
+        "Coinalyze"
+      ],
+      "data_coverage": 3,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 928.07,
+          "range_low": 891.67,
+          "last_close": 908.53,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 929.89,
+          "range_low": 800.99,
+          "last_close": 908.53,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 1006.31,
+          "range_low": 800.99,
+          "last_close": 918.54,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    },
+    {
+      "coin_name": "Stellar",
+      "symbol": "XLM",
+      "coingecko_id": "stellar",
+      "market_cap_rank": 20,
+      "price_usd": 0.138723,
+      "market_cap_usd": 4911828969,
+      "fully_diluted_valuation_usd": 6936378237,
+      "volume_24h_usd": 306601591,
+      "volume_to_market_cap_pct": 6.2421,
+      "liquidity_metric_type": "24h aggregate volume / market cap proxy; not order-book depth or bid-ask spread",
+      "circulating_supply": 35407559490.36014,
+      "total_supply": 50001786837.39707,
+      "max_supply": null,
+      "ath_usd": 0.875563,
+      "ath_change_pct": -84.15618,
+      "price_change_24h_pct": -1.90157,
+      "market_data_source": "CoinGecko",
+      "identity_status": "market-listing-match",
+      "data_timestamp_utc": "2026-11-15T14:09:29.137199+00:00",
+      "coinalyze_exchange_name": null,
+      "news": [],
+      "news_count": 0,
+      "lcw_market_cap_usd": 4921955547,
+      "lcw_volume_24h_usd": 373334314,
+      "data_coverage_sources": [
+        "CoinGecko",
+        "LiveCoinWatch"
+      ],
+      "data_coverage": 2,
+      "breakout_analysis": {
+        "15m": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.14091,
+          "range_low": 0.13727,
+          "last_close": 0.13966,
+          "last_candle_utc": "2026-11-15T13:45:00+00:00",
+          "reference_candles": 20
+        },
+        "1h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.14056,
+          "range_low": 0.1303,
+          "last_close": 0.13966,
+          "last_candle_utc": "2026-11-15T13:00:00+00:00",
+          "reference_candles": 20
+        },
+        "4h": {
+          "status": "INSIDE_RANGE",
+          "range_high": 0.15065,
+          "range_low": 0.1303,
+          "last_close": 0.13911,
+          "last_candle_utc": "2026-11-15T08:00:00+00:00",
+          "reference_candles": 20
+        }
+      },
+      "candle_data_source": "Bitunix Futures",
+      "candle_data_source_by_timeframe": {
+        "15m": "Bitunix Futures",
+        "1h": "Bitunix Futures",
+        "4h": "Bitunix Futures"
+      },
+      "candle_data_coverage": {
+        "15m": 100,
+        "1h": 100,
+        "4h": 100
+      },
+      "candle_data_minimum_required": 22,
+      "candle_data_validity": {
+        "15m": true,
+        "1h": true,
+        "4h": true
+      },
+      "data_coverage_note": "Coverage is source presence, not a quality score. Coinalyze represents one mapped perpetual market, not exchange-wide aggregation.",
+      "higher_timeframe_alignment": "NONE",
+      "15m_confirmation": "WAIT",
+      "long_score": 0,
+      "short_score": 0,
+      "long_reasons": [],
+      "short_reasons": [],
+      "directional_status": "NEUTRAL",
+      "screening_status": "NEUTRAL"
+    }
+  ],
+  "disclaimer": "Screening only, not financial advice. Breakout/breakdown candidates are based on last available candle vs prior 20 candles and are not guaranteed confirmed retests. Manually verify chart, spot liquidity, order book, token unlocks and news context before any trade."
+}
