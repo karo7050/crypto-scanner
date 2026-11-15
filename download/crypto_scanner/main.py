@@ -21,6 +21,13 @@ import copy
 import logging
 from datetime import datetime
 
+# تنظیم منطقه زمانی تهران برای همه خروجی‌ها
+os.environ['TZ'] = 'Asia/Tehran'
+try:
+    time.tzset()
+except AttributeError:
+    pass
+
 # اضافه کردن مسیر پروژه
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -40,7 +47,7 @@ logging.basicConfig(
     handlers=[
         logging.StreamHandler(),
         logging.FileHandler(
-            os.path.join(config.OUTPUT_DIR, f'scanner_{datetime.now().strftime("%Y%m%d_%H%M%S")}.log'),
+            os.path.join(config.OUTPUT_DIR, f'scanner_{config.tehran_now().strftime("%Y%m%d_%H%M%S")}.log'),
             encoding='utf-8'
         )
     ]
@@ -52,7 +59,7 @@ def main():
     print("=" * 70)
     print("اسکنر کریپتو - تحلیل چند تایم فریم + نقدینگی + Order Book")
     print("=" * 70)
-    print(f"زمان شروع: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"زمان شروع: {config.tehran_now().strftime('%Y-%m-%d %H:%M:%S')} (تهران)")
     print(f"حداقل مارکت کپ: ${config.MIN_MARKET_CAP_USD:,.0f}")
     print(f"تایم فریم‌ها: {' → '.join(config.TIMEFRAMES)}")
     print(f"خروجی: 10 لانگ + 10 شورت")

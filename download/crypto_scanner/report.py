@@ -43,7 +43,7 @@ class ReportGenerator:
     @classmethod
     def generate(cls, signals: Dict, all_scored: list, scan_summary: Dict) -> str:
         """تولید فایل Excel کامل"""
-        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        timestamp = config.tehran_now().strftime('%Y%m%d_%H%M%S')
         filename = config.OUTPUT_FILE.format(timestamp=timestamp)
         filepath = os.path.join(config.OUTPUT_DIR, filename)
 
@@ -73,7 +73,7 @@ class ReportGenerator:
         ws.merge_cells('A1:F1')
         ws['A1'].alignment = cls.CENTER
 
-        ws['A2'] = f"زمان تولید: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
+        ws['A2'] = f"زمان تولید: {config.tehran_now().strftime('%Y-%m-%d %H:%M:%S')}"
         ws['A2'].font = cls.BODY_FONT
         ws.merge_cells('A2:F2')
 

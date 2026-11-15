@@ -148,7 +148,7 @@ def header_footer(canvas, doc):
     canvas.setFont('Vazir', 8)
     canvas.setFillColor(colors.HexColor('#888888'))
     canvas.drawString(2 * cm, A4[1] - 1.2 * cm, fa('اسکنر کریپتو - گزارش سیگنال‌های لانگ و شورت'))
-    canvas.drawRightString(A4[0] - 2 * cm, A4[1] - 1.2 * cm, datetime.now().strftime('%Y-%m-%d %H:%M'))
+    canvas.drawRightString(A4[0] - 2 * cm, A4[1] - 1.2 * cm, config.tehran_now().strftime('%Y-%m-%d %H:%M'))
     # خط زیر هدر
     canvas.setStrokeColor(colors.HexColor('#CCCCCC'))
     canvas.line(2 * cm, A4[1] - 1.4 * cm, A4[0] - 2 * cm, A4[1] - 1.4 * cm)
@@ -160,7 +160,7 @@ def header_footer(canvas, doc):
 # ============ تولید گزارش ============
 def generate_pdf(signals: Dict, all_scored: list, scan_summary: Dict) -> str:
     """تولید فایل PDF کامل"""
-    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    timestamp = config.tehran_now().strftime('%Y%m%d_%H%M%S')
     filename = f'crypto_signals_{timestamp}.pdf'
     filepath = os.path.join(config.OUTPUT_DIR, filename)
 
@@ -188,7 +188,7 @@ def generate_pdf(signals: Dict, all_scored: list, scan_summary: Dict) -> str:
 
     # جدول اطلاعات خلاصه
     summary_data = [
-        [fa('تاریخ تولید'), datetime.now().strftime('%Y-%m-%d %H:%M:%S')],
+        [fa('تاریخ تولید'), config.tehran_now().strftime('%Y-%m-%d %H:%M:%S')],
         [fa('حداقل مارکت کپ'), f'${config.MIN_MARKET_CAP_USD:,.0f}'],
         [fa('تایم فریم‌های تحلیل'), ' → '.join(config.TIMEFRAMES)],
         [fa('تعداد کوین‌های اسکن شده'), str(scan_summary.get('total_scanned', 0))],

@@ -64,7 +64,7 @@ logging.basicConfig(
     handlers=[
         logging.StreamHandler(),
         logging.FileHandler(
-            os.path.join(LOG_DIR, f'scheduler_{datetime.now().strftime("%Y%m%d")}.log'),
+            os.path.join(LOG_DIR, f'scheduler_{datetime.now(TEHRAN_TZ).strftime("%Y%m%d")}.log'),
             encoding='utf-8'
         ),
     ]

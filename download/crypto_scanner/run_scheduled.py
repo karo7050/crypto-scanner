@@ -18,7 +18,14 @@ import sys
 import os
 import time
 import logging
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
+
+# تنظیم منطقه زمانی تهران برای همه خروجی‌ها
+os.environ['TZ'] = 'Asia/Tehran'
+try:
+    time.tzset()
+except AttributeError:
+    pass  # ویندوز tzset ندارد
 
 # اضافه کردن مسیر پروژه
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -39,7 +46,7 @@ import copy
 # تنظیم لاگینگ
 log_file = os.path.join(
     config.OUTPUT_DIR,
-    f'scheduled_{datetime.now().strftime("%Y%m%d")}.log'
+    f'scheduled_{config.tehran_now().strftime("%Y%m%d")}.log'
 )
 logging.basicConfig(
     level=logging.INFO,
@@ -61,7 +68,7 @@ def run_scan_and_send():
     """
     start_time = time.time()
     logger.info("=" * 60)
-    logger.info(f"شروع اجرای زمان‌بندی‌شده: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    logger.info(f"شروع اجرای زمان‌بندی‌شده: {config.tehran_now().strftime('%Y-%m-%d %H:%M:%S')} (تهران)")
     logger.info("=" * 60)
 
     # ============ راه‌اندازی ============

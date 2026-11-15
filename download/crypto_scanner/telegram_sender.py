@@ -133,7 +133,7 @@ class TelegramSender:
             success = False
 
         # 3. ارسال فایل PDF
-        pdf_caption = f"📊 گزارش اسکنر کریپتو - {datetime.now().strftime('%H:%M')} (تهران)"
+        pdf_caption = f"📊 گزارش اسکنر کریپتو - {config.tehran_now().strftime('%H:%M')} (تهران)"
         if event_guidance and event_guidance.get('has_events'):
             nearest = event_guidance.get('nearest_event', {})
             if nearest:
@@ -143,7 +143,7 @@ class TelegramSender:
 
         # 4. ارسال فایل Excel
         if os.path.exists(excel_path):
-            excel_caption = f"📋 فایل Excel - {datetime.now().strftime('%H:%M')}"
+            excel_caption = f"📋 فایل Excel - {config.tehran_now().strftime('%H:%M')}"
             if not self.send_document(excel_path, excel_caption):
                 pass
 
@@ -196,7 +196,7 @@ class TelegramSender:
     @staticmethod
     def _build_summary_message(signals: Dict, scan_summary: Dict, event_guidance: Dict = None) -> str:
         """ساخت پیام خلاصه با برترین سیگنال‌ها + تحلیل حجم (HTML)"""
-        now = datetime.now()
+        now = config.tehran_now()
         msg = []
         msg.append(f"<b>📊 گزارش اسکنر کریپتو</b>")
         msg.append(f"🕐 {now.strftime('%Y-%m-%d %H:%M')} (تهران)")

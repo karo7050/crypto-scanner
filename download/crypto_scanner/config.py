@@ -3,6 +3,18 @@
 Crypto Scanner Configuration
 """
 import os
+from datetime import datetime, timezone, timedelta
+
+# ============ منطقه زمانی تهران (UTC+3:30) ============
+TEHRAN_TZ = timezone(timedelta(hours=3, minutes=30))
+
+def tehran_now() -> datetime:
+    """دریافت زمان فعلی تهران"""
+    return datetime.now(TEHRAN_TZ)
+
+def tehran_now_str(fmt: str = '%Y-%m-%d %H:%M:%S') -> str:
+    """دریافت زمان فعلی تهران به صورت رشته"""
+    return tehran_now().strftime(fmt)
 
 # ============ تنظیمات کلی ============
 MIN_MARKET_CAP_USD = 100_000_000  # حداقل مارکت کپ 100 میلیون دلار
