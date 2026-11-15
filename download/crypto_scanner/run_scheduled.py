@@ -33,6 +33,7 @@ from entry_exit import EntryExitCalculator
 from report import ReportGenerator
 from pdf_report import generate_pdf
 from telegram_sender import TelegramSender
+from events_calendar import EconomicEventsCalendar
 import copy
 
 # تنظیم لاگینگ
@@ -173,6 +174,26 @@ def run_scan_and_send():
 
     top_signals_final = {'long': long_list, 'short': short_list}
 
+    # ============ تحلیل حجم ورود برای هر سیگنال ============
+    logger.info("تحلیل حجم معاملات 1h و 15m برای نقطه ورود...")
+    for signal_list in [long_list, short_list]:
+        for signal in signal_list:
+            try:
+                analysis = signal.get('_analysis')
+                if analysis:
+                    volume_entry = MultiTimeframeAnalyzer.analyze_volume_entry(analysis)
+                    signal['volume_entry'] = volume_entry
+            except Exception as e:
+                logger.warning(f"خطا در تحلیل حجم: {e}")
+                signal['volume_entry'] = {}
+
+    # ============ دریافت رویدادهای اقتصادی ============
+    logger.info("بررسی رویدادهای اقتصادی پیش‌رو...")
+    calendar = EconomicEventsCalendar()
+    events = calendar.get_upcoming_events(hours_ahead=24)
+    event_guidance = calendar.get_event_guidance(events)
+    logger.info(f"رویدادهای پیش‌رو: {len(events)} مورد | سطح ریسک: {event_guidance['risk_level']}")
+
     # ============ تولید گزارش ============
     logger.info("گام 7/7: تولید گزارش‌ها...")
     duration = time.time() - start_time
@@ -207,7 +228,7 @@ def run_scan_and_send():
         logger.info("  export TELEGRAM_CHAT_ID='your_chat_id'")
     else:
         if pdf_path:
-            success = tg.send_scan_report(pdf_path, excel_path, top_signals_final, scan_summary)
+            success = tg.send_scan_report(pdf_path, excel_path, top_signals_final, scan_summary, event_guidance)
             if success:
                 logger.info("✓ گزارش با موفقیت به تلگرام ارسال شد")
             else:

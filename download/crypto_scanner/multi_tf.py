@@ -166,3 +166,148 @@ class MultiTimeframeAnalyzer:
             'total_phase_score': total_phase_score,
             'overall_structure': overall_structure,
         }
+
+    # ----------------- تحلیل حجم برای ورود (1h و 15m) -----------------
+    @staticmethod
+    def analyze_volume_entry(analysis: Dict) -> Dict:
+        """
+        تحلیل حجم معاملات در تایم فریم‌های 1h و 15m برای تعیین نقطه ورود
+        - حجم در حال افزایش = تایید ورود
+        - حجم در حال کاهش = هشدار خروج/احتیاط
+        - حجم ناگهانی (Spike) = سیگنال قوی ورود
+        """
+        result = {
+            '1h': {},
+            '15m': {},
+            'entry_signal': 'خنثی',
+            'entry_score': 0,
+            'volume_trend': 'نامشخص',
+            'recommendation': '',
+        }
+
+        for tf in ['1h', '15m']:
+            tf_data = analysis.get(tf)
+            if tf_data is None:
+                continue
+
+            df = tf_data.get('dataframe')
+            state = tf_data.get('state', {})
+
+            if df is None or len(df) < 20:
+                continue
+
+            # حجم 5 کندل اخیر
+            recent_volume = df['volume'].tail(5)
+            # میانگین حجم 20 کندل
+            avg_volume = df['volume'].tail(20).mean()
+            # حجم آخرین کندل
+            last_volume = float(df['volume'].iloc[-1])
+            # قیمت آخرین کندل
+            last_close = float(df['close'].iloc[-1])
+            # قیمت 5 کندل قبل
+            prev_close = float(df['close'].iloc[-5])
+
+            # نسبت حجم فعلی به میانگین
+            vol_ratio = last_volume / avg_volume if avg_volume > 0 else 1
+
+            # روند حجم (افزایشی/کاهشی)
+            vol_ma5 = recent_volume.mean()
+            vol_ma20 = avg_volume
+            vol_trend = 'افزایشی' if vol_ma5 > vol_ma20 * 1.1 else 'کاهشی' if vol_ma5 < vol_ma20 * 0.9 else 'ثابت'
+
+            # تغییر قیمت در 5 کندل اخیر
+            price_change_pct = ((last_close - prev_close) / prev_close * 100) if prev_close > 0 else 0
+
+            # شناسایی Volume Spike (حجم ناگهانی)
+            is_spike = vol_ratio > 2.0
+
+            # شناسایی Volume Surge (افزایش حجم تدریجی)
+            is_surge = vol_trend == 'افزایشی' and vol_ratio > 1.3
+
+            # شناسایی Volume Dry Up (خشک شدن حجم)
+            is_dry = vol_ratio < 0.5
+
+            # تایید حجم با قیمت
+            if vol_ratio > 1.3 and price_change_pct > 0:
+                vol_price_confirm = 'تایید صعودی'  # حجم بالا + قیمت در حال رشد
+            elif vol_ratio > 1.3 and price_change_pct < 0:
+                vol_price_confirm = 'تایید نزولی'  # حجم بالا + قیمت در حال افت
+            elif vol_ratio < 0.7:
+                vol_price_confirm = 'عدم تایید (حجم کم)'
+            else:
+                vol_price_confirm = 'خنثی'
+
+            result[tf] = {
+                'last_volume': last_volume,
+                'avg_volume': float(avg_volume),
+                'vol_ratio': round(vol_ratio, 2),
+                'vol_trend': vol_trend,
+                'price_change_5candles_pct': round(price_change_pct, 2),
+                'is_spike': is_spike,
+                'is_surge': is_surge,
+                'is_dry': is_dry,
+                'vol_price_confirm': vol_price_confirm,
+            }
+
+        # محاسبه سیگنال ورود کلی
+        entry_score = 0
+        signals = []
+
+        # تحلیل 1h
+        h1 = result.get('1h', {})
+        if h1:
+            if h1.get('is_spike'):
+                entry_score += 3
+                signals.append(f"Spike حجم در 1h ({h1['vol_ratio']}x)")
+            elif h1.get('is_surge'):
+                entry_score += 2
+                signals.append(f"Surge حجم در 1h ({h1['vol_ratio']}x)")
+            elif h1.get('is_dry'):
+                entry_score -= 2
+                signals.append(f"حجم خشک در 1h ({h1['vol_ratio']}x)")
+
+            if h1.get('vol_price_confirm') == 'تایید صعودی':
+                entry_score += 1
+            elif h1.get('vol_price_confirm') == 'تایید نزولی':
+                entry_score -= 1
+
+        # تحلیل 15m
+        m15 = result.get('15m', {})
+        if m15:
+            if m15.get('is_spike'):
+                entry_score += 2
+                signals.append(f"Spike حجم در 15m ({m15['vol_ratio']}x)")
+            elif m15.get('is_surge'):
+                entry_score += 1
+                signals.append(f"Surge حجم در 15m ({m15['vol_ratio']}x)")
+            elif m15.get('is_dry'):
+                entry_score -= 1
+                signals.append(f"حجم خشک در 15m ({m15['vol_ratio']}x)")
+
+            if m15.get('vol_price_confirm') == 'تایید صعودی':
+                entry_score += 1
+            elif m15.get('vol_price_confirm') == 'تایید نزولی':
+                entry_score -= 1
+
+        # تعیین سیگنال نهایی
+        if entry_score >= 4:
+            result['entry_signal'] = 'ورود قوی (حجم تایید می‌کند)'
+            result['recommendation'] = 'حجم معاملات تایید کننده ورود است. نقطه ورود مناسب.'
+        elif entry_score >= 2:
+            result['entry_signal'] = 'ورود با احتیاط'
+            result['recommendation'] = 'حجم متوسط است. با حجم کوچک‌تر وارد شوید.'
+        elif entry_score <= -3:
+            result['entry_signal'] = 'هشدار خروج'
+            result['recommendation'] = 'حجم در حال کاهش است. از باز کردن پوزیشن جدید خودداری کنید.'
+        elif entry_score <= -1:
+            result['entry_signal'] = 'احتیاط (حجم کم)'
+            result['recommendation'] = 'حجم پایین است. منتظر تایید حجم بمانید.'
+        else:
+            result['entry_signal'] = 'خنثی'
+            result['recommendation'] = 'حجم نرمال است. منتظر سیگنال واضح‌تر بمانید.'
+
+        result['entry_score'] = entry_score
+        result['signals'] = signals
+        result['volume_trend'] = h1.get('vol_trend', 'نامشخص') if h1 else 'نامشخص'
+
+        return result

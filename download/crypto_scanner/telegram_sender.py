@@ -103,12 +103,13 @@ class TelegramSender:
             return False
 
     # ----------------- ارسال گزارش کامل اسکنر -----------------
-    def send_scan_report(self, pdf_path: str, excel_path: str, signals: Dict, scan_summary: Dict) -> bool:
+    def send_scan_report(self, pdf_path: str, excel_path: str, signals: Dict, scan_summary: Dict, event_guidance: Dict = None) -> bool:
         """
         ارسال کامل گزارش اسکنر:
-        1. پیام خلاصه با برترین سیگنال‌ها
-        2. فایل PDF
-        3. فایل Excel
+        1. پیام هشدار رویداد (در صورت وجود رویداد مهم)
+        2. پیام خلاصه با برترین سیگنال‌ها + تحلیل حجم
+        3. فایل PDF
+        4. فایل Excel
         """
         if not self.is_configured():
             logger.warning("تلگرام پیکربندی نشده. گزارش ارسال نشد.")
@@ -116,30 +117,85 @@ class TelegramSender:
 
         success = True
 
-        # 1. ارسال پیام خلاصه
-        summary_msg = self._build_summary_message(signals, scan_summary)
+        # 1. ارسال هشدار رویداد اقتصادی (در صورت وجود)
+        if event_guidance and event_guidance.get('has_events'):
+            event_msg = self._build_event_message(event_guidance)
+            if event_msg:
+                self.send_message(event_msg)
+                # اگر رویداد بحرانی است، مکث کوتاه
+                if event_guidance.get('risk_level') == 'critical':
+                    import time
+                    time.sleep(1)
+
+        # 2. ارسال پیام خلاصه با تحلیل حجم
+        summary_msg = self._build_summary_message(signals, scan_summary, event_guidance)
         if not self.send_message(summary_msg):
             success = False
-            logger.warning("ارسال پیام خلاصه ناموفق بود")
 
-        # 2. ارسال فایل PDF
-        pdf_caption = f"گزارش PDF اسکنر کریپتو - {datetime.now().strftime('%Y-%m-%d %H:%M')} (تهران)"
+        # 3. ارسال فایل PDF
+        pdf_caption = f"📊 گزارش اسکنر کریپتو - {datetime.now().strftime('%H:%M')} (تهران)"
+        if event_guidance and event_guidance.get('has_events'):
+            nearest = event_guidance.get('nearest_event', {})
+            if nearest:
+                pdf_caption += f"\n⚠ رویداد پیش‌رو: {nearest.get('name', '')}"
         if not self.send_document(pdf_path, pdf_caption):
             success = False
 
-        # 3. ارسال فایل Excel (اختیاری)
+        # 4. ارسال فایل Excel
         if os.path.exists(excel_path):
-            excel_caption = f"فایل Excel با داده‌های کامل - {datetime.now().strftime('%Y-%m-%d %H:%M')}"
+            excel_caption = f"📋 فایل Excel - {datetime.now().strftime('%H:%M')}"
             if not self.send_document(excel_path, excel_caption):
-                # خطای Excel بحرانی نیست
                 pass
 
         return success
 
+    # ----------------- ساخت پیام رویداد -----------------
+    @staticmethod
+    def _build_event_message(event_guidance: Dict) -> str:
+        """ساخت پیام هشدار رویداد اقتصادی"""
+        if not event_guidance or not event_guidance.get('has_events'):
+            return ''
+
+        risk_level = event_guidance.get('risk_level', 'low')
+        message = event_guidance.get('message', '')
+        recommendations = event_guidance.get('recommendations', [])
+        nearest = event_guidance.get('nearest_event', {})
+        hours_until = event_guidance.get('hours_until_nearest', 0)
+
+        # انتخاب ایموجی بر اساس سطح ریسک
+        if risk_level == 'critical':
+            emoji = '🚨'
+        elif risk_level == 'high':
+            emoji = '⚠'
+        elif risk_level == 'medium':
+            emoji = '📋'
+        else:
+            emoji = 'ℹ'
+
+        msg = []
+        msg.append(f"{emoji} <b>هشدار رویداد اقتصادی</b>")
+        msg.append(f"━━━━━━━━━━━━━━━━━━━━")
+        msg.append(f"<b>{message}</b>")
+        if nearest:
+            msg.append(f"")
+            msg.append(f"📅 رویداد: <b>{nearest.get('name', '')}</b>")
+            msg.append(f"⏰ زمان: {nearest.get('typical_time_tehran', 'نامشخص')} (تهران)")
+            msg.append(f"📊 تاثیر: {nearest.get('impact', '').upper()}")
+            msg.append(f"🕐 تا رویداد: <b>{hours_until:.1f} ساعت</b>")
+            msg.append(f"📝 {nearest.get('description', '')}")
+        msg.append("")
+        msg.append(f"<b>توصیه‌ها:</b>")
+        for rec in recommendations:
+            msg.append(f"  {rec}")
+        msg.append("")
+        msg.append("━━━━━━━━━━━━━━━━━━━━")
+
+        return '\n'.join(msg)
+
     # ----------------- ساخت پیام خلاصه -----------------
     @staticmethod
-    def _build_summary_message(signals: Dict, scan_summary: Dict) -> str:
-        """ساخت پیام خلاصه با برترین سیگنال‌ها (HTML)"""
+    def _build_summary_message(signals: Dict, scan_summary: Dict, event_guidance: Dict = None) -> str:
+        """ساخت پیام خلاصه با برترین سیگنال‌ها + تحلیل حجم (HTML)"""
         now = datetime.now()
         msg = []
         msg.append(f"<b>📊 گزارش اسکنر کریپتو</b>")
@@ -160,14 +216,33 @@ class TelegramSender:
                 coin = s.get('coin', {})
                 setup = s.get('setup', {})
                 score = s.get('long_score', 0)
+                vol_entry = s.get('volume_entry', {})
                 entry = TelegramSender._fmt_price(setup.get('entry_price', 0))
                 stop = TelegramSender._fmt_price(setup.get('stop_loss', 0))
                 target = TelegramSender._fmt_price(setup.get('target_2', 0))
                 stop_pct = setup.get('stop_pct', 0)
+
+                # تحلیل حجم
+                vol_emoji = ''
+                vol_info = ''
+                if vol_entry:
+                    entry_signal = vol_entry.get('entry_signal', '')
+                    h1_vol = vol_entry.get('1h', {}).get('vol_ratio', 1)
+                    m15_vol = vol_entry.get('15m', {}).get('vol_ratio', 1)
+                    if 'ورود قوی' in entry_signal:
+                        vol_emoji = '🟢'
+                    elif 'هشدار' in entry_signal:
+                        vol_emoji = '🔴'
+                    elif 'احتیاط' in entry_signal:
+                        vol_emoji = '🟡'
+                    else:
+                        vol_emoji = '⚪'
+                    vol_info = f"\n   {vol_emoji} حجم 1h: {h1_vol}x | 15m: {m15_vol}x"
+
                 msg.append(
-                    f"{i}. <b>{coin.get('base', '')}</b> | امتیاز: {score:.1f}\n"
+                    f"{i}. {vol_emoji} <b>{coin.get('base', '')}</b> | امتیاز: {score:.1f}\n"
                     f"   ورود: {entry} | استاپ: {stop} ({stop_pct}%)\n"
-                    f"   هدف: {target} | RR: 1:2"
+                    f"   هدف: {target} | RR: 1:2{vol_info}"
                 )
             msg.append("")
 
@@ -180,18 +255,55 @@ class TelegramSender:
                 coin = s.get('coin', {})
                 setup = s.get('setup', {})
                 score = s.get('short_score', 0)
+                vol_entry = s.get('volume_entry', {})
                 entry = TelegramSender._fmt_price(setup.get('entry_price', 0))
                 stop = TelegramSender._fmt_price(setup.get('stop_loss', 0))
                 target = TelegramSender._fmt_price(setup.get('target_2', 0))
                 stop_pct = setup.get('stop_pct', 0)
+
+                # تحلیل حجم
+                vol_emoji = ''
+                vol_info = ''
+                if vol_entry:
+                    entry_signal = vol_entry.get('entry_signal', '')
+                    h1_vol = vol_entry.get('1h', {}).get('vol_ratio', 1)
+                    m15_vol = vol_entry.get('15m', {}).get('vol_ratio', 1)
+                    if 'ورود قوی' in entry_signal:
+                        vol_emoji = '🟢'
+                    elif 'هشدار' in entry_signal:
+                        vol_emoji = '🔴'
+                    elif 'احتیاط' in entry_signal:
+                        vol_emoji = '🟡'
+                    else:
+                        vol_emoji = '⚪'
+                    vol_info = f"\n   {vol_emoji} حجم 1h: {h1_vol}x | 15m: {m15_vol}x"
+
                 msg.append(
-                    f"{i}. <b>{coin.get('base', '')}</b> | امتیاز: {score:.1f}\n"
+                    f"{i}. {vol_emoji} <b>{coin.get('base', '')}</b> | امتیاز: {score:.1f}\n"
                     f"   ورود: {entry} | استاپ: {stop} ({stop_pct}%)\n"
-                    f"   هدف: {target} | RR: 1:2"
+                    f"   هدف: {target} | RR: 1:2{vol_info}"
                 )
             msg.append("")
 
+        # راهنمای حجم
         msg.append("━━━━━━━━━━━━━━━━━━━━")
+        msg.append("📊 <b>راهنمای تحلیل حجم:</b>")
+        msg.append("  🟢 حجم بالا = تایید ورود")
+        msg.append("  🟡 حجم متوسط = احتیاط")
+        msg.append("  🔴 حجم کم/کاهشی = هشدار خروج")
+        msg.append("  ⚪ حجم نرمال = خنثی")
+
+        # رویداد اقتصادی
+        if event_guidance and event_guidance.get('has_events'):
+            msg.append("")
+            risk = event_guidance.get('risk_level', 'low')
+            risk_emoji = {'critical': '🚨', 'high': '⚠', 'medium': '📋', 'low': 'ℹ'}.get(risk, 'ℹ')
+            msg.append(f"{risk_emoji} <b>رویداد پیش‌رو:</b> {event_guidance.get('message', '')}")
+        else:
+            msg.append("")
+            msg.append("✅ هیچ رویداد مهمی در 24 ساعت آینده وجود ندارد")
+
+        msg.append("")
         msg.append("📋 جزئیات کامل در فایل PDF ضمیمه")
         msg.append("⚠ این گزارش تحلیلی است، نه توصیه سرمایه‌گذاری")
 
