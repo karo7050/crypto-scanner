@@ -36,7 +36,9 @@ CANDLE_LIMITS = {
 
 # ============ صرافی ============
 # توجه: Binance این IP را مسدود کرده، از Bybit استفاده می‌کنیم
-EXCHANGE_ID = 'bybit'
+# در GitHub Actions (IP آمریکا)، Bybit ممکن است مسدود باشد
+# لیست صرافی‌های fallback به ترتیب اولویت
+EXCHANGE_PRIORITY = ['bybit', 'okx', 'gate', 'mexc', 'kucoin']
 EXCHANGE_API_KEY = os.environ.get('BYBIT_API_KEY', '')
 EXCHANGE_API_SECRET = os.environ.get('BYBIT_API_SECRET', '')
 
@@ -100,7 +102,10 @@ TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '')
 TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID', '')  # chat_id یا channel username
 
 # ============ مسیر خروجی ============
-OUTPUT_DIR = '/home/z/my-project/download/crypto_scanner/output'
+# مسیر خروجی: محلی یا GitHub Actions
+# در GitHub Actions از مسیر relative استفاده می‌شود
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+OUTPUT_DIR = os.path.join(SCRIPT_DIR, 'output')
 OUTPUT_FILE = 'crypto_signals_{timestamp}.xlsx'
 
 # ایجاد پوشه خروجی
