@@ -102,6 +102,128 @@ class TelegramSender:
             logger.error(f"خطا در ارسال فایل: {e}")
             return False
 
+    # ----------------- ارسال گزارش Multi-Agent -----------------
+    def send_multi_agent_report(self, decisions: list, scan_summary: Dict, event_guidance: Dict = None) -> bool:
+        """ارسال گزارش سیستم چند‌ایجنت"""
+        if not self.is_configured():
+            return False
+
+        success = True
+
+        # 1. هشدار رویداد
+        if event_guidance and event_guidance.get('has_events'):
+            event_msg = self._build_event_message(event_guidance)
+            if event_msg:
+                self.send_message(event_msg)
+
+        # 2. پیام اصلی
+        msg = self._build_multi_agent_message(decisions, scan_summary, event_guidance)
+        if not self.send_message(msg):
+            success = False
+
+        return success
+
+    # ----------------- ساخت پیام Multi-Agent -----------------
+    @staticmethod
+    def _build_multi_agent_message(decisions: list, scan_summary: Dict, event_guidance: Dict = None) -> str:
+        """ساخت پیام سیستم چند‌ایجنت"""
+        now = config.tehran_now()
+        msg = []
+        msg.append(f"<b>🤖 گزارش Multi-Agent System</b>")
+        msg.append(f"🕐 {now.strftime('%Y-%m-%d %H:%M')} (تهران)")
+        msg.append(f"━━━━━━━━━━━━━━━━━━━━")
+        msg.append(f"🔢 کوین‌های اسکن شده: <b>{scan_summary.get('total_scanned', 0)}</b>")
+        msg.append(f"⏱ مدت زمان: <b>{round(scan_summary.get('duration_sec', 0), 1)}s</b>")
+        msg.append(f"🟢 لانگ: <b>{scan_summary.get('long_count', 0)}</b> | 🔴 شورت: <b>{scan_summary.get('short_count', 0)}</b>")
+        msg.append("")
+
+        from core.data_models import Decision
+
+        longs = [d for d in decisions if d.decision == Decision.LONG]
+        shorts = [d for d in decisions if d.decision == Decision.SHORT]
+        waits = [d for d in decisions if d.decision == Decision.WAIT]
+
+        # لانگ‌ها
+        if longs:
+            msg.append("🟢 <b>سیگنال‌های LONG (تأیید 6 ایجنت)</b>")
+            msg.append("━━━━━━━━━━━━━━━━━━━━")
+            for i, d in enumerate(longs[:3], 1):
+                msg.extend(TelegramSender._format_decision(d, i))
+            msg.append("")
+
+        # شورت‌ها
+        if shorts:
+            msg.append("🔴 <b>سیگنال‌های SHORT (تأیید 6 ایجنت)</b>")
+            msg.append("━━━━━━━━━━━━━━━━━━━━")
+            for i, d in enumerate(shorts[:3], 1):
+                msg.extend(TelegramSender._format_decision(d, i))
+            msg.append("")
+
+        # WAIT
+        if waits:
+            msg.append("🟡 <b>WAIT - تحت نظر</b>")
+            msg.append("━━━━━━━━━━━━━━━━━━━━")
+            for d in waits[:2]:
+                msg.append(f"  • {d.symbol}: {d.final_analysis[:100]}")
+            msg.append("")
+
+        # خلاصه
+        msg.append("━━━━━━━━━━━━━━━━━━━━")
+        msg.append("📋 <b>جریان تصمیم‌گیری:</b>")
+        msg.append("  1️⃣ Market Scanner → 2️⃣ Fundamental → 3️⃣ Bullish")
+        msg.append("  4️⃣ Bearish → 5️⃣ Risk Manager → 6️⃣ Backtester")
+        msg.append("  🧠 Central Brain → تصمیم نهایی")
+        msg.append("")
+        msg.append("⚠ هر سیگنال با تأیید 6 ایجنت + مغز مرکزی تولید شده")
+
+        return '\n'.join(msg)
+
+    @staticmethod
+    def _format_decision(d, rank: int) -> list:
+        """فرمت‌بندی یک تصمیم برای تلگرام"""
+        from core.data_models import Decision
+
+        lines = []
+        emoji = {
+            Decision.LONG: '🟢',
+            Decision.SHORT: '🔴',
+            Decision.WAIT: '🟡',
+            Decision.NO_TRADE: '⚪'
+        }.get(d.decision, '⚪')
+
+        lines.append(f"\n<b>{rank}. {emoji} {d.symbol} | {d.decision.value}</b>")
+        lines.append(f"   اعتماد: {d.confidence:.0%} | قدرت: {d.signal_strength}")
+
+        if d.entry_price > 0:
+            lines.append(f"   📍 ورود: {d.entry_price}")
+            lines.append(f"   🔴 استاپ: {d.stop_loss}")
+            lines.append(f"   🎯 TP1: {d.target_1} | TP2: {d.target_2} | TP3: {d.target_3}")
+            lines.append(f"   📊 RR: 1:{d.risk_reward:.1f}")
+
+        # خلاصه ایجنت‌ها
+        lines.append(f"   📋 <b>خلاصه ایجنت‌ها:</b>")
+        lines.append(f"   • بازار: {d.market_scan_summary[:80]}")
+        lines.append(f"   • بنیادی: {d.fundamental_summary[:80]}")
+        lines.append(f"   • صعودی: {d.bullish_summary[:80]}")
+        lines.append(f"   • نزولی: {d.bearish_summary[:80]}")
+        lines.append(f"   • ریسک: {d.risk_summary[:80]}")
+        lines.append(f"   • بک‌تست: {d.backtest_summary[:80]}")
+
+        # دلایل
+        if d.reasons_pro:
+            lines.append(f"   ✅ <b>موافق:</b>")
+            for r in d.reasons_pro[:3]:
+                lines.append(f"      • {r}")
+        if d.reasons_con:
+            lines.append(f"   ❌ <b>مخالف:</b>")
+            for r in d.reasons_con[:3]:
+                lines.append(f"      • {r}")
+
+        # استدلال مغز
+        lines.append(f"   🧠 <b>تصمیم مغز:</b> {d.brain_reasoning[:150]}")
+
+        return lines
+
     # ----------------- ارسال گزارش کامل اسکنر -----------------
     def send_scan_report(self, pdf_path: str, excel_path: str, signals: Dict, scan_summary: Dict, event_guidance: Dict = None) -> bool:
         """
