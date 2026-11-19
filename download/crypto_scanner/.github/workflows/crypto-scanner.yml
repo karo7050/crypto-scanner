@@ -1,30 +1,14 @@
-name: Crypto Scanner - Every 4 Hours
-
-# ============================================================
-# اجرای خودکار اسکنر کریپتو هر 4 ساعت
-# زمان‌ها به وقت UTC هستند (تهران = UTC + 3:30)
-#
-# زمان‌بندی (هر 4 ساعت):
-#   00:30 UTC = 04:00 تهران
-#   04:30 UTC = 08:00 تهران
-#   08:30 UTC = 12:00 تهران
-#   12:30 UTC = 15:30 تهران (نزدیک ساعت فدرال رزرو 16:00)
-#   16:30 UTC = 20:00 تهران
-#   20:30 UTC = 00:00 تهران
-#
-# همچنین امکان اجرای دستی از GitHub
-# ============================================================
+name: Crypto Scanner - Multi-Agent Every 4 Hours
 
 on:
   schedule:
-    # هر 4 ساعت (در دقیقه 30 برای هماهنگی با داده‌های تایم فریم)
     - cron: '30 0,4,8,12,16,20 * * *'
-  workflow_dispatch:  # امکان اجرای دستی
+  workflow_dispatch:
 
 jobs:
   run-scanner:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     env:
       TZ: Asia/Tehran
@@ -32,24 +16,25 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
     steps:
-      # 1. Checkout کد
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. نصب Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: 'pip'
 
-      # 3. نصب وابستگی‌ها
-      - name: Install dependencies
+      - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # 4. دانلود فونت فارسی (Vazirmatn)
+      - name: Install z-ai CLI for LLM (GLM-4)
+        run: |
+          npm install -g z-ai-web-dev-sdk 2>/dev/null || true
+          # اگر نصب نشد، سیستم به‌صورت fallback (rule-based) کار می‌کند
+
       - name: Download Persian font
         run: |
           mkdir -p $HOME/fonts
@@ -59,18 +44,14 @@ jobs:
           cp /tmp/vazir_font/fonts/ttf/Vazirmatn-Bold.ttf $HOME/fonts/
           cp /tmp/vazir_font/fonts/ttf/Vazirmatn-Medium.ttf $HOME/fonts/
 
-      # 5. تنظیم متغیر محیطی برای مسیر فونت
       - name: Set font path
         run: |
           echo "FONT_DIR=$HOME/fonts" >> $GITHUB_ENV
 
-      # 6. اجرای اسکنر
-      - name: Run crypto scanner
+      - name: Run Multi-Agent Scanner
         run: |
-          cd crypto_scanner 2>/dev/null || cd .
-          python3 run_scheduled.py
+          python3 run_multi_agent.py
 
-      # 7. ذخیره فایل‌های تولید شده (Artifact)
       - name: Upload reports as artifacts
         if: always()
         uses: actions/upload-artifact@v4
