@@ -1,0 +1,44 @@
+name: Crypto Monitor - Hourly Watch
+
+on:
+  schedule:
+    # هر ساعت (UTC) - پایش سبک watchlist
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      TZ: Asia/Tehran
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run hourly monitor
+        run: |
+          python3 run_hourly_monitor.py
+
+      - name: Commit watchlist changes
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add watchlist_state.json || true
+          git diff --staged --quiet || git commit -m "Update watchlist state [skip ci]" || true
+          git push || true
