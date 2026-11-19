@@ -1,0 +1,125 @@
+{
+  "coins": {
+    "QNT/USDT": {
+      "symbol": "QNT/USDT",
+      "direction": "LONG",
+      "entry_zone": [
+        152.7252873,
+        153.33741270000002
+      ],
+      "entry_price": 153.03135,
+      "stop_loss": 151.607096,
+      "targets": [
+        155.879859,
+        157.304113,
+        156.72245
+      ],
+      "signal_strength": "",
+      "status": "WATCHING",
+      "added_at": "2026-11-19 17:32:13",
+      "last_update": "2026-11-19 17:32:13",
+      "current_price": 153.03135,
+      "invalidation_conditions": [
+        "قیمت زیر 151.607096",
+        "تغییر روند 4H"
+      ]
+    },
+    "PIEVERSE/USDT": {
+      "symbol": "PIEVERSE/USDT",
+      "direction": "LONG",
+      "entry_zone": [
+        3.1258358,
+        3.1383642
+      ],
+      "entry_price": 3.1321,
+      "stop_loss": 2.91422,
+      "targets": [
+        3.272261,
+        3.785739,
+        4.221498
+      ],
+      "signal_strength": "",
+      "status": "WATCHING",
+      "added_at": "2026-11-19 17:38:05",
+      "last_update": "2026-11-19 17:38:05",
+      "current_price": 3.1321,
+      "invalidation_conditions": [
+        "قیمت زیر 2.91422",
+        "تغییر روند 4H"
+      ]
+    },
+    "WLD/USDT": {
+      "symbol": "WLD/USDT",
+      "direction": "LONG",
+      "entry_zone": [
+        0.26278338,
+        0.26383661999999997
+      ],
+      "entry_price": 0.26331,
+      "stop_loss": 0.261085,
+      "targets": [
+        0.267759,
+        0.269984,
+        0.270242
+      ],
+      "signal_strength": "",
+      "status": "WATCHING",
+      "added_at": "2026-11-19 17:38:05",
+      "last_update": "2026-11-19 17:38:05",
+      "current_price": 0.26331,
+      "invalidation_conditions": [
+        "قیمت زیر 0.261085",
+        "تغییر روند 4H"
+      ]
+    },
+    "WLFI/USDT": {
+      "symbol": "WLFI/USDT",
+      "direction": "LONG",
+      "entry_zone": [
+        0.045907001999999995,
+        0.046090998
+      ],
+      "entry_price": 0.045999,
+      "stop_loss": 0.045688,
+      "targets": [
+        0.04662,
+        0.04693,
+        0.047551
+      ],
+      "signal_strength": "",
+      "status": "WATCHING",
+      "added_at": "2026-11-19 17:35:43",
+      "last_update": "2026-11-19 17:35:43",
+      "current_price": 0.045999,
+      "invalidation_conditions": [
+        "قیمت زیر 0.045688",
+        "تغییر روند 4H"
+      ]
+    },
+    "ENA/USDT": {
+      "symbol": "ENA/USDT",
+      "direction": "SHORT",
+      "entry_zone": [
+        0.10947061999999999,
+        0.10990938
+      ],
+      "entry_price": 0.10969,
+      "stop_loss": 0.113074,
+      "targets": [
+        0.102922,
+        0.099538,
+        0.09277
+      ],
+      "signal_strength": "",
+      "status": "WATCHING",
+      "added_at": "2026-11-19 17:38:05",
+      "last_update": "2026-11-19 17:38:05",
+      "current_price": 0.10969,
+      "invalidation_conditions": [
+        "قیمت زیر 0.113074",
+        "تغییر روند 4H"
+      ]
+    }
+  },
+  "_alerts_sent": []
+}
