@@ -56,6 +56,44 @@
       "result": null,
       "return_pct": null,
       "lesson": null
+    },
+    {
+      "id": "BTC/USDT_20261120_1429",
+      "symbol": "BTC/USDT",
+      "direction": "SHORT",
+      "entry": 61813.1027,
+      "stop": 62818.957112,
+      "targets": [
+        59801.393877,
+        58795.539465,
+        56783.830642
+      ],
+      "confidence": 0.5733333333333333,
+      "reasoning": "تصمیم fallback: SHORT (LLM در دسترس نبود)",
+      "created_at": "2026-11-20 14:29:22",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "MNT/USDT_20261120_1429",
+      "symbol": "MNT/USDT",
+      "direction": "LONG",
+      "entry": 0.391849,
+      "stop": 0.388888,
+      "targets": [
+        0.397773,
+        0.398099,
+        0.399393
+      ],
+      "confidence": 0.4833333333333333,
+      "reasoning": "تصمیم fallback: LONG (LLM در دسترس نبود)",
+      "created_at": "2026-11-20 14:29:34",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
     }
   ],
   "lessons": []
