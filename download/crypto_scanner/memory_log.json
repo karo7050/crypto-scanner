@@ -113,6 +113,44 @@
       "result": null,
       "return_pct": null,
       "lesson": null
+    },
+    {
+      "id": "WLD/USDT_20261120_1509",
+      "symbol": "WLD/USDT",
+      "direction": "SHORT",
+      "entry": 0.249248,
+      "stop": 0.251637,
+      "targets": [
+        0.244469,
+        0.244114,
+        0.242908
+      ],
+      "confidence": 0.5233333333333333,
+      "reasoning": "تصمیم fallback: SHORT (LLM در دسترس نبود)",
+      "created_at": "2026-11-20 15:09:08",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "PIEVERSE/USDT_20261120_1509",
+      "symbol": "PIEVERSE/USDT",
+      "direction": "LONG",
+      "entry": 2.6159,
+      "stop": 2.293628,
+      "targets": [
+        2.732962,
+        3.582717,
+        4.227262
+      ],
+      "confidence": 0.35,
+      "reasoning": "تصمیم fallback: LONG (LLM در دسترس نبود)",
+      "created_at": "2026-11-20 15:09:30",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
     }
   ],
   "lessons": []

@@ -28,23 +28,23 @@
       "symbol": "PIEVERSE/USDT",
       "direction": "LONG",
       "entry_zone": [
-        2.6614663999999997,
-        2.6721336
+        2.6106682,
+        2.6211317999999997
       ],
-      "entry_price": 2.6668,
-      "stop_loss": 2.297442,
+      "entry_price": 2.6159,
+      "stop_loss": 2.293628,
       "targets": [
-        2.786139,
-        3.774873,
-        4.513588
+        2.732962,
+        3.582717,
+        4.227262
       ],
       "signal_strength": "",
       "status": "WATCHING",
-      "added_at": "2026-11-20 13:39:44",
-      "last_update": "2026-11-20 13:39:44",
-      "current_price": 2.6668,
+      "added_at": "2026-11-20 15:11:59",
+      "last_update": "2026-11-20 15:11:59",
+      "current_price": 2.6159,
       "invalidation_conditions": [
-        "قیمت زیر 2.297442",
+        "قیمت زیر 2.293628",
         "تغییر روند 4H"
       ]
     },
@@ -56,19 +56,19 @@
         0.24974649599999998
       ],
       "entry_price": 0.249248,
-      "stop_loss": 0.251615,
+      "stop_loss": 0.251637,
       "targets": [
-        0.244512,
+        0.244469,
         0.244114,
         0.242908
       ],
-      "signal_strength": "ضعیف",
+      "signal_strength": "",
       "status": "WATCHING",
-      "added_at": "2026-11-20 14:42:03",
-      "last_update": "2026-11-20 14:42:03",
+      "added_at": "2026-11-20 15:11:59",
+      "last_update": "2026-11-20 15:11:59",
       "current_price": 0.249248,
       "invalidation_conditions": [
-        "قیمت زیر 0.251615",
+        "قیمت زیر 0.251637",
         "تغییر روند 4H"
       ]
     },
