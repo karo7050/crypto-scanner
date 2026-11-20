@@ -94,6 +94,25 @@
       "result": null,
       "return_pct": null,
       "lesson": null
+    },
+    {
+      "id": "WLD/USDT_20261120_1437",
+      "symbol": "WLD/USDT",
+      "direction": "SHORT",
+      "entry": 0.249248,
+      "stop": 0.251615,
+      "targets": [
+        0.244512,
+        0.244114,
+        0.242908
+      ],
+      "confidence": 0.65,
+      "reasoning": "تحلیل نهایی بر اساس داده‌های موجود نشان می‌دهد که سیگنال شورت قوی‌تر از سیگنال لانگ است. Agent 4 (Bearish Analyst) با امتیاز 42/100 و توصیه SHORT_CANDIDATE، Agent 1 با امتیاز 33/100 و اشاره به خروج قوی پول، و Agent 5 با تأیید ریسک 20/100 همگی از پوزیشن شورت حمایت می‌کنند. نسبت ریسک به ریوارد (1:2.2) نیز مطلوب است. با این حال، Agent 3 (Bullish Analyst) با وجود امتیاز پایین (27/100) وجود دارد که نشان‌دهنده عدم قطعیت کامل است. با این حال، بک‌تست با Win Rate 66.7% و Profit Factor 4.34، پتانسیل سودآوری بالای معامله شورت را نشان می‌دهد.",
+      "created_at": "2026-11-20 14:37:27",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
     }
   ],
   "lessons": []
