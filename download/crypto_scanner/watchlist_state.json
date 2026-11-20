@@ -191,6 +191,54 @@
         "قیمت زیر 62818.957112",
         "تغییر روند 4H"
       ]
+    },
+    "SOL/USDT": {
+      "symbol": "SOL/USDT",
+      "direction": "SHORT",
+      "entry_zone": [
+        68.63246,
+        68.90754
+      ],
+      "entry_price": 68.77,
+      "stop_loss": 73.217942,
+      "targets": [
+        67.74705,
+        67.74705,
+        46.530291
+      ],
+      "signal_strength": "ضعیف",
+      "status": "WATCHING",
+      "added_at": "2026-11-20 19:01:41",
+      "last_update": "2026-11-20 19:01:41",
+      "current_price": 68.77,
+      "invalidation_conditions": [
+        "قیمت زیر 73.217942",
+        "تغییر روند 4H"
+      ]
+    },
+    "HYPE/USDT": {
+      "symbol": "HYPE/USDT",
+      "direction": "SHORT",
+      "entry_zone": [
+        61.79616,
+        62.04384
+      ],
+      "entry_price": 61.92,
+      "stop_loss": 66.489957,
+      "targets": [
+        60.363315,
+        60.363315,
+        39.070216
+      ],
+      "signal_strength": "ضعیف",
+      "status": "WATCHING",
+      "added_at": "2026-11-20 19:01:41",
+      "last_update": "2026-11-20 19:01:41",
+      "current_price": 61.92,
+      "invalidation_conditions": [
+        "قیمت زیر 66.489957",
+        "تغییر روند 4H"
+      ]
     }
   },
   "_alerts_sent": []
