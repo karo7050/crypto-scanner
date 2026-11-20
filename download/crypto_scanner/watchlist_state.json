@@ -28,23 +28,23 @@
       "symbol": "PIEVERSE/USDT",
       "direction": "LONG",
       "entry_zone": [
-        3.1258358,
-        3.1383642
+        2.6614663999999997,
+        2.6721336
       ],
-      "entry_price": 3.1321,
-      "stop_loss": 2.91422,
+      "entry_price": 2.6668,
+      "stop_loss": 2.297442,
       "targets": [
-        3.272261,
-        3.785739,
-        4.221498
+        2.786139,
+        3.774873,
+        4.513588
       ],
       "signal_strength": "",
       "status": "WATCHING",
-      "added_at": "2026-11-19 17:38:05",
-      "last_update": "2026-11-19 17:38:05",
-      "current_price": 3.1321,
+      "added_at": "2026-11-20 13:39:44",
+      "last_update": "2026-11-20 13:39:44",
+      "current_price": 2.6668,
       "invalidation_conditions": [
-        "قیمت زیر 2.91422",
+        "قیمت زیر 2.297442",
         "تغییر روند 4H"
       ]
     },
@@ -117,6 +117,54 @@
       "current_price": 0.10969,
       "invalidation_conditions": [
         "قیمت زیر 0.113074",
+        "تغییر روند 4H"
+      ]
+    },
+    "MNT/USDT": {
+      "symbol": "MNT/USDT",
+      "direction": "LONG",
+      "entry_zone": [
+        0.391065302,
+        0.392632698
+      ],
+      "entry_price": 0.391849,
+      "stop_loss": 0.388894,
+      "targets": [
+        0.39776,
+        0.398099,
+        0.399393
+      ],
+      "signal_strength": "",
+      "status": "WATCHING",
+      "added_at": "2026-11-20 13:39:44",
+      "last_update": "2026-11-20 13:39:44",
+      "current_price": 0.391849,
+      "invalidation_conditions": [
+        "قیمت زیر 0.388894",
+        "تغییر روند 4H"
+      ]
+    },
+    "MORPHO/USDT": {
+      "symbol": "MORPHO/USDT",
+      "direction": "SHORT",
+      "entry_zone": [
+        1.5991732440000002,
+        1.605582756
+      ],
+      "entry_price": 1.602378,
+      "stop_loss": 1.647836,
+      "targets": [
+        1.511464,
+        1.466006,
+        1.375092
+      ],
+      "signal_strength": "",
+      "status": "WATCHING",
+      "added_at": "2026-11-20 13:39:44",
+      "last_update": "2026-11-20 13:39:44",
+      "current_price": 1.602378,
+      "invalidation_conditions": [
+        "قیمت زیر 1.647836",
         "تغییر روند 4H"
       ]
     }

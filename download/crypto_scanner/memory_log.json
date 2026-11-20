@@ -1,0 +1,62 @@
+{
+  "decisions": [
+    {
+      "id": "MNT/USDT_20261120_1338",
+      "symbol": "MNT/USDT",
+      "direction": "LONG",
+      "entry": 0.391849,
+      "stop": 0.388894,
+      "targets": [
+        0.39776,
+        0.398099,
+        0.399393
+      ],
+      "confidence": 0.4833333333333333,
+      "reasoning": "تصمیم fallback: LONG (LLM در دسترس نبود)",
+      "created_at": "2026-11-20 13:38:47",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "MORPHO/USDT_20261120_1339",
+      "symbol": "MORPHO/USDT",
+      "direction": "SHORT",
+      "entry": 1.602378,
+      "stop": 1.647836,
+      "targets": [
+        1.511464,
+        1.466006,
+        1.375092
+      ],
+      "confidence": 0.6,
+      "reasoning": "تصمیم fallback: SHORT (LLM در دسترس نبود)",
+      "created_at": "2026-11-20 13:39:01",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "PIEVERSE/USDT_20261120_1339",
+      "symbol": "PIEVERSE/USDT",
+      "direction": "LONG",
+      "entry": 2.6668,
+      "stop": 2.297442,
+      "targets": [
+        2.786139,
+        3.774873,
+        4.513588
+      ],
+      "confidence": 0.37,
+      "reasoning": "تصمیم fallback: LONG (LLM در دسترس نبود)",
+      "created_at": "2026-11-20 13:39:25",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    }
+  ],
+  "lessons": []
+}
