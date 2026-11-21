@@ -360,6 +360,177 @@
       "result": null,
       "return_pct": null,
       "lesson": null
+    },
+    {
+      "id": "LINK/USDT_20261121_1038",
+      "symbol": "LINK/USDT",
+      "direction": "SHORT",
+      "entry": 8.58088,
+      "stop": 8.673682,
+      "targets": [
+        8.395276,
+        8.302474,
+        8.11687
+      ],
+      "confidence": 0.75,
+      "reasoning": "تحلیل نهایی بر اساس داده‌ها نشان‌دهنده سیگنال نزولی قوی برای LINK است. ایجنت 4 (Bearish Analyst) با امتیاز 82/100 سیگنال SHORT_CANDIDATE را تأیید کرده است. هماهنگی روند نزولی و نسبت ریسک به پاداش 1:3.0 از مزایای این معامله است. ایجنت 6 (Backtester) نیز با Win Rate 80% و Profit Factor 12.00، تأیید قوی برای این استراتژی ارائه می‌دهد. ایجنت 5 (Risk Manager) ریسک را 20/100 در نظر گرفته که قابل مدیریت است. با این حال، عدم وجود اخبار و رویدادهای مهم (ایجنت 2) و امتیاز پایین Market Scanner (ایجنت 1) نگرانی‌هایی ایجاد می‌کند.",
+      "created_at": "2026-11-21 10:38:25",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "UNI/USDT_20261121_1038",
+      "symbol": "UNI/USDT",
+      "direction": "SHORT",
+      "entry": 4.48347,
+      "stop": 4.535709,
+      "targets": [
+        4.378992,
+        4.326753,
+        4.222275
+      ],
+      "confidence": 0.75,
+      "reasoning": "تحلیل‌ها به طور کلی به نفع معامله شورت هستند. Agent 4 (تحلیل نزولی) با امتیاز 75/100 و تأییدات قوی روند نزولی، توزیع قوی و RR 1:3.0، بهترین امتیاز را دارد. Agent 1 (اسکن بازار) نیز با خروج قوی پول، شورت را تایید می‌کند. Agent 6 (بک‌تستر) با Win Rate 70% و Profit Factor 7.0، پشتوانه آماری قوی برای معامله ارائه می‌دهد. Agent 5 (مدیریت ریسک) با RR 1:3.0 و ریسک 30/100، معامله را قابل قبول ارزیابی کرده است. با این حال، Agent 3 (تحلیل صعودی) با امتیاز 0/100 و عدم وجود هیچ تأییدی، به شدت مخالف معامله است.",
+      "created_at": "2026-11-21 10:38:47",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "DOGE/USDT_20261121_1039",
+      "symbol": "DOGE/USDT",
+      "direction": "SHORT",
+      "entry": 0.054556,
+      "stop": 0.05514,
+      "targets": [
+        0.053387,
+        0.052803,
+        0.051635
+      ],
+      "confidence": 0.65,
+      "reasoning": "تحلیل‌ها نشان‌دهنده تمایل نزولی قوی برای DOGE هستند. Agent 4 (Bearish Analyst) با امتیاز 60/100 سیگنال SHORT_CANDIDATE را با RR 1:3.0 ارائه کرده و هماهنگی روند نزولی قوی را تأیید می‌کند. Agent 3 (Bullish Analyst) با امتیاز 40/100 فقط یک تأیید ضعیف دارد. Agent 5 (Risk Manager) ریسک را 20/100 ارزیابی کرده که قابل قبول است. Agent 6 (Backtester) با Win Rate 80% و Profit Factor 12.01، تأیید قوی برای معاملات نزولی ارائه می‌دهد. قیمت فعلی در نزدیکی Entry Point معامله کوتاه (0.054556) قرار دارد.",
+      "created_at": "2026-11-21 10:39:07",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "XLM/USDT_20261121_1039",
+      "symbol": "XLM/USDT",
+      "direction": "SHORT",
+      "entry": 0.124475,
+      "stop": 0.130058,
+      "targets": [
+        0.113311,
+        0.107728,
+        0.096564
+      ],
+      "confidence": 0.65,
+      "reasoning": "تصمیم fallback: SHORT (LLM در دسترس نبود)",
+      "created_at": "2026-11-21 10:39:27",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "SOL/USDT_20261121_1039",
+      "symbol": "SOL/USDT",
+      "direction": "SHORT",
+      "entry": 69.2719,
+      "stop": 70.002784,
+      "targets": [
+        67.810132,
+        67.7169,
+        67.48575
+      ],
+      "confidence": 0.78,
+      "reasoning": "تصمیم fallback: SHORT (LLM در دسترس نبود)",
+      "created_at": "2026-11-21 10:39:50",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "RENDER/USDT_20261121_1040",
+      "symbol": "RENDER/USDT",
+      "direction": "SHORT",
+      "entry": 1.25,
+      "stop": 1.296293,
+      "targets": [
+        1.237155,
+        1.237155,
+        1.018535
+      ],
+      "confidence": 0.65,
+      "reasoning": "با وجود تحلیل نزولی قوی از سوی Agent 4 و تأیید بک‌تست با Win Rate 90%، تصمیم بر SHORT گرفته می‌شود. قیمت فعلی 1.25 در نزدیکی Entry Point پیشنهادی (1.25) قرار دارد. RR 1:0.3 و استاپ 3.7% قابل مدیریت است. با این حال، امتیاز پایین Fundamental Analyst (60/100) و عدم وجود اخبار مثبت نگران‌کننده است.",
+      "created_at": "2026-11-21 10:40:13",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "CC/USDT_20261121_1041",
+      "symbol": "CC/USDT",
+      "direction": "SHORT",
+      "entry": 0.07302,
+      "stop": 0.075953,
+      "targets": [
+        0.067156,
+        0.064224,
+        0.058359
+      ],
+      "confidence": 0.65,
+      "reasoning": "تحلیل نهایی نشان می‌دهد که سیگنالهای کافی برای پوزیشن شورت وجود دارد. بازار CC در یک روند نزولی قوی قرار دارد با کاهش 8.4% در 24 ساعت گذشته. Bearish Analyst با امتیاز 62/100 سیگنال SHORT_CANDIDATE را با نسبت ریسک به پاداش 1:3.0 ارائه کرده است. Risk Manager ریسک 40/100 را تأیید کرده و استاپ 4.0% پیشنهاد می‌دهد. Backtester نیز Win Rate 50% و Profit Factor 3.00 را نشان می‌دهد که قابل قبول است. با این حال، Fundamental Analyst امتیاز متوسطی دارد و اخبار منفی محدودی وجود دارد.",
+      "created_at": "2026-11-21 10:41:16",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "HBAR/USDT_20261121_1042",
+      "symbol": "HBAR/USDT",
+      "direction": "SHORT",
+      "entry": 0.04991,
+      "stop": 0.052308,
+      "targets": [
+        0.045114,
+        0.042717,
+        0.037921
+      ],
+      "confidence": 0.83,
+      "reasoning": "تصمیم fallback: SHORT (LLM در دسترس نبود)",
+      "created_at": "2026-11-21 10:42:17",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "WLFI/USDT_20261121_1042",
+      "symbol": "WLFI/USDT",
+      "direction": "SHORT",
+      "entry": 0.043798,
+      "stop": 0.04476,
+      "targets": [
+        0.041876,
+        0.040914,
+        0.038992
+      ],
+      "confidence": 0.7633333333333334,
+      "reasoning": "تصمیم fallback: SHORT (LLM در دسترس نبود)",
+      "created_at": "2026-11-21 10:42:40",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
     }
   ],
   "lessons": []
