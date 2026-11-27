@@ -588,6 +588,120 @@
       "result": null,
       "return_pct": null,
       "lesson": null
+    },
+    {
+      "id": "AVAX/USDT_20261127_1141",
+      "symbol": "AVAX/USDT",
+      "direction": "LONG",
+      "entry": 6.76968,
+      "stop": 6.721075,
+      "targets": [
+        6.866889,
+        6.915494,
+        7.012703
+      ],
+      "confidence": 0.6375,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای لانگ با وجود قدرت ضعیف، با توجه به دلایل موافق قوی مانند روند صعودی، الگوی Bullish Engulfing و Double Bottom، ورود پول و Funding منفی قوی، قابل قبول است. RSI در هیچ یک از تایم‌فریم‌ها",
+      "created_at": "2026-11-27 11:41:59",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "POL/USDT_20261127_1141",
+      "symbol": "POL/USDT",
+      "direction": "LONG",
+      "entry": 0.078996,
+      "stop": 0.077102,
+      "targets": [
+        0.082785,
+        0.084679,
+        0.088468
+      ],
+      "confidence": 0.6125,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای LONG با وجود اعتماد 61% و امتیاز بالای لانگ (33) نسبت به شورت (8) منطقی به نظر می‌رسد. RSI در هر دو تایم فریم 1H و 4H در محدوده نرمال قرار دارد و نشان‌دهنده اشباع خرید یا فروش نیست. ه",
+      "created_at": "2026-11-27 11:41:59",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "WLFI/USDT_20261127_1141",
+      "symbol": "WLFI/USDT",
+      "direction": "SHORT",
+      "entry": 0.041482,
+      "stop": 0.041773,
+      "targets": [
+        0.040898,
+        0.040606,
+        0.040022
+      ],
+      "confidence": 0.6875,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT با وجود اعتماد 69% و امتیاز شورت 39 برابر 0 منطقی است. RSI در هر دو تایم‌فریم 1H و 4H در محدوده نرمال است (34 و 42) و نشان‌دهنده اشباع فروش یا خرید نیست. دلایل موافق مانند روند ",
+      "created_at": "2026-11-27 11:41:59",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "JST/USDT_20261127_1141",
+      "symbol": "JST/USDT",
+      "direction": "SHORT",
+      "entry": 0.141325,
+      "stop": 0.145277,
+      "targets": [
+        0.133421,
+        0.129469,
+        0.121565
+      ],
+      "confidence": 0.6583333333333333,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT با وجود اعتماد 66% و امتیاز شورت 37 در مقابل 0 برای لانگ، منطقی به نظر می‌رسد. RSI در هر دو تایم‌فریم 1H و 4H در محدوده اشباع فروش نیست (30 و 37)، بنابراین با قاعده 3 مغایرت ندا",
+      "created_at": "2026-11-27 11:41:59",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "CC/USDT_20261127_1141",
+      "symbol": "CC/USDT",
+      "direction": "SHORT",
+      "entry": 0.075264,
+      "stop": 0.077434,
+      "targets": [
+        0.070922,
+        0.068751,
+        0.06441
+      ],
+      "confidence": 0.5333333333333333,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT با توجه به سیگنال‌های قوی مانند روند نزولی، الگوی Double Bottom، خروج پول و Funding منفی قوی منطقی است. RSI در حالت خنثی قرار دارد و هیچ اشباع خرید/فروشی وجود ندارد که با جهت پی",
+      "created_at": "2026-11-27 11:41:59",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "ICP/USDT_20261127_1141",
+      "symbol": "ICP/USDT",
+      "direction": "SHORT",
+      "entry": 2.03179,
+      "stop": 2.047963,
+      "targets": [
+        2.01,
+        2.01,
+        2.00799
+      ],
+      "confidence": 0.44166666666666665,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای شورت در ICP/USDT با توجه به روند نزولی و خروج پول معتبر است. RSI در محدوده خنثی قرار دارد و هیچ نشانه اشباع خرید/فروش وجود ندارد. RR 1:1.4 نیز قابل قبول است.",
+      "created_at": "2026-11-27 11:41:59",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
     }
   ],
   "lessons": []
