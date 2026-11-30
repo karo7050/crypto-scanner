@@ -272,7 +272,18 @@ class UnifiedScanner:
                     long_score = 0
                     reasons_con.append("🚨 اشباع خرید شدید - لانگ ممنوع!")
 
-            # ===== تصمیم =====
+            # ===== فیلتر کیفیت سیگنال =====
+            # فقط LONG/SHORT با RR >= 1:2 منتشر شود
+            if decision.decision in [Decision.LONG, Decision.SHORT]:
+                if decision.risk_reward < 2.0 and decision.risk_reward > 0:
+                    # RR پایین → WAIT
+                    old = decision.decision.value
+                    decision.decision = Decision.WAIT
+                    decision.confidence = 0.35
+                    decision.brain_reasoning = f"RR پایین (1:{decision.risk_reward:.1f}) → WAIT"
+                    reasons_con.append(f"RR پایین: 1:{decision.risk_reward:.1f}")
+
+            # ===== تصمیم نهایی =====
             score_diff = abs(long_score - short_score)
 
             if score_diff < 5:

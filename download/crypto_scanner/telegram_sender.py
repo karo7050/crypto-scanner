@@ -153,8 +153,17 @@ class TelegramSender:
                 rr = d.risk_reward if d.risk_reward > 0 else 0
                 msg.append(f"\n{i}. {emoji} <b>{d.symbol}</b> | اعتماد: {d.confidence:.0%} | RR: 1:{rr:.1f}")
                 if d.entry_price > 0:
-                    msg.append(f"   Entry: {d.entry_price} | SL: {d.stop_loss} | TP1: {d.target_1}")
-                # دلیل اصلی (اولین دلیل)
+                    entry = TelegramSender._fmt_price(d.entry_price)
+                    sl = TelegramSender._fmt_price(d.stop_loss)
+                    tp1 = TelegramSender._fmt_price(d.target_1)
+                    tp2 = TelegramSender._fmt_price(d.target_2)
+                    msg.append(f"   Entry: {entry} | SL: {sl} | TP1: {tp1} | TP2: {tp2}")
+                    # اندازه پوزیشن (1% ریسک)
+                    if d.stop_loss > 0 and d.entry_price > 0:
+                        risk_pct = abs(d.entry_price - d.stop_loss) / d.entry_price * 100
+                        position_size = 1.0 / risk_pct if risk_pct > 0 else 0
+                        msg.append(f"   ریسک: {risk_pct:.1f}% | حجم پیشنهادی: {position_size:.1f}% سرمایه")
+                # دلیل اصلی
                 if d.reasons_pro:
                     msg.append(f"   دلیل: {d.reasons_pro[0][:80]}")
                 # داده Coinalyze
@@ -169,7 +178,8 @@ class TelegramSender:
             for d in medium[:5]:
                 emoji = '🟢' if d.decision == Decision.LONG else '🔴'
                 rr = d.risk_reward if d.risk_reward > 0 else 0
-                msg.append(f"• {emoji} {d.symbol} | {d.confidence:.0%} | RR: 1:{rr:.1f} | Entry: {d.entry_price}")
+                entry = TelegramSender._fmt_price(d.entry_price)
+                msg.append(f"• {emoji} {d.symbol} | {d.confidence:.0%} | RR: 1:{rr:.1f} | Entry: {entry}")
                 if d.reasons_pro:
                     msg.append(f"  → {d.reasons_pro[0][:60]}")
 
@@ -698,17 +708,25 @@ class TelegramSender:
 
     @staticmethod
     def _fmt_price(price) -> str:
-        """فرمت‌بندی قیمت"""
+        """فرمت‌بندی قیمت خوانا - نه scientific notation"""
         if price is None or price == 0:
             return '-'
-        if price >= 1000:
-            return f'{price:,.2f}'
-        elif price >= 1:
-            return f'{price:.4f}'
-        elif price >= 0.01:
-            return f'{price:.5f}'
-        else:
-            return f'{price:.8f}'
+        try:
+            price = float(price)
+            if price >= 1000:
+                return f'{price:,.2f}'
+            elif price >= 1:
+                return f'{price:.4f}'
+            elif price >= 0.01:
+                return f'{price:.5f}'
+            elif price >= 0.0001:
+                return f'{price:.7f}'
+            elif price >= 0.000001:
+                return f'{price:.9f}'
+            else:
+                return f'{price:.12f}'
+        except Exception:
+            return str(price)
 
     @staticmethod
     def _split_text(text: str, max_length: int) -> List[str]:
