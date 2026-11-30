@@ -560,19 +560,19 @@
         0.9548559
       ],
       "entry_price": 0.95295,
-      "stop_loss": 0.931245,
+      "stop_loss": 0.931338,
       "targets": [
-        0.99636,
+        0.996174,
         1.002761,
         1.021069
       ],
-      "signal_strength": "ضعیف",
+      "signal_strength": "خنثی",
       "status": "WATCHING",
-      "added_at": "2026-11-30 10:25:06",
-      "last_update": "2026-11-30 10:25:06",
+      "added_at": "2026-11-30 10:59:29",
+      "last_update": "2026-11-30 10:59:29",
       "current_price": 0.95295,
       "invalidation_conditions": [
-        "قیمت زیر 0.931245",
+        "قیمت زیر 0.931338",
         "تغییر روند 4H"
       ]
     },
