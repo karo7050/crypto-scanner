@@ -1,103 +1,77 @@
 """
-ماژول محاسبه اندیکاتورهای تکنیکال
-Technical Indicators Module
-- RSI, EMA, MACD, ATR, Bollinger Bands
-- Volume MA, ADX (قدرت روند)
+اندیکاتورهای تکنیکال با pandas-ta-classic
+Technical Indicators Module - pandas-ta-classic
+
+استراتژی سفارشی: RSI + MACD + ATR + ADX + MFI + BB + EMA + OBV + CMF
+محاسبه ATR-based Entry/SL/TP
 """
 import pandas as pd
 import numpy as np
-import ta
-from typing import Dict
-import config
+import pandas_ta_classic as ta
+import logging
+from typing import Dict, Tuple
+
+logger = logging.getLogger(__name__)
+
+# استراتژی سفارشی اسکنر
+ScannerStrategy = ta.Strategy(
+    name="TelegramScanner_v1",
+    description="استراتژی اصلی اسکنر (RSI + MACD + ATR + ADX + MFI + BB + EMA + OBV + CMF)",
+    ta=[
+        {"kind": "ema", "length": 21},
+        {"kind": "ema", "length": 50},
+        {"kind": "ema", "length": 200},
+        {"kind": "adx", "length": 14},
+        {"kind": "rsi", "length": 14},
+        {"kind": "macd", "fast": 12, "slow": 26, "signal": 9},
+        {"kind": "mfi", "length": 14},
+        {"kind": "atr", "length": 14},
+        {"kind": "bbands", "length": 20, "std": 2},
+        {"kind": "obv"},
+        {"kind": "cmf", "length": 20},
+        {"kind": "stoch", "length": 14, "smooth_k": 3, "smooth_d": 3},
+    ]
+)
 
 
 class Indicators:
-    """محاسبه همه اندیکاتورهای تکنیکال روی یک DataFrame"""
+    """محاسبه همه اندیکاتورها با pandas-ta-classic"""
 
     @staticmethod
     def compute_all(df: pd.DataFrame) -> pd.DataFrame:
-        """افزودن همه اندیکاتورها به DataFrame"""
+        """اجرای استراتژی کامل روی دیتافریم"""
         if df is None or len(df) < 50:
             return df
 
         df = df.copy()
+        # اطمینان از lowercase columns
+        df.columns = [c.lower() for c in df.columns]
 
-        # RSI
-        df['rsi'] = ta.momentum.RSIIndicator(df['close'], window=config.RSI_PERIOD).rsi()
-
-        # EMA ها
-        df['ema_fast'] = ta.trend.EMAIndicator(df['close'], window=config.EMA_FAST).ema_indicator()
-        df['ema_slow'] = ta.trend.EMAIndicator(df['close'], window=config.EMA_SLOW).ema_indicator()
-        df['ema_trend'] = ta.trend.EMAIndicator(df['close'], window=config.EMA_TREND).ema_indicator()
-
-        # MACD
-        macd = ta.trend.MACD(
-            df['close'],
-            window_slow=config.MACD_SLOW,
-            window_fast=config.MACD_FAST,
-            window_sign=config.MACD_SIGNAL
-        )
-        df['macd'] = macd.macd()
-        df['macd_signal'] = macd.macd_signal()
-        df['macd_diff'] = macd.macd_diff()
-
-        # ATR (نوسانات برای استاپ لاس)
-        df['atr'] = ta.volatility.AverageTrueRange(
-            df['high'], df['low'], df['close'], window=config.ATR_PERIOD
-        ).average_true_range()
-
-        # Bollinger Bands
-        bb = ta.volatility.BollingerBands(df['close'], window=20, window_dev=2)
-        df['bb_upper'] = bb.bollinger_hband()
-        df['bb_middle'] = bb.bollinger_mavg()
-        df['bb_lower'] = bb.bollinger_lband()
-        df['bb_width'] = (df['bb_upper'] - df['bb_lower']) / df['bb_middle']
-
-        # Volume MA
-        df['volume_ma'] = df['volume'].rolling(window=config.VOLUME_MA_PERIOD).mean()
-        df['volume_ratio'] = df['volume'] / df['volume_ma']
-
-        # ADX (قدرت روند)
-        df['adx'] = ta.trend.ADXIndicator(df['high'], df['low'], df['close'], window=14).adx()
-
-        # Stochastic
-        stoch = ta.momentum.StochasticOscillator(df['high'], df['low'], df['close'], window=14, smooth_window=3)
-        df['stoch_k'] = stoch.stoch()
-        df['stoch_d'] = stoch.stoch_signal()
-
-        # روند صعودی/نزولی
-        df['trend_bullish'] = (df['ema_fast'] > df['ema_slow']) & (df['close'] > df['ema_trend'])
-        df['trend_bearish'] = (df['ema_fast'] < df['ema_slow']) & (df['close'] < df['ema_trend'])
-
-        # مومنتوم هوشمند:
-        # RSI < 25 = اشباع فروش شدید = احتمال بازگشت (نه نزولی!)
-        # RSI 25-40 = ضعیف اما نه اشباع = نزولی ملایم
-        # RSI 40-60 = خنثی
-        # RSI 60-75 = قوی اما نه اشباع = صعودی ملایم
-        # RSI > 75 = اشباع خرید = احتمال بازگشت (نه صعودی!)
-
-        # روند نزولی: EMA نزولی + RSI در محدوده 25-50 (نه اشباع فروش)
-        df['momentum_bearish'] = (df['ema_fast'] < df['ema_slow']) & (df['rsi'] > 25) & (df['rsi'] < 50) & (df['macd_diff'] < 0)
-        # روند صعودی: EMA صعودی + RSI در محدوده 50-75 (نه اشباع خرید)
-        df['momentum_bullish'] = (df['ema_fast'] > df['ema_slow']) & (df['rsi'] > 50) & (df['rsi'] < 75) & (df['macd_diff'] > 0)
-
-        # اشباع فروش = احتمال بازگشت صعودی (NOT short signal!)
-        df['oversold'] = df['rsi'] < 25  # احتمال bounce
-        # اشباع خرید = احتمال بازگشت نزولی (NOT long signal!)
-        df['overbought'] = df['rsi'] > 75  # احتمال dump
-
-        # روند ترکیبی
-        df['trend_bullish'] = df['trend_bullish'] | df['momentum_bullish']
-        df['trend_bearish'] = df['trend_bearish'] | df['momentum_bearish']
-
-        # اگر اشباع فروش است، روند نزولی را خنثی کن (احتمال بازگشت)
-        df.loc[df['oversold'], 'trend_bearish'] = False
-        # اگر اشباع خرید است، روند صعودی را خنثی کن (احتمال بازگشت)
-        df.loc[df['overbought'], 'trend_bullish'] = False
+        try:
+            df.ta.strategy(ScannerStrategy)
+        except Exception as e:
+            logger.debug(f"خطا در strategy: {e}")
+            # fallback: محاسبه دستی
+            df = Indicators._manual_compute(df)
 
         return df
 
-    # ----------------- خلاصه وضعیت فعلی -----------------
+    @staticmethod
+    def _manual_compute(df: pd.DataFrame) -> pd.DataFrame:
+        """محاسبه دستی در صورت خطای strategy"""
+        try:
+            df['EMA_21'] = ta.ema(df['close'], length=21)
+            df['EMA_50'] = ta.ema(df['close'], length=50)
+            df['RSI_14'] = ta.rsi(df['close'], length=14)
+            df['ATRr_14'] = ta.atr(df['high'], df['low'], df['close'], length=14)
+            df['MACD_12_26_9'] = ta.macd(df['close'], fast=12, slow=26, signal=9)['MACD_12_26_9']
+            df['ADX_14'] = ta.adx(df['high'], df['low'], df['close'], length=14)['ADX_14']
+            df['MFI_14'] = ta.mfi(df['high'], df['low'], df['close'], df['volume'], length=14)
+            df = pd.concat([df, ta.bbands(df['close'], length=20, std=2)], axis=1)
+        except Exception as e:
+            logger.error(f"خطا در manual compute: {e}")
+        return df
+
     @staticmethod
     def get_current_state(df: pd.DataFrame) -> Dict:
         """استخراج وضعیت فعلی از آخرین کندل"""
@@ -105,56 +79,122 @@ class Indicators:
             return {}
 
         last = df.iloc[-1]
-        prev = df.iloc[-2]
+        prev = df.iloc[-2] if len(df) > 1 else last
 
-        state = {
-            'close': float(last['close']),
-            'rsi': float(last['rsi']) if not np.isnan(last['rsi']) else 50,
-            'ema_fast': float(last['ema_fast']) if not np.isnan(last['ema_fast']) else 0,
-            'ema_slow': float(last['ema_slow']) if not np.isnan(last['ema_slow']) else 0,
-            'ema_trend': float(last['ema_trend']) if not np.isnan(last['ema_trend']) else 0,
-            'macd': float(last['macd']) if not np.isnan(last['macd']) else 0,
-            'macd_signal': float(last['macd_signal']) if not np.isnan(last['macd_signal']) else 0,
-            'macd_diff': float(last['macd_diff']) if not np.isnan(last['macd_diff']) else 0,
-            'atr': float(last['atr']) if not np.isnan(last['atr']) else 0,
-            'adx': float(last['adx']) if not np.isnan(last['adx']) else 0,
-            'volume_ratio': float(last['volume_ratio']) if not np.isnan(last['volume_ratio']) else 1,
-            'bb_width': float(last['bb_width']) if not np.isnan(last['bb_width']) else 0,
-            'stoch_k': float(last['stoch_k']) if not np.isnan(last['stoch_k']) else 50,
-            'trend_bullish': bool(last['trend_bullish']),
-            'trend_bearish': bool(last['trend_bearish']),
-            # تقاطع EMA
-            'ema_cross_up': bool(prev['ema_fast'] <= prev['ema_slow'] and last['ema_fast'] > last['ema_slow']),
-            'ema_cross_down': bool(prev['ema_fast'] >= prev['ema_slow'] and last['ema_fast'] < last['ema_slow']),
-            # تقاطع MACD
-            'macd_cross_up': bool(prev['macd_diff'] < 0 and last['macd_diff'] > 0),
-            'macd_cross_down': bool(prev['macd_diff'] > 0 and last['macd_diff'] < 0),
-        }
+        def safe_get(key, default=0):
+            val = last.get(key, default)
+            return float(val) if not pd.isna(val) else default
 
-        # تعیین جهت روند
-        if state['trend_bullish']:
-            state['trend_dir'] = 'صعودی'
-        elif state['trend_bearish']:
-            state['trend_dir'] = 'نزولی'
+        close = safe_get('close', 0)
+        rsi = safe_get('RSI_14', 50)
+        atr = safe_get('ATRr_14', close * 0.02)
+        adx = safe_get('ADX_14', 0)
+        mfi = safe_get('MFI_14', 50)
+        ema21 = safe_get('EMA_21', close)
+        ema50 = safe_get('EMA_50', close)
+        ema200 = safe_get('EMA_200', close) if 'EMA_200' in df.columns else ema50
+        macd = safe_get('MACD_12_26_9', 0)
+        macd_signal = safe_get('MACDs_12_26_9', 0) if 'MACDs_12_26_9' in df.columns else 0
+        macd_diff = safe_get('MACDh_12_26_9', 0) if 'MACDh_12_26_9' in df.columns else 0
+
+        # BB
+        bb_upper = safe_get('BBU_20_2.0', close * 1.02)
+        bb_lower = safe_get('BBL_20_2.0', close * 0.98)
+        bb_middle = safe_get('BBM_20_2.0', close)
+
+        # Stoch
+        stoch_k = safe_get('STOCHk_14_3_3', 50)
+        stoch_d = safe_get('STOCHd_14_3_3', 50)
+
+        # OBV
+        obv = safe_get('OBV', 0)
+
+        # Volume
+        vol_ma = df['volume'].rolling(20).mean().iloc[-1] if len(df) >= 20 else df['volume'].mean()
+        vol_ratio = float(df['volume'].iloc[-1] / vol_ma) if vol_ma > 0 else 1.0
+
+        # روند
+        trend_bullish = (ema21 > ema50) and (close > ema50)
+        trend_bearish = (ema21 < ema50) and (close < ema50)
+
+        # مومنتوم هوشمند RSI
+        # RSI < 25 = اشباع فروش = احتمال بازگشت (نه نزولی!)
+        # RSI > 75 = اشباع خرید = احتمال ریزش (نه صعودی!)
+        momentum_bearish = (ema21 < ema50) and (rsi > 25) and (rsi < 50) and (macd_diff < 0)
+        momentum_bullish = (ema21 > ema50) and (rsi > 50) and (rsi < 75) and (macd_diff > 0)
+
+        oversold = rsi < 25
+        overbought = rsi > 75
+
+        trend_bullish = trend_bullish or momentum_bullish
+        trend_bearish = trend_bearish or momentum_bearish
+
+        # اگر اشباع فروش است، روند نزولی را خنثی کن
+        if oversold:
+            trend_bearish = False
+        if overbought:
+            trend_bullish = False
+
+        # جهت روند
+        if trend_bullish:
+            trend_dir = 'صعودی'
+        elif trend_bearish:
+            trend_dir = 'نزولی'
         else:
-            state['trend_dir'] = 'رنج/خنثی'
+            trend_dir = 'خنثی'
 
         # قدرت روند
-        if state['adx'] > 25:
-            state['trend_strength'] = 'قوی'
-        elif state['adx'] > 20:
-            state['trend_strength'] = 'متوسط'
+        if adx > 25:
+            trend_strength = 'قوی'
+        elif adx > 20:
+            trend_strength = 'متوسط'
         else:
-            state['trend_strength'] = 'ضعیف'
+            trend_strength = 'ضعیف'
 
-        return state
+        # تقاطع‌ها
+        prev_macd_diff = float(prev.get('MACDh_12_26_9', 0)) if not pd.isna(prev.get('MACDh_12_26_9', 0)) else 0
+        macd_cross_up = (prev_macd_diff < 0) and (macd_diff > 0)
+        macd_cross_down = (prev_macd_diff > 0) and (macd_diff < 0)
 
-    # ----------------- سطوح حمایت و مقاومت -----------------
+        prev_ema21 = float(prev.get('EMA_21', 0)) if not pd.isna(prev.get('EMA_21', 0)) else ema21
+        prev_ema50 = float(prev.get('EMA_50', 0)) if not pd.isna(prev.get('EMA_50', 0)) else ema50
+        ema_cross_up = (prev_ema21 <= prev_ema50) and (ema21 > ema50)
+        ema_cross_down = (prev_ema21 >= prev_ema50) and (ema21 < ema50)
+
+        return {
+            'close': close,
+            'rsi': rsi,
+            'atr': atr,
+            'adx': adx,
+            'mfi': mfi,
+            'ema_fast': ema21,
+            'ema_slow': ema50,
+            'ema_trend': ema200,
+            'macd': macd,
+            'macd_signal': macd_signal,
+            'macd_diff': macd_diff,
+            'bb_upper': bb_upper,
+            'bb_lower': bb_lower,
+            'bb_middle': bb_middle,
+            'stoch_k': stoch_k,
+            'stoch_d': stoch_d,
+            'obv': obv,
+            'volume_ratio': vol_ratio,
+            'trend_bullish': trend_bullish,
+            'trend_bearish': trend_bearish,
+            'oversold': oversold,
+            'overbought': overbought,
+            'trend_dir': trend_dir,
+            'trend_strength': trend_strength,
+            'macd_cross_up': macd_cross_up,
+            'macd_cross_down': macd_cross_down,
+            'ema_cross_up': ema_cross_up,
+            'ema_cross_down': ema_cross_down,
+        }
+
     @staticmethod
     def find_support_resistance(df: pd.DataFrame, lookback: int = 50) -> Dict:
-        """
-        یافتن سطوح حمایت و مقاومت بر اساس Swing High/Low
-        """
+        """یافتن سطوح حمایت و مقاومت"""
         if df is None or len(df) < lookback:
             return {}
 
@@ -163,10 +203,9 @@ class Indicators:
         lows = recent['low'].values
         current = recent['close'].iloc[-1]
 
-        # پیدا کردن Swing Points
+        window = 3
         resistance_levels = []
         support_levels = []
-        window = 5
 
         for i in range(window, len(highs) - window):
             if highs[i] == max(highs[i - window:i + window + 1]):
@@ -174,7 +213,6 @@ class Indicators:
             if lows[i] == min(lows[i - window:i + window + 1]):
                 support_levels.append(lows[i])
 
-        # نزدیک‌ترین حمایت و مقاومت به قیمت فعلی
         nearest_resistance = min([r for r in resistance_levels if r > current], default=current * 1.05)
         nearest_support = max([s for s in support_levels if s < current], default=current * 0.95)
 
@@ -183,4 +221,65 @@ class Indicators:
             'nearest_resistance': float(nearest_resistance),
             'all_supports': support_levels[-5:],
             'all_resistances': resistance_levels[-5:],
+        }
+
+    @staticmethod
+    def calculate_atr_levels(df: pd.DataFrame, direction: str = 'LONG',
+                             atr_multiplier: float = 1.5, risk_reward: float = 3.0) -> Dict:
+        """
+        محاسبه Entry/SL/TP بر اساس ATR (پیشنهاد کاربر)
+
+        direction: 'LONG' یا 'SHORT'
+        atr_multiplier: ضریب استاپ (1.5 = 1.5x ATR)
+        risk_reward: ضریب هدف نهایی (3.0 = RR 1:3)
+        """
+        if df is None or len(df) < 20:
+            return {}
+
+        df = Indicators.compute_all(df)
+        last = df.iloc[-1]
+        close = float(last['close'])
+        atr = float(last.get('ATRr_14', close * 0.02))
+
+        if pd.isna(atr) or atr <= 0:
+            atr = close * 0.02  # fallback
+
+        if direction == 'LONG':
+            entry = close
+            stop_loss = entry - (atr * atr_multiplier)
+            risk = entry - stop_loss
+            tp1 = entry + (risk * 1.0)
+            tp2 = entry + (risk * 2.0)
+            tp3 = entry + (risk * risk_reward)
+        else:  # SHORT
+            entry = close
+            stop_loss = entry + (atr * atr_multiplier)
+            risk = stop_loss - entry
+            tp1 = entry - (risk * 1.0)
+            tp2 = entry - (risk * 2.0)
+            tp3 = entry - (risk * risk_reward)
+
+        # محاسبه RR واقعی
+        actual_rr = risk_reward if risk > 0 else 0
+
+        # درصد ریسک
+        risk_pct = abs(entry - stop_loss) / entry * 100 if entry > 0 else 0
+
+        # اندازه پوزیشن (1% ریسک)
+        position_size_pct = 1.0 / risk_pct if risk_pct > 0 else 0
+
+        return {
+            'entry': round(entry, 8),
+            'stop_loss': round(stop_loss, 8),
+            'tp1': round(tp1, 8),
+            'tp2': round(tp2, 8),
+            'tp3': round(tp3, 8),
+            'atr': round(atr, 8),
+            'risk': round(risk, 8),
+            'risk_pct': round(risk_pct, 2),
+            'risk_reward': round(actual_rr, 1),
+            'position_size_pct': round(position_size_pct, 1),
+            'rsi': round(float(last.get('RSI_14', 50)), 1),
+            'adx': round(float(last.get('ADX_14', 0)), 1),
+            'mfi': round(float(last.get('MFI_14', 50)), 1),
         }
