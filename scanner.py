@@ -36,6 +36,7 @@ from oi_funding import OIFundingAnalyzer
 from btc_benchmark import BTCBenchmarkAnalyzer
 from coinalyze_data import CoinalyzeData
 from entry_exit import EntryExitCalculator
+from pre_filter import PreFilter
 from core.data_models import FinalDecision, Decision
 from core.watchlist_manager import WatchlistManager
 from core.memory_log import MemoryLog
@@ -346,15 +347,28 @@ class UnifiedScanner:
         decision.risk_reward = setup.get('risk_reward', 0)
 
     def scan_market(self, coins: List[Dict]) -> List[FinalDecision]:
-        """اسکن کل بازار"""
+        """اسکن کل بازار - ۳ لایه"""
+        # ===== لایه ۱: Pre-Filter =====
+        logger.info("=" * 50)
+        logger.info("لایه ۱: Pre-Filter (عددی و سخت‌گیرانه)")
+        logger.info("=" * 50)
+
+        filtered_coins, filter_report = PreFilter.filter_coins(coins, self.fetcher)
+        logger.info(f"نتیجه: {filter_report['total']} → {filter_report['passed']} عبور کردند")
+
+        if not filtered_coins:
+            logger.warning("هیچ کوینی از فیلتر عبور نکرد!")
+            return []
+
+        # ===== لایه ۲: Scoring Engine =====
+        logger.info("=" * 50)
+        logger.info(f"لایه ۲: Scoring Engine ({len(filtered_coins)} کوین)")
+        logger.info("=" * 50)
+
         decisions = []
-        total = len(coins)
-
-        logger.info(f"اسکن {total} کوین...")
-
-        for i, coin in enumerate(coins, 1):
+        for i, coin in enumerate(filtered_coins, 1):
             try:
-                logger.info(f"  [{i}/{total}] {coin['base']}")
+                logger.info(f"  [{i}/{len(filtered_coins)}] {coin['base']}")
                 decision = self.scan_coin(coin)
 
                 emoji = {
