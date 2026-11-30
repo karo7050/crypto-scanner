@@ -104,7 +104,7 @@ class TelegramSender:
 
     # ----------------- ارسال گزارش Multi-Agent -----------------
     def send_multi_agent_report(self, decisions: list, scan_summary: Dict, event_guidance: Dict = None) -> bool:
-        """ارسال گزارش سیستم چند‌ایجنت - هر ارز در پیام جداگانه"""
+        """ارسال واچ‌لیست - فرمت تمیز"""
         if not self.is_configured():
             return False
 
@@ -116,93 +116,114 @@ class TelegramSender:
             if event_msg:
                 self.send_message(event_msg)
 
-        # 2. پیام خلاصه (کلی)
-        summary_msg = self._build_multi_agent_message(decisions, scan_summary, event_guidance)
-        if not self.send_message(summary_msg):
+        # 2. پیام اصلی واچ‌لیست
+        msg = self._build_multi_agent_message(decisions, scan_summary, event_guidance)
+        if not self.send_message(msg):
             success = False
-
-        # 3. برای هر ارز، یک پیام جداگانه با جزئیات کامل
-        from core.data_models import Decision
-        longs = [d for d in decisions if d.decision == Decision.LONG]
-        shorts = [d for d in decisions if d.decision == Decision.SHORT]
-        waits = [d for d in decisions if d.decision == Decision.WAIT]
-
-        # لانگ‌ها
-        if longs:
-            self.send_message("🟢 <b>سیگنال‌های LONG</b>\n━━━━━━━━━━━━━━━━━━━━")
-            for i, d in enumerate(longs[:3], 1):
-                detail_lines = self._format_decision_full(d, i)
-                detail_msg = '\n'.join(detail_lines)
-                self.send_message(detail_msg)
-
-        # شورت‌ها
-        if shorts:
-            self.send_message("🔴 <b>سیگنال‌های SHORT</b>\n━━━━━━━━━━━━━━━━━━━━")
-            for i, d in enumerate(shorts[:3], 1):
-                detail_lines = self._format_decision_full(d, i)
-                detail_msg = '\n'.join(detail_lines)
-                self.send_message(detail_msg)
-
-        # WAIT‌ها با جزئیات
-        if waits:
-            self.send_message("🟡 <b>WAIT - فرصت‌های تحت نظر</b>\n━━━━━━━━━━━━━━━━━━━━")
-            for i, d in enumerate(waits[:3], 1):
-                detail_lines = self._format_decision_full(d, i)
-                detail_msg = '\n'.join(detail_lines)
-                self.send_message(detail_msg)
-
-        # 4. لیست ارزهای رد شده (خلاصه)
-        rejects = [d for d in decisions if d.decision == Decision.NO_TRADE]
-        if rejects:
-            reject_msg = ["⚪ <b>رد شده‌ها (NO_TRADE)</b>", "━━━━━━━━━━━━━━━━━━━━"]
-            for d in rejects[:5]:
-                reason = d.brain_reasoning[:80] if d.brain_reasoning else "ریسک بالا یا داده ضعیف"
-                reject_msg.append(f"  • {d.symbol}: {reason}")
-            if len(rejects) > 5:
-                reject_msg.append(f"  ... و {len(rejects)-5} مورد دیگر")
-            self.send_message('\n'.join(reject_msg))
 
         return success
 
     # ----------------- ساخت پیام Multi-Agent -----------------
     @staticmethod
     def _build_multi_agent_message(decisions: list, scan_summary: Dict, event_guidance: Dict = None) -> str:
-        """ساخت پیام سیستم چند‌ایجنت - نسخه کامل"""
+        """ساخت پیام واچ‌لیست - فرمت تمیز و قابل اقدام"""
         now = config.tehran_now()
-        msg = []
-        msg.append(f"<b>🤖 گزارش Multi-Agent System</b>")
-        msg.append(f"🕐 {now.strftime('%Y-%m-%d %H:%M')} (تهران)")
-        msg.append(f"━━━━━━━━━━━━━━━━━━━━")
-
-        # خلاصه کلی
         from core.data_models import Decision
+
         longs = [d for d in decisions if d.decision == Decision.LONG]
         shorts = [d for d in decisions if d.decision == Decision.SHORT]
         waits = [d for d in decisions if d.decision == Decision.WAIT]
         rejects = [d for d in decisions if d.decision == Decision.NO_TRADE]
 
-        msg.append(f"📊 <b>خلاصه بازار:</b>")
-        msg.append(f"  🔍 اسکن شده: {scan_summary.get('total_scanned', 0)} کوین")
-        msg.append(f"  ⏱ مدت: {round(scan_summary.get('duration_sec', 0), 1)}s")
-        msg.append(f"  🟢 لانگ: {len(longs)} | 🔴 شورت: {len(shorts)}")
-        msg.append(f"  🟡 WAIT: {len(waits)} | ⚪ رد: {len(rejects)}")
-        msg.append("")
+        # دسته‌بندی بر اساس اعتماد
+        strong = [d for d in longs + shorts if d.confidence >= 0.70]
+        medium = [d for d in longs + shorts if 0.55 <= d.confidence < 0.70]
+        weak = [d for d in longs + shorts if d.confidence < 0.55]
 
-        # وضعیت کلی بازار
-        if len(longs) == 0 and len(shorts) == 0:
-            msg.append("📋 <b>وضعیت بازار:</b> شرایط معاملاتی واضح وجود ندارد")
-            msg.append("  مغز مرکزی هیچ فرصت باکیفیت تأیید نشده پیدا نکرد")
-            msg.append("  این رفتار طبیعی یک سیستم حرفه‌ای است - صبر کنید")
-            msg.append("")
+        msg = []
+        msg.append(f"📊 <b>واچ‌لیست روزانه</b> | {now.strftime('%d %B %Y')}")
+        msg.append(f"🕐 {now.strftime('%H:%M')} (تهران)")
+        msg.append(f"━━━━━━━━━━━━━━━━━━━━")
+
+        # 🔥 سیگنال‌های قوی
+        if strong:
+            msg.append(f"\n🔥 <b>سیگنال‌های قوی</b> (اعتماد ≥ 70%)")
+            for i, d in enumerate(strong[:5], 1):
+                emoji = '🟢' if d.decision == Decision.LONG else '🔴'
+                rr = d.risk_reward if d.risk_reward > 0 else 0
+                msg.append(f"\n{i}. {emoji} <b>{d.symbol}</b> | اعتماد: {d.confidence:.0%} | RR: 1:{rr:.1f}")
+                if d.entry_price > 0:
+                    msg.append(f"   Entry: {d.entry_price} | SL: {d.stop_loss} | TP1: {d.target_1}")
+                # دلیل اصلی (اولین دلیل)
+                if d.reasons_pro:
+                    msg.append(f"   دلیل: {d.reasons_pro[0][:80]}")
+                # داده Coinalyze
+                if hasattr(d, 'data') and d.data.get('coinalyze'):
+                    ca = d.data.get('coinalyze', {})
+                    if ca.get('long_ratio', 0) > 0:
+                        msg.append(f"   L/S: {ca['long_ratio']:.0f}/{ca['short_ratio']:.0f} | OI: {ca.get('oi_change_pct', 0):+.1f}% | FR: {ca.get('funding_rate', 0)*100:.4f}%")
+
+        # ⚠ سیگنال‌های متوسط
+        if medium:
+            msg.append(f"\n\n⚠ <b>سیگنال‌های متوسط</b> (55-69%) — با احتیاط")
+            for d in medium[:5]:
+                emoji = '🟢' if d.decision == Decision.LONG else '🔴'
+                rr = d.risk_reward if d.risk_reward > 0 else 0
+                msg.append(f"• {emoji} {d.symbol} | {d.confidence:.0%} | RR: 1:{rr:.1f} | Entry: {d.entry_price}")
+                if d.reasons_pro:
+                    msg.append(f"  → {d.reasons_pro[0][:60]}")
+
+        # ضعیف‌ها فقط خلاصه
+        if weak:
+            msg.append(f"\n\n📍 <b>سیگنال‌های ضعیف</b> (&lt;55%) — فقط تحت نظر")
+            coins_list = " | ".join(f"{d.symbol} ({d.confidence:.0%})" for d in weak[:5])
+            msg.append(f"  {coins_list}")
+
+        # 📉 جفت‌هایی که بهتر است ورود نکنید
+        if rejects:
+            msg.append(f"\n\n📉 <b>بهتر است ورود نکنید</b> ({len(rejects)} ارز)")
+            reject_list = " | ".join(d.symbol.replace('/USDT', '') for d in rejects[:8])
+            msg.append(f"  {reject_list}")
+
+        # WAIT‌ها
+        if waits:
+            msg.append(f"\n\n🟡 <b>WAIT</b> — تحت نظر ({len(waits)} ارز)")
+            wait_list = " | ".join(d.symbol.replace('/USDT', '') for d in waits[:5])
+            msg.append(f"  {wait_list}")
+
+        # 📌 خلاصه بازار
+        msg.append(f"\n\n{'='*40}")
+        msg.append(f"📌 <b>خلاصه بازار</b>")
+
+        # احساسات کلی
+        total_long = len(longs)
+        total_short = len(shorts)
+        if total_long > total_short:
+            sentiment = 'صعودی ملایم 📈'
+        elif total_short > total_long:
+            sentiment = 'نزولی 📉'
+        else:
+            sentiment = 'خنثی ➡️'
+        msg.append(f"• احساسات: {sentiment} ({total_long}L / {total_short}S)")
+        msg.append(f"• اسکن شده: {scan_summary.get('total_scanned', 0)} کوین")
+        msg.append(f"• مدت: {round(scan_summary.get('duration_sec', 0), 1)}s")
 
         # رویداد اقتصادی
         if event_guidance and event_guidance.get('has_events'):
             risk = event_guidance.get('risk_level', 'low')
-            risk_emoji = {'critical': '🚨', 'high': '⚠', 'medium': '📋', 'low': 'ℹ'}.get(risk, 'ℹ')
             nearest = event_guidance.get('nearest_event', {})
-            msg.append(f"{risk_emoji} <b>رویداد پیش‌رو:</b> {nearest.get('name', '')}")
-            msg.append(f"  سطح ریسک: {risk} | تا {event_guidance.get('hours_until_nearest', 0):.1f} ساعت")
-            msg.append("")
+            risk_emoji = {'critical': '🚨', 'high': '⚠', 'medium': '📋'}.get(risk, 'ℹ')
+            msg.append(f"• رویداد: {risk_emoji} {nearest.get('name', '')[:40]}")
+
+        # آمار حافظه
+        try:
+            from core.memory_log import MemoryLog
+            mem = MemoryLog()
+            stats = mem.get_stats()
+            if stats['total_decisions'] > 0:
+                msg.append(f"• عملکرد قبلی: {stats['win_rate']:.0f}% WR ({stats['wins']}W/{stats['losses']}L)")
+        except Exception:
+            pass
 
         return '\n'.join(msg)
 
