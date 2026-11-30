@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 MIN_VOLUME_24H = 5_000_000  # $5M
 
 # ضریب جهش حجم غیرعادی
-VOLUME_ANOMALY_MULTIPLIER = 2.5  # حجم فعلی > 2.5x میانگین
+VOLUME_ANOMALY_MULTIPLIER = 2.5  # حجم فعلی > 2.5x میانگین (اختیاری - برای boost)
 
 # حداقل نوسان (ATR%)
 MIN_VOLATILITY_PCT = 1.0  # حداقل 1% نوسان
@@ -99,27 +99,35 @@ class PreFilter:
                 # اگر حجم غیرعادی بالاست = علاقه فعال
                 has_volume_anomaly = vol_ratio >= VOLUME_ANOMALY_MULTIPLIER
 
-                # 6. فیلتر Order Book depth (نقدینگی)
-                order_book = fetcher.fetch_order_book(symbol, limit=20)
-                ob_liquidity = 0
-                if order_book:
-                    # مجموع حجم سفارشات خرید + فروش در 20 سطح اول
-                    bid_vol = sum(b[1] for b in order_book.get('bids', [])[:10])
-                    ask_vol = sum(a[1] for a in order_book.get('asks', [])[:10])
-                    mid_price = (order_book['bids'][0][0] + order_book['asks'][0][0]) / 2 if order_book.get('bids') and order_book.get('asks') else 0
-                    ob_liquidity = (bid_vol + ask_vol) * mid_price  # به USD
+                # volume anomaly اختیاری است - اگر حجم عادی است ولی بقیه فیلترها OK، قبول کن
 
-                if ob_liquidity < 500_000:  # حداقل $500K نقدینگی
+                # 6. فیلتر Order Book depth (نقدینگی) - سبک
+                # فقط برای کوین‌هایی که عبور کرده‌اند، چک نقدینگی
+                ob_liquidity = 500_000  # پیش‌فرض قبول
+                try:
+                    order_book = fetcher.fetch_order_book(symbol, limit=10)
+                    if order_book:
+                        bids = order_book.get('bids', [])
+                        asks = order_book.get('asks', [])
+                        if bids and asks:
+                            bid_vol = sum(float(b[1]) for b in bids[:5])
+                            ask_vol = sum(float(a[1]) for a in asks[:5])
+                            mid_price = (float(bids[0][0]) + float(asks[0][0])) / 2
+                            ob_liquidity = (bid_vol + ask_vol) * mid_price
+                except Exception:
+                    pass  # اگر Order Book در دسترس نبود، قبول کن
+
+                if ob_liquidity < 100_000:  # کاهش به $100K
                     report['rejected_low_liquidity'] += 1
                     continue
 
                 # 7. Market Regime filter
-                # اگر BTC نزولی قوی است و این ارز می‌خواهد LONG شود → سخت‌تر
+                # فقط در بازار نزولی شدید، ارزهای صعودی بدون حجم را رد کن
                 price_change = coin.get('price_change_24h', 0)
                 is_bullish_coin = price_change > 0
 
-                if btc_regime['trend'] == 'strong_bearish' and is_bullish_coin and not has_volume_anomaly:
-                    # در بازار نزولی شدید، ارز صعودی بدون حجم غیرعادی → رد
+                if btc_regime['trend'] == 'strong_bearish' and is_bullish_coin and not has_volume_anomaly and vol_ratio < 1.0:
+                    # فقط اگر حجم واقعا پایین است رد کن
                     report['rejected_market_regime'] += 1
                     continue
 
