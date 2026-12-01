@@ -51,8 +51,64 @@ class Indicators:
             df.ta.strategy(ScannerStrategy)
         except Exception as e:
             logger.debug(f"خطا در strategy: {e}")
-            # fallback: محاسبه دستی
             df = Indicators._manual_compute(df)
+
+        # اضافه کردن alias های قدیمی برای سازگاری با multi_tf.py و liquidity.py
+        df = Indicators._add_aliases(df)
+
+        return df
+
+    @staticmethod
+    def _add_aliases(df: pd.DataFrame) -> pd.DataFrame:
+        """افزودن ستون‌های قدیمی برای سازگاری"""
+        alias_map = {
+            'RSI_14': 'rsi',
+            'ATRr_14': 'atr',
+            'ADX_14': 'adx',
+            'MFI_14': 'mfi',
+            'EMA_21': 'ema_fast',
+            'EMA_50': 'ema_slow',
+            'EMA_200': 'ema_trend',
+            'MACD_12_26_9': 'macd',
+            'MACDs_12_26_9': 'macd_signal',
+            'MACDh_12_26_9': 'macd_diff',
+            'BBU_20_2.0': 'bb_upper',
+            'BBL_20_2.0': 'bb_lower',
+            'BBM_20_2.0': 'bb_middle',
+            'STOCHk_14_3_3': 'stoch_k',
+            'STOCHd_14_3_3': 'stoch_d',
+            'OBV': 'obv',
+            'CMF_20': 'cmf',
+        }
+        for new_name, old_name in alias_map.items():
+            if new_name in df.columns and old_name not in df.columns:
+                df[old_name] = df[new_name]
+
+        # volume_ma و volume_ratio (دستی)
+        if 'volume' in df.columns:
+            df['volume_ma'] = df['volume'].rolling(window=20).mean()
+            df['volume_ratio'] = df['volume'] / df['volume_ma']
+            df['volume_ratio'] = df['volume_ratio'].fillna(1.0)
+
+        # bb_width
+        if 'bb_upper' in df.columns and 'bb_middle' in df.columns:
+            df['bb_width'] = (df['bb_upper'] - df['bb_lower']) / df['bb_middle']
+
+        # trend flags
+        if 'ema_fast' in df.columns and 'ema_slow' in df.columns:
+            df['trend_bullish'] = (df['ema_fast'] > df['ema_slow'])
+            df['trend_bearish'] = (df['ema_fast'] < df['ema_slow'])
+
+        # momentum flags
+        if 'rsi' in df.columns and 'macd_diff' in df.columns:
+            df['momentum_bearish'] = (df['rsi'] > 25) & (df['rsi'] < 50) & (df['macd_diff'] < 0)
+            df['momentum_bullish'] = (df['rsi'] > 50) & (df['rsi'] < 75) & (df['macd_diff'] > 0)
+            df['oversold'] = df['rsi'] < 25
+            df['overbought'] = df['rsi'] > 75
+            df['trend_bullish'] = df['trend_bullish'] | df['momentum_bullish']
+            df['trend_bearish'] = df['trend_bearish'] | df['momentum_bearish']
+            df.loc[df['oversold'], 'trend_bearish'] = False
+            df.loc[df['overbought'], 'trend_bullish'] = False
 
         return df
 
