@@ -53,6 +53,9 @@ class UnifiedScanner:
         self.fetcher = fetcher
         self.wl = WatchlistManager()
         self.memory = MemoryLog()
+        self.last_scan_results = {}  # cache برای consistency
+        self.last_scan_time = 0
+        self.cooldown_minutes = 30  # حداقل ۳۰ دقیقه بین تغییر سیگنال
 
     def scan_coin(self, coin: Dict) -> FinalDecision:
         """
@@ -283,23 +286,61 @@ class UnifiedScanner:
                     decision.brain_reasoning = f"RR پایین (1:{decision.risk_reward:.1f}) → WAIT"
                     reasons_con.append(f"RR پایین: 1:{decision.risk_reward:.1f}")
 
-            # ===== تصمیم نهایی =====
+            # ===== تصمیم نهایی با consistency check =====
             score_diff = abs(long_score - short_score)
 
+            # بررسی consistency با اسکن قبلی
+            symbol_key = symbol
+            prev_result = self.last_scan_results.get(symbol_key)
+            minutes_since_last = (time.time() - self.last_scan_time) / 60 if self.last_scan_time > 0 else 999
+
             if score_diff < 5:
-                decision.decision = Decision.WAIT
-                decision.confidence = 0.3
-                decision.brain_reasoning = "اختلاف امتیاز کم - صبر کنید"
+                # اختلاف کم → WAIT
+                # اما اگر اسکن قبلی سیگنال داشت و هنوز cooldown هست، همان را نگه دار
+                if prev_result and minutes_since_last < self.cooldown_minutes:
+                    if prev_result['decision'] in ['LONG', 'SHORT']:
+                        # اگر امتیاز هنوز در همان جهت هست، نگه دار
+                        prev_dir = prev_result['decision']
+                        if prev_dir == 'LONG' and long_score > short_score:
+                            decision.decision = Decision.LONG
+                            decision.confidence = prev_result['confidence'] * 0.8  # کاهش اعتماد
+                            decision.brain_reasoning = f"نگه‌داری از اسکن قبلی (cooldown)"
+                            setup = EntryExitCalculator.calculate_long_setup(analysis, ob_analysis)
+                            self._apply_setup(decision, setup)
+                        elif prev_dir == 'SHORT' and short_score > long_score:
+                            decision.decision = Decision.SHORT
+                            decision.confidence = prev_result['confidence'] * 0.8
+                            decision.brain_reasoning = f"نگه‌داری از اسکن قبلی (cooldown)"
+                            setup = EntryExitCalculator.calculate_short_setup(analysis, ob_analysis)
+                            self._apply_setup(decision, setup)
+                        else:
+                            decision.decision = Decision.WAIT
+                            decision.confidence = 0.3
+                    else:
+                        decision.decision = Decision.WAIT
+                        decision.confidence = 0.3
+                else:
+                    decision.decision = Decision.WAIT
+                    decision.confidence = 0.3
+                    decision.brain_reasoning = "اختلاف امتیاز کم - صبر کنید"
             elif long_score > short_score:
                 decision.decision = Decision.LONG
-                decision.confidence = min(long_score / 80 + 0.2, 1.0)  # اعتماد بالاتر
+                decision.confidence = min(long_score / 80 + 0.2, 1.0)
                 setup = EntryExitCalculator.calculate_long_setup(analysis, ob_analysis)
                 self._apply_setup(decision, setup)
             else:
                 decision.decision = Decision.SHORT
-                decision.confidence = min(short_score / 80 + 0.2, 1.0)  # اعتماد بالاتر
+                decision.confidence = min(short_score / 80 + 0.2, 1.0)
                 setup = EntryExitCalculator.calculate_short_setup(analysis, ob_analysis)
                 self._apply_setup(decision, setup)
+
+            # ذخیره نتیجه برای اسکن بعدی
+            self.last_scan_results[symbol_key] = {
+                'decision': decision.decision.value,
+                'confidence': decision.confidence,
+                'long_score': long_score,
+                'short_score': short_score,
+            }
 
             # قدرت سیگنال
             max_score = max(long_score, short_score)
@@ -392,6 +433,9 @@ class UnifiedScanner:
                 time.sleep(0.3)
             except Exception as e:
                 logger.error(f"خطا در {coin['symbol']}: {e}")
+
+        # به‌روزرسانی زمان اسکن
+        self.last_scan_time = time.time()
 
         return self._rank(decisions)
 
