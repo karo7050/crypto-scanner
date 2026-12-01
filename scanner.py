@@ -55,7 +55,7 @@ class UnifiedScanner:
         self.memory = MemoryLog()
         self.last_scan_results = {}  # cache برای consistency
         self.last_scan_time = 0
-        self.cooldown_minutes = 30  # حداقل ۳۰ دقیقه بین تغییر سیگنال
+        self.cooldown_minutes = 240  # ۴ ساعت (یک کندل 4H) - سبک Swing
 
     def scan_coin(self, coin: Dict) -> FinalDecision:
         """
