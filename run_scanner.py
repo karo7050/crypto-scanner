@@ -93,9 +93,76 @@ def run():
     logger.info(f"لانگ: {scan_summary['long_count']} | شورت: {scan_summary['short_count']}")
 
     if tg.is_configured():
-        # ارسال گزارش متنی
+        # تولید گزارش PDF + Excel
+        logger.info("گام 5a: تولید گزارش PDF + Excel...")
+        try:
+            from report import ReportGenerator
+            # تبدیل decisions به فرمت قدیمی برای گزارش
+            signals = {'long': [], 'short': []}
+            all_scored = []
+            for d in decisions:
+                coin_data = {'base': d.symbol.replace('/USDT', ''), 'name': d.symbol.replace('/USDT', ''), 'symbol': d.symbol, 'market_cap': 0}
+                score_data = {
+                    'coin': coin_data,
+                    'long_score': d.confidence * 100 if d.decision == Decision.LONG else 0,
+                    'short_score': d.confidence * 100 if d.decision == Decision.SHORT else 0,
+                    'setup': {
+                        'entry_price': d.entry_price,
+                        'stop_loss': d.stop_loss,
+                        'target_1': d.target_1,
+                        'target_2': d.target_2,
+                        'target_3': d.target_3,
+                        'risk_reward': d.risk_reward,
+                        'stop_pct': abs(d.entry_price - d.stop_loss) / d.entry_price * 100 if d.entry_price > 0 else 0,
+                        'current_price': d.entry_price,
+                        'entry_strategy': d.brain_reasoning[:60] if d.brain_reasoning else '',
+                        'stop_reason': '',
+                        'target_1_reason': '',
+                        'target_2_reason': '',
+                        'target_3_reason': '',
+                    },
+                    'long_reasons': d.reasons_pro if d.decision == Decision.LONG else [],
+                    'short_reasons': d.reasons_pro if d.decision == Decision.SHORT else [],
+                    'trend_alignment': {'overall_bias': '', 'trend_dirs': {}, 'alignment_pct': 0},
+                    'structure': {'overall_structure': ''},
+                    'state_1h': {'rsi': 0, 'trend_dir': ''},
+                    'state_15m': {},
+                    'order_book': {},
+                    '_oi_data': getattr(d, 'data', {}).get('coinalyze', {}),
+                    '_flow_data': {},
+                    '_btc_data': {},
+                    'volume_entry': {},
+                }
+                all_scored.append(score_data)
+                if d.decision == Decision.LONG:
+                    signals['long'].append(score_data)
+                elif d.decision == Decision.SHORT:
+                    signals['short'].append(score_data)
+
+            excel_path = ReportGenerator.generate(signals, all_scored, scan_summary)
+            logger.info(f"✓ Excel: {excel_path}")
+
+            try:
+                from pdf_report import generate_pdf
+                pdf_path = generate_pdf(signals, all_scored, scan_summary)
+                logger.info(f"✓ PDF: {pdf_path}")
+
+                # ارسال PDF به تلگرام
+                import os
+                if os.path.exists(pdf_path):
+                    tg.send_document(pdf_path, f"📊 گزارش کامل PDF - {config.tehran_now_str('%H:%M')}")
+                    logger.info("✓ PDF ارسال شد")
+                if os.path.exists(excel_path):
+                    tg.send_document(excel_path, f"📋 فایل Excel - {config.tehran_now_str('%H:%M')}")
+                    logger.info("✓ Excel ارسال شد")
+            except Exception as e:
+                logger.warning(f"PDF خطا: {e}")
+        except Exception as e:
+            logger.warning(f"گزارش خطا: {e}")
+
+        # ارسال پیام متنی واچ‌لیست
         tg.send_multi_agent_report(decisions, scan_summary, event_guidance)
-        logger.info("✓ گزارش متنی ارسال شد")
+        logger.info("✓ واچ‌لیست ارسال شد")
 
         # تولید و ارسال نمودار برای سیگنال‌های LONG/SHORT
         logger.info("گام 5b: تولید نمودارها...")
