@@ -1253,6 +1253,253 @@
       "result": null,
       "return_pct": null,
       "lesson": null
+    },
+    {
+      "id": "NIGHT/USDT_20261201_1013",
+      "symbol": "NIGHT/USDT",
+      "direction": "LONG",
+      "entry": 0.052397,
+      "stop": 0.051281,
+      "targets": [
+        0.054629,
+        0.055163,
+        0.057977
+      ],
+      "confidence": 0.5166666666666667,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای LONG با وجود اعتماد متوسط 52% و امتیازات مثبت (25 برای لانگ در مقابل 10 برای شورت) منطقی به نظر می‌رسد. RSI در محدوده خنثی قرار دارد و هیچ نشانه اشباع خرید یا فروش وجود ندارد. دلایل م",
+      "created_at": "2026-12-01 10:13:58",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "JST/USDT_20261201_1013",
+      "symbol": "JST/USDT",
+      "direction": "LONG",
+      "entry": 0.16216,
+      "stop": 0.15302,
+      "targets": [
+        0.175269,
+        0.175269,
+        0.20786
+      ],
+      "confidence": 0.5,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای LONG منطقی است زیرا روند کلی صعودی (47%) و ورود پول مثبت وجود دارد. RSI در هیچ یک از تایم‌فریم‌ها در وضعیت اشباع خرید یا فروش نیست (1H=50 و 4H=62) که نشان‌دهنده عدم وجود سیگنال‌های مخ",
+      "created_at": "2026-12-01 10:13:58",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "LIT/USDT_20261201_1013",
+      "symbol": "LIT/USDT",
+      "direction": "LONG",
+      "entry": 2.900174,
+      "stop": 2.761325,
+      "targets": [
+        3.177873,
+        3.316722,
+        3.594421
+      ],
+      "confidence": 0.5,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای LONG منطقی است. الگوی Double Bottom و روند صعودی (47%) از دلایل قوی برای خرید هستند. RSI در هیچ یک از تایم‌فریم‌ها در حالت اشباع خرید یا فروش نیست و روند 4H نیز با جهت پیشنهاد (LONG) ",
+      "created_at": "2026-12-01 10:13:58",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "XTZ/USDT_20261201_1013",
+      "symbol": "XTZ/USDT",
+      "direction": "LONG",
+      "entry": 0.229787,
+      "stop": 0.220751,
+      "targets": [
+        0.24786,
+        0.256897,
+        0.27497
+      ],
+      "confidence": 0.4791666666666667,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای LONG با وجود اعتماد متوسط (48%) منطقی است. تمام شاخص‌ها از جمله RSI در محیط خنثی (53-55)، روند صعودی، ورود پول، Funding منفی، و نسبت لانگ به شورت (58%) به نفع لانگ هستند. RR 1:3.0 نیز",
+      "created_at": "2026-12-01 10:13:58",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "RENDER/USDT_20261201_1013",
+      "symbol": "RENDER/USDT",
+      "direction": "SHORT",
+      "entry": 1.31539,
+      "stop": 1.326113,
+      "targets": [
+        1.293944,
+        1.29444,
+        1.2864
+      ],
+      "confidence": 0.5666666666666667,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT با امتیاز بالا (29 به 2) و وجود دلایل موافق قوی مانند روند نزولی و خروج پول، منطقی به نظر می‌رسد. RSI در هر دو تایم‌فریم 1H و 4H در محدوده نرمال قرار دارد و نشان‌دهنده اشباع خری",
+      "created_at": "2026-12-01 10:13:58",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "SEI/USDT_20261201_1013",
+      "symbol": "SEI/USDT",
+      "direction": "SHORT",
+      "entry": 0.036301,
+      "stop": 0.037348,
+      "targets": [
+        0.034205,
+        0.033158,
+        0.031062
+      ],
+      "confidence": 0.5625,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT منطقی است زیرا روندهای نزولی قوی وجود دارد، الگوی Double Bottom تشخیص داده شده، خروج پول مشاهده می‌شود و Funding Rate مثبت قوی نشان‌دهنده احتمال سقف است. RSI در محدوده خنثی قرار",
+      "created_at": "2026-12-01 10:13:58",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "SENT/USDT_20261201_1022",
+      "symbol": "SENT/USDT",
+      "direction": "LONG",
+      "entry": 0.026399,
+      "stop": 0.02397,
+      "targets": [
+        0.031257,
+        0.033686,
+        0.038544
+      ],
+      "confidence": 0.575,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای LONG با وجود اعتماد متوسط و ضعیف بودن قدرت، به دلیل وجود روند صعودی قوی (100%) و امتیاز لانگ بسیار بالاتر از شورت (30 در مقابل 2) منطقی به نظر می‌رسد. RSI در هر دو تایم فریم 1H و 4H د",
+      "created_at": "2026-12-01 10:22:09",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "XTZ/USDT_20261201_1022",
+      "symbol": "XTZ/USDT",
+      "direction": "LONG",
+      "entry": 0.231492,
+      "stop": 0.220751,
+      "targets": [
+        0.252976,
+        0.263717,
+        0.285201
+      ],
+      "confidence": 0.5291666666666667,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای LONG با توجه به شواهد مثبت مانند روند صعودی، ورود پول، فاندینگ منفی که نشان‌دهنده احتمال کف است، و درصد بالاتر لانگ‌ها منطقی به نظر می‌رسد. RSI در محدوده خنثی قرار دارد و هیچ نشانه اش",
+      "created_at": "2026-12-01 10:22:09",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "LIT/USDT_20261201_1022",
+      "symbol": "LIT/USDT",
+      "direction": "LONG",
+      "entry": 2.900174,
+      "stop": 2.761323,
+      "targets": [
+        3.177877,
+        3.316729,
+        3.594432
+      ],
+      "confidence": 0.525,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای LONG منطقی است. RSI در محدوده خنثی قرار دارد (1H=55 و 4H=67) که نشان‌دهنده عدم اشباع خرید یا فروش است. همچنین سیگنال‌های مثبت مانند روند صعودی و الگوی Double Bottom وجود دارد. نسبت ری",
+      "created_at": "2026-12-01 10:22:09",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "NIGHT/USDT_20261201_1022",
+      "symbol": "NIGHT/USDT",
+      "direction": "LONG",
+      "entry": 0.052397,
+      "stop": 0.051281,
+      "targets": [
+        0.054629,
+        0.055163,
+        0.057977
+      ],
+      "confidence": 0.46666666666666673,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای LONG با وجود اعتماد 47% منطقی به نظر می‌رسد. RSI در محدوده خنثی (51-52) قرار دارد و هیچ نشانه اشباع خرید/فروش وجود ندارد. امتیاز لانگ (21) به مراتب بالاتر از شورت (7) است و دلایل مواف",
+      "created_at": "2026-12-01 10:22:09",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "SEI/USDT_20261201_1022",
+      "symbol": "SEI/USDT",
+      "direction": "SHORT",
+      "entry": 0.036301,
+      "stop": 0.037349,
+      "targets": [
+        0.034204,
+        0.033156,
+        0.03106
+      ],
+      "confidence": 0.6000000000000001,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT بر اساس چندین عامل مثبت از جمله روند نزولی، الگوی Double Bottom، خروج پول، Funding مثبت قوی و حجم نشان‌دهنده فشار فروش گرفته شده است. RSI در محدوده خنثی قرار دارد و هیچ نشانه اش",
+      "created_at": "2026-12-01 10:22:09",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "STRK/USDT_20261201_1022",
+      "symbol": "STRK/USDT",
+      "direction": "SHORT",
+      "entry": 0.028494,
+      "stop": 0.029565,
+      "targets": [
+        0.026352,
+        0.025281,
+        0.023138
+      ],
+      "confidence": 0.55,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT منطقی است زیرا روند نزولی (60%) و خروج پول وجود دارد. RSI در هر دو تایم فریم 1H و 4H در محدوده خنثی قرار دارد (42 و 39) که نشان‌دهنده اشباع خرید یا فروش نیست و با جهت پیشنهاد (ش",
+      "created_at": "2026-12-01 10:22:09",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "JASMY/USDT_20261201_1022",
+      "symbol": "JASMY/USDT",
+      "direction": "SHORT",
+      "entry": 0.003036,
+      "stop": 0.003083,
+      "targets": [
+        0.002942,
+        0.002952,
+        0.002952
+      ],
+      "confidence": 0.5291666666666667,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT بر اساس چندین عامل مثبت از جمله روند نزولی، الگوی Double Bottom، خروج پول، Funding منفی و نسبت لانگ به شورت گرفته شده است. RSI در حالت خنثی قرار دارد و هیچ نشانه اشباع خرید/فروش",
+      "created_at": "2026-12-01 10:22:09",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
     }
   ],
   "lessons": []
