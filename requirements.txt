@@ -27,8 +27,3 @@ schedule>=1.2.0
 
 # Smart Money Concepts
 smartmoneyconcepts>=0.0.27
-
-# پکیج‌های اضافی
-pandas-ta-classic>=0.9.0
-feedparser>=6.0.0
-matplotlib>=3.7.0
