@@ -10,6 +10,7 @@ numpy>=1.24.0
 
 # اندیکاتورهای تکنیکال
 ta>=0.11.0
+pandas-ta-classic>=0.4.2
 
 # گزارش‌سازی
 openpyxl>=3.1.0
@@ -27,3 +28,11 @@ schedule>=1.2.0
 
 # Smart Money Concepts
 smartmoneyconcepts>=0.0.27
+
+# ====== Supabase (database for dashboard) ======
+supabase>=2.0.0
+python-dotenv>=1.0.0
+
+# نمودارها
+matplotlib>=3.7.0
+

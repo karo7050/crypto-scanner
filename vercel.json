@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "bun run build",
+  "installCommand": "bun install",
+  "devCommand": "bun run dev",
+  "regions": ["iad1"],
+  "functions": {
+    "src/app/api/v1/scan/run/route.ts": {
+      "maxDuration": 60
+    }
+  },
+  "crons": []
+}

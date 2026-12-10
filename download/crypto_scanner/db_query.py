@@ -18,6 +18,10 @@ Commands:
   coin_analysis <symbol>
 
 Outputs JSON to stdout.
+
+Data source auto-detection:
+  - If SUPABASE_URL + SUPABASE_SERVICE_KEY env vars are set -> Supabase (PostgreSQL)
+  - Otherwise -> local SQLite (crypto_scanner.db)
 """
 import json
 import os
@@ -27,6 +31,47 @@ import urllib.request
 from pathlib import Path
 
 DB_PATH = Path(__file__).resolve().parent.parent / "crypto_scanner.db"
+
+# Try to load .env
+try:
+    from dotenv import load_dotenv
+    for p in [
+        Path(__file__).resolve().parent / ".env",
+        Path(__file__).resolve().parent.parent / ".env",
+        Path.cwd() / ".env",
+    ]:
+        if p.exists():
+            load_dotenv(str(p))
+            break
+except ImportError:
+    pass
+
+
+def _get_supabase():
+    """Return a SupabaseDB instance if configured, else None."""
+    url = os.environ.get("SUPABASE_URL", "").strip()
+    key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip() or os.environ.get("SUPABASE_ANON_KEY", "").strip()
+    if not url or not key:
+        return None
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from supabase_client import SupabaseDB
+        db = SupabaseDB()
+        return db if db.enabled else None
+    except Exception as e:
+        print(f"[db_query] Supabase init failed: {e}", file=sys.stderr)
+        return None
+
+
+# Lazy-init
+_SUPABASE = None
+
+
+def supabase():
+    global _SUPABASE
+    if _SUPABASE is None:
+        _SUPABASE = _get_supabase()
+    return _SUPABASE
 
 
 def get_db():
@@ -69,6 +114,9 @@ def cmd_health(_):
 
 def cmd_signals(args):
     limit = int(args[0]) if args else 20
+    sb = supabase()
+    if sb:
+        return sb.get_recent_signals(limit)
     conn = get_db()
     try:
         rows = conn.execute(
@@ -80,6 +128,9 @@ def cmd_signals(args):
 
 
 def cmd_active_signals(_):
+    sb = supabase()
+    if sb:
+        return sb.get_active_signals()
     conn = get_db()
     try:
         rows = conn.execute(
@@ -92,6 +143,9 @@ def cmd_active_signals(_):
 
 def cmd_signal_by_symbol(args):
     symbol = args[0].upper() if args else ""
+    sb = supabase()
+    if sb:
+        return sb.get_signal_by_symbol(symbol)
     conn = get_db()
     try:
         row = conn.execute(
@@ -105,6 +159,9 @@ def cmd_signal_by_symbol(args):
 
 def cmd_news(args):
     limit = int(args[0]) if args else 20
+    sb = supabase()
+    if sb:
+        return sb.get_recent_news(limit)
     conn = get_db()
     try:
         rows = conn.execute(
@@ -127,6 +184,14 @@ def cmd_news(args):
 
 
 def cmd_performance(_):
+    sb = supabase()
+    if sb:
+        data = sb.get_performance()
+        return data if data else {
+            "total_signals": 0, "wins": 0, "losses": 0,
+            "win_rate": 0, "avg_win": 0, "avg_loss": 0,
+            "profit_factor": 0, "max_drawdown": 0,
+        }
     conn = get_db()
     try:
         stats = conn.execute(
@@ -188,26 +253,42 @@ def cmd_market_overview(_):
     btc_oi = 18_000_000_000
     long_ratio = 0.5
     short_ratio = 0.5
-    try:
-        conn = get_db()
+    sb = supabase()
+    if sb:
         try:
-            row = conn.execute(
-                "SELECT * FROM derivatives WHERE symbol LIKE 'BTC%' ORDER BY created_at DESC LIMIT 1"
-            ).fetchone()
-            if row:
-                d = dict(row)
-                if d.get("funding_rate") is not None:
-                    btc_funding = d["funding_rate"]
-                if d.get("oi_value") is not None:
-                    btc_oi = d["oi_value"]
-                if d.get("long_ratio") is not None:
-                    long_ratio = d["long_ratio"]
-                if d.get("short_ratio") is not None:
-                    short_ratio = d["short_ratio"]
-        finally:
-            conn.close()
-    except Exception:
-        pass
+            deriv = sb.get_derivatives("BTC/USDT")
+            if deriv:
+                if deriv.get("funding_rate") is not None:
+                    btc_funding = deriv["funding_rate"]
+                if deriv.get("oi_value") is not None:
+                    btc_oi = deriv["oi_value"]
+                if deriv.get("long_ratio") is not None:
+                    long_ratio = deriv["long_ratio"]
+                if deriv.get("short_ratio") is not None:
+                    short_ratio = deriv["short_ratio"]
+        except Exception:
+            pass
+    else:
+        try:
+            conn = get_db()
+            try:
+                row = conn.execute(
+                    "SELECT * FROM derivatives WHERE symbol LIKE 'BTC%' ORDER BY created_at DESC LIMIT 1"
+                ).fetchone()
+                if row:
+                    d = dict(row)
+                    if d.get("funding_rate") is not None:
+                        btc_funding = d["funding_rate"]
+                    if d.get("oi_value") is not None:
+                        btc_oi = d["oi_value"]
+                    if d.get("long_ratio") is not None:
+                        long_ratio = d["long_ratio"]
+                    if d.get("short_ratio") is not None:
+                        short_ratio = d["short_ratio"]
+            finally:
+                conn.close()
+        except Exception:
+            pass
 
     return {
         "btc_price": float(btc["lastPrice"]) if btc else 0,
@@ -222,22 +303,32 @@ def cmd_market_overview(_):
 
 
 def cmd_coins(_):
-    conn = get_db()
-    try:
-        rows = conn.execute(
-            """SELECT s.* FROM signals s
-               INNER JOIN (
-                 SELECT symbol, MAX(created_at) AS max_created
-                 FROM signals GROUP BY symbol
-               ) m ON s.symbol = m.symbol AND s.created_at = m.max_created
-               ORDER BY s.created_at DESC"""
-        ).fetchall()
-        coins = [map_signal(r) for r in rows]
-    finally:
-        conn.close()
+    sb = supabase()
+    if sb:
+        # Get all signals, then dedupe by symbol (latest first)
+        all_sigs = sb.get_recent_signals(200)
+        seen = set()
+        coins = []
+        for s in all_sigs:
+            if s["symbol"] not in seen:
+                seen.add(s["symbol"])
+                coins.append(s)
+    else:
+        conn = get_db()
+        try:
+            rows = conn.execute(
+                """SELECT s.* FROM signals s
+                   INNER JOIN (
+                     SELECT symbol, MAX(created_at) AS max_created
+                     FROM signals GROUP BY symbol
+                   ) m ON s.symbol = m.symbol AND s.created_at = m.max_created
+                   ORDER BY s.created_at DESC"""
+            ).fetchall()
+            coins = [map_signal(r) for r in rows]
+        finally:
+            conn.close()
 
     # Enrich top 30 with live prices (sequential to avoid rate limits)
-    import time
     for c in coins[:30]:
         sym = c["symbol"].replace("/", "").upper()
         t = fetch_binance_ticker(sym)
@@ -260,26 +351,38 @@ def cmd_coin_analysis(args):
     t = fetch_binance_ticker(binance_symbol)
     price = float(t["lastPrice"]) if t else 0
 
-    conn = get_db()
     row = None
     deriv = None
-    try:
-        # Try exact match first, then LIKE match on the base symbol
-        row = conn.execute(
-            "SELECT * FROM signals WHERE symbol = ? ORDER BY created_at DESC LIMIT 1",
-            (symbol,),
-        ).fetchone()
-        if not row:
+    sb = supabase()
+    if sb:
+        try:
+            row = sb.get_signal_by_symbol(symbol)
+            deriv = sb.get_derivatives(symbol)
+        except Exception:
+            pass
+    else:
+        conn = get_db()
+        try:
+            # Try exact match first, then LIKE match on the base symbol
             row = conn.execute(
-                "SELECT * FROM signals WHERE symbol LIKE ? ORDER BY created_at DESC LIMIT 1",
-                (f"{base}/%",),
+                "SELECT * FROM signals WHERE symbol = ? ORDER BY created_at DESC LIMIT 1",
+                (symbol,),
             ).fetchone()
-        deriv = conn.execute(
-            "SELECT * FROM derivatives WHERE symbol LIKE ? ORDER BY created_at DESC LIMIT 1",
-            (f"{base}%",),
-        ).fetchone()
-    finally:
-        conn.close()
+            if not row:
+                row = conn.execute(
+                    "SELECT * FROM signals WHERE symbol LIKE ? ORDER BY created_at DESC LIMIT 1",
+                    (f"{base}/%",),
+                ).fetchone()
+            deriv = conn.execute(
+                "SELECT * FROM derivatives WHERE symbol LIKE ? ORDER BY created_at DESC LIMIT 1",
+                (f"{base}%",),
+            ).fetchone()
+        finally:
+            conn.close()
+        if row:
+            row = dict(row)
+        if deriv:
+            deriv = dict(deriv)
 
     rsi1 = (dict(row).get("rsi_1h") if row else None) or 50
     rsi4 = (dict(row).get("rsi_4h") if row else None) or 50
