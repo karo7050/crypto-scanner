@@ -1,6 +1,5 @@
-// ====== API client for the Crypto Intelligence backend (port 8000) ======
-// All requests go through the Caddy gateway using the XTransformPort query
-// parameter so that they are forwarded to localhost:8000.
+// ====== API client for the Crypto Intelligence Dashboard ======
+// All requests go to Next.js API routes under /api/v1/* (server-side).
 
 import type {
   CoinsResponse,
@@ -13,7 +12,6 @@ import type {
 } from "@/types";
 
 const API_PREFIX = "/api/v1";
-const BACKEND_PORT = 8000;
 
 class ApiError extends Error {
   status: number;
@@ -24,10 +22,9 @@ class ApiError extends Error {
   }
 }
 
-/** Build a relative URL routed through the gateway to the backend port. */
+/** Build a relative URL handled by Next.js API routes. */
 function apiUrl(path: string): string {
-  const sep = path.includes("?") ? "&" : "?";
-  return `${API_PREFIX}${path}${sep}XTransformPort=${BACKEND_PORT}`;
+  return `${API_PREFIX}${path}`;
 }
 
 async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
@@ -91,11 +88,11 @@ export const api = {
 export { ApiError };
 
 /**
- * Construct a relative WebSocket URL routed through the gateway.
+ * Construct a relative WebSocket URL for live price updates.
  * Falls back gracefully to polling if the connection fails.
  */
 export function buildMarketWsUrl(): string {
   if (typeof window === "undefined") return "";
   const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-  return `${proto}//${window.location.host}/ws/market?XTransformPort=${BACKEND_PORT}`;
-}
+  return `${proto}//${window.location.host}/ws/market`;
+};
