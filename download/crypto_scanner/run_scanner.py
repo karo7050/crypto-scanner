@@ -28,6 +28,7 @@ from core.data_models import Decision
 from telegram_sender import TelegramSender
 from events_calendar import EconomicEventsCalendar
 from news_agent import NewsAgent
+from database import Database
 
 logging.basicConfig(
     level=logging.INFO,
@@ -217,6 +218,32 @@ def run():
                 confidence=d.confidence,
                 reasoning=d.brain_reasoning,
             )
+
+            # ثبت در دیتابیس SQLite
+            try:
+                db = Database()
+                db.save_signal(
+                    symbol=d.symbol,
+                    direction=d.decision.value,
+                    entry=d.entry_price,
+                    stop=d.stop_loss,
+                    targets=[d.target_1, d.target_2, d.target_3],
+                    rr=d.risk_reward,
+                    confidence=d.confidence,
+                    strength=d.signal_strength,
+                    long_score=d.data.get('long_score', 0) if hasattr(d, 'data') else 0,
+                    short_score=d.data.get('short_score', 0) if hasattr(d, 'data') else 0,
+                    rsi_1h=d.data.get('rsi_1h', 0) if hasattr(d, 'data') else 0,
+                    rsi_4h=d.data.get('rsi_4h', 0) if hasattr(d, 'data') else 0,
+                    reasons_pro=d.reasons_pro,
+                    reasons_con=d.reasons_con,
+                    reasoning=d.brain_reasoning,
+                )
+                # ذخیره داده مشتقات
+                if hasattr(d, 'data') and d.data.get('coinalyze'):
+                    db.save_derivatives(d.symbol.replace('/USDT', ''), d.data['coinalyze'])
+            except Exception as e:
+                logger.warning(f"خطا در دیتابیس: {e}")
 
     # 9. اخبار
     logger.info("گام 7: اسکن اخبار...")

@@ -1500,6 +1500,158 @@
       "result": null,
       "return_pct": null,
       "lesson": null
+    },
+    {
+      "id": "VVV/USDT_20261210_1355",
+      "symbol": "VVV/USDT",
+      "direction": "LONG",
+      "entry": 25.562458,
+      "stop": 22.961879,
+      "targets": [
+        30.763617,
+        33.364196,
+        38.565355
+      ],
+      "confidence": 0.5958333333333334,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای خرید LONG منطقی است. RSI در هر دو تایم‌فریم 1H و 4H در محدوده نرمال قرار دارد (61-64) و نشان‌دهنده اشباع خرید یا فروش نیست. روند کلی صعودی با 56% احتمال و وجود الگوی Bullish Engulfing",
+      "created_at": "2026-12-10 13:55:09",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "PIEVERSE/USDT_20261210_1355",
+      "symbol": "PIEVERSE/USDT",
+      "direction": "LONG",
+      "entry": 4.37639,
+      "stop": 4.152972,
+      "targets": [
+        4.823227,
+        4.805253,
+        4.805253
+      ],
+      "confidence": 0.5333333333333333,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای LONG با وجود اعتماد متوسط 53% و امتیاز قوی به سمت لانگ (27 به 4) منطقی به نظر می‌رسد. RSI در هر دو تایم‌فریم 1H و 4H در محدوده نرمال است و نشان‌دهنده اشباع خرید یا فروش نیست. روند صعو",
+      "created_at": "2026-12-10 13:55:09",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "BEAM/USDT_20261210_1355",
+      "symbol": "BEAM/USDT",
+      "direction": "LONG",
+      "entry": 0.003508,
+      "stop": 0.003447,
+      "targets": [
+        0.003632,
+        0.003694,
+        0.003817
+      ],
+      "confidence": 0.5,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای خرید در BEAM/USDT منطقی است. RSI در هیچ یک از تایم‌فریم‌ها در حالت اشباع خرید یا فروش قرار ندارد (1H=49، 4H=55). امتیاز لانگ (24) به مراتب بالاتر از امتیاز شورت (6) است. همچنین دلایل ",
+      "created_at": "2026-12-10 13:55:09",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "SOL/USDT_20261210_1355",
+      "symbol": "SOL/USDT",
+      "direction": "SHORT",
+      "entry": 59.899,
+      "stop": 60.414216,
+      "targets": [
+        59.18445,
+        59.18445,
+        58.86285
+      ],
+      "confidence": 0.8541666666666665,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT منطقی است زیرا عوامل کلیدی مانند روند نزولی قوی (71%)، فاندینگ مثبت (نشان‌دهنده احتمال سقف)، و نسبت لانگ به شورت (82% لانگ) همگی از یک حرکت نزولی حمایت می‌کنند. RSI در هیچ یک از",
+      "created_at": "2026-12-10 13:55:09",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "AAVE/USDT_20261210_1357",
+      "symbol": "AAVE/USDT",
+      "direction": "LONG",
+      "entry": 93.03828,
+      "stop": 90.162972,
+      "targets": [
+        98.788895,
+        98.7438,
+        107.414818
+      ],
+      "confidence": 0.3666666666666667,
+      "reasoning": "تأیید مغز: LONG - تصمیم اسکنر برای خرید (LONG) منطقی به نظر می‌رسد. RSI در هر دو تایم‌فریم 1H و 4H در محدوده خنثی (55 و 59) قرار دارد و نشان‌دهنده اشباع خرید یا فروش نیست. همچنین روند کلی صعودی (11%) و وجود الگوی Bulli",
+      "created_at": "2026-12-10 13:57:18",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "SOL/USDT_20261210_1357",
+      "symbol": "SOL/USDT",
+      "direction": "SHORT",
+      "entry": 59.899,
+      "stop": 60.414216,
+      "targets": [
+        59.18445,
+        59.18445,
+        58.86285
+      ],
+      "confidence": 0.8541666666666665,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT با امتیاز بالا (52 در مقابل 8) و دلایل موافق قوی مانند روند نزولی (71%)، Funding مثبت قوی، و ورود پول در OI، منطقی به نظر می‌رسد. RSI در هر دو تایم‌فریم 1H و 4H در محدوده نرمال ",
+      "created_at": "2026-12-10 13:57:18",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "XRP/USDT_20261210_1357",
+      "symbol": "XRP/USDT",
+      "direction": "SHORT",
+      "entry": 0.796703,
+      "stop": 0.808365,
+      "targets": [
+        0.773379,
+        0.761717,
+        0.738393
+      ],
+      "confidence": 0.625,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT منطقی است زیرا نشان‌دهنده روند نزولی قوی، فانینگ مثبت که نشان‌دهنده احتمال سقف است، و وجود لانگ‌های غالب که می‌تواند منجر به long squeeze نزولی شود. همچنین RSI در محدوده خنثی قر",
+      "created_at": "2026-12-10 13:57:18",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
+    },
+    {
+      "id": "NEAR/USDT_20261210_1357",
+      "symbol": "NEAR/USDT",
+      "direction": "SHORT",
+      "entry": 2.8059,
+      "stop": 2.834445,
+      "targets": [
+        2.748809,
+        2.720264,
+        2.72556
+      ],
+      "confidence": 0.5791666666666666,
+      "reasoning": "تأیید مغز: SHORT - تصمیم اسکنر برای SHORT با وجود اعتماد 58% و امتیاز شورت 30 برابر لانگ، منطقی به نظر می‌رسد. علائم تکنیکال مانند روند نزولی (51%)، خروج پول و Funding مثبت قوی (1.0000%) از دلایل موافق هستند. RSI در محد",
+      "created_at": "2026-12-10 13:57:18",
+      "status": "ACTIVE",
+      "result": null,
+      "return_pct": null,
+      "lesson": null
     }
   ],
   "lessons": []
