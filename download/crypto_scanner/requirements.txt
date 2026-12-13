@@ -36,3 +36,10 @@ python-dotenv>=1.0.0
 # نمودارها
 matplotlib>=3.7.0
 
+# ====== News feed parser ======
+feedparser>=6.0.0
+
+# ====== XML parsing (stdlib but ensure available) ======
+lxml>=4.9.0
+
+
