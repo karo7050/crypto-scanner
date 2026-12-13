@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { execFile, execFileSync } from "node:child_process";
+import { createClient } from "@supabase/supabase-js";
+import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import path from "node:path";
 import fs from "node:fs";
@@ -10,9 +11,22 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 export const maxDuration = 60;
 
+/**
+ * POST /api/v1/scan/run
+ *
+ * On serverless platforms (Netlify/Vercel) Python is not available, so this
+ * endpoint triggers a GitHub Actions workflow dispatch via the GitHub API
+ * instead. The workflow runs the scanner in a proper Ubuntu environment
+ * and writes results to Supabase.
+ *
+ * For local development (where Python is available), it falls back to
+ * running the scanner directly via child_process.
+ */
+
+const GITHUB_REPO = process.env.GITHUB_REPO || "karo7050/crypto-scanner";
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 const SCANNER_DIR = path.resolve(process.cwd(), "download/crypto_scanner");
 const SCANNER_SCRIPT = path.join(SCANNER_DIR, "run_scanner.py");
-const DB_QUERY_SCRIPT = path.join(SCANNER_DIR, "db_query.py");
 const PYTHON_BIN = process.env.PYTHON_BIN || "python3";
 
 interface ScanSummary {
@@ -21,30 +35,104 @@ interface ScanSummary {
   shorts: number;
 }
 
-/**
- * POST /api/v1/scan/run
- * Triggers the Python crypto scanner.
- *
- * To keep the HTTP request responsive we:
- *  1. Read the current signal count from the DB (before).
- *  2. Spawn the scanner with a timeout.
- *  3. Read the new signal count (after).
- *  4. Return a summary.
- *
- * If the scanner takes too long we still return a 202 with whatever we have.
- */
 export async function POST() {
-  if (!fs.existsSync(SCANNER_SCRIPT)) {
-    return NextResponse.json(
-      { error: "Scanner script not found", path: SCANNER_SCRIPT },
-      { status: 500 },
-    );
+  // Try GitHub Actions dispatch first (works on Netlify/Vercel)
+  if (GITHUB_TOKEN) {
+    const result = await triggerGitHubActionsScan();
+    if (result.success) {
+      // Read current signal count from Supabase to return in response
+      const stats = await readSignalStats();
+      return NextResponse.json({
+        status: "triggered",
+        ...stats,
+        message: "Scan triggered on GitHub Actions. Results will appear in ~5 minutes.",
+        workflow_url: result.workflow_url,
+      });
+    }
   }
 
-  const before = countSignals();
+  // Fallback: try running Python locally (only works in dev)
+  if (fs.existsSync(SCANNER_SCRIPT)) {
+    return await runLocalScan();
+  }
+
+  return NextResponse.json(
+    {
+      status: "error",
+      error:
+        "Cannot trigger scan. Set GITHUB_TOKEN env var to use GitHub Actions, or run locally with Python.",
+    },
+    { status: 502 },
+  );
+}
+
+async function triggerGitHubActionsScan(): Promise<{
+  success: boolean;
+  workflow_url?: string;
+}> {
+  try {
+    const url = `https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/crypto-scanner.yml/dispatches`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${GITHUB_TOKEN}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        ref: "main",
+      }),
+    });
+
+    if (res.status === 204 || res.ok) {
+      return {
+        success: true,
+        workflow_url: `https://github.com/${GITHUB_REPO}/actions`,
+      };
+    }
+
+    const text = await res.text();
+    console.error("[scan/run] GitHub API error:", res.status, text);
+    return { success: false };
+  } catch (err) {
+    console.error("[scan/run] GitHub dispatch failed:", err);
+    return { success: false };
+  }
+}
+
+async function readSignalStats(): Promise<ScanSummary & { active: number; new_signals: number }> {
+  const url = process.env.SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_SERVICE_KEY?.trim() || process.env.SUPABASE_ANON_KEY?.trim();
+  if (!url || !key) {
+    return { total: 0, longs: 0, shorts: 0, active: 0, new_signals: 0 };
+  }
 
   try {
-    // Run scanner with a hard timeout of 50s (maxDuration=60s).
+    const sb = createClient(url, key, { auth: { persistSession: false } });
+    const { data, error } = await sb
+      .from("signals")
+      .select("direction,status")
+      .order("created_at", { ascending: false })
+      .limit(100);
+
+    if (error || !data) {
+      return { total: 0, longs: 0, shorts: 0, active: 0, new_signals: 0 };
+    }
+
+    const total = data.length;
+    const longs = data.filter((s) => s.direction === "LONG").length;
+    const shorts = data.filter((s) => s.direction === "SHORT").length;
+    const active = data.filter((s) => s.status === "ACTIVE").length;
+
+    return { total, longs, shorts, active, new_signals: 0 };
+  } catch {
+    return { total: 0, longs: 0, shorts: 0, active: 0, new_signals: 0 };
+  }
+}
+
+async function runLocalScan() {
+  try {
     const { stdout, stderr } = await execFileAsync(
       PYTHON_BIN,
       [SCANNER_SCRIPT, "--headless"],
@@ -61,102 +149,20 @@ export async function POST() {
       },
     );
 
-    const after = countSignals();
-    const summary = summarizeScannerOutput(stdout, before, after);
-
+    const stats = await readSignalStats();
     if (stderr && !stdout) {
       return NextResponse.json(
-        {
-          status: "partial",
-          ...summary,
-          warning: "Scanner produced stderr output",
-        },
+        { status: "partial", ...stats, warning: "Scanner produced stderr" },
         { status: 202 },
       );
     }
-
-    return NextResponse.json({ status: "ok", ...summary });
+    return NextResponse.json({ status: "ok", ...stats });
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    // Even if it timed out, we may have new signals
-    const after = countSignals();
-    const summary = summarizeScannerOutput("", before, after);
-
-    if (after.total > before.total) {
-      return NextResponse.json(
-        {
-          status: "partial",
-          ...summary,
-          warning: "Scanner timed out but produced new signals",
-        },
-        { status: 202 },
-      );
-    }
-
+    const stats = await readSignalStats();
     return NextResponse.json(
-      {
-        status: "error",
-        ...summary,
-        error: message,
-      },
+      { status: "error", ...stats, error: message },
       { status: 502 },
     );
   }
-}
-
-function countSignals(): { total: number; active: number } {
-  try {
-    const out = execFileSync(PYTHON_BIN, [
-      DB_QUERY_SCRIPT,
-      "signals",
-      "1000",
-    ]).toString();
-    const parsed = JSON.parse(out.trim());
-    if (Array.isArray(parsed)) {
-      const active = parsed.filter(
-        (s: { status?: string }) => s?.status === "ACTIVE",
-      ).length;
-      return { total: parsed.length, active };
-    }
-  } catch {
-    /* ignore */
-  }
-  return { total: 0, active: 0 };
-}
-
-function summarizeScannerOutput(
-  _stdout: string,
-  before: { total: number; active: number },
-  after: { total: number; active: number },
-): ScanSummary & { active: number; new_signals: number } {
-  const newSignals = Math.max(0, after.total - before.total);
-  // Try to parse longs/shorts from the latest signals
-  let longs = 0;
-  let shorts = 0;
-  try {
-    const out = execFileSync(PYTHON_BIN, [
-      DB_QUERY_SCRIPT,
-      "signals",
-      String(Math.max(newSignals, 10)),
-    ]).toString();
-    const parsed = JSON.parse(out.trim());
-    if (Array.isArray(parsed)) {
-      const recent = parsed.slice(0, Math.max(newSignals, 10));
-      for (const s of recent) {
-        const d = String(s.direction || "").toUpperCase();
-        if (d === "LONG") longs++;
-        else if (d === "SHORT") shorts++;
-      }
-    }
-  } catch {
-    /* ignore */
-  }
-
-  return {
-    total: after.total,
-    longs,
-    shorts,
-    active: after.active,
-    new_signals: newSignals,
-  };
 }
