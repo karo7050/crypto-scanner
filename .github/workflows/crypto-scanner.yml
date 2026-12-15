@@ -34,7 +34,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install supabase python-dotenv
-
       - name: Set up Node.js for z-ai CLI
         uses: actions/setup-node@v4
         with:
@@ -45,8 +44,6 @@ jobs:
           npm install -g z-ai-web-dev-sdk
           echo "z-ai CLI installed:"
           which z-ai || echo "z-ai not found in PATH"
-          z-ai --version || true
-
       - name: Download Persian font
         run: |
           mkdir -p $HOME/fonts
