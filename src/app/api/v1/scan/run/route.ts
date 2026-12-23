@@ -23,11 +23,11 @@ export const maxDuration = 60;
  * running the scanner directly via child_process.
  */
 
-const GITHUB_REPO = process.env.GITHUB_REPO || "karo7050/crypto-scanner";
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
+// NOTE: Do NOT read process.env at module scope on Cloudflare Workers.
+// At global-scope initialization the bindings are not populated yet, so any
+// value captured here would be empty forever. Read env inside the handler.
 const SCANNER_DIR = path.resolve(process.cwd(), "download/crypto_scanner");
 const SCANNER_SCRIPT = path.join(SCANNER_DIR, "run_scanner.py");
-const PYTHON_BIN = process.env.PYTHON_BIN || "python3";
 
 interface ScanSummary {
   total: number;
@@ -36,9 +36,14 @@ interface ScanSummary {
 }
 
 export async function POST() {
+  // Read env vars inside the request handler so the Cloudflare bindings are
+  // populated (process.env is empty during global-scope initialization).
+  const GITHUB_REPO = process.env.GITHUB_REPO || "karo7050/crypto-scanner";
+  const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
+
   // Try GitHub Actions dispatch first (works on Netlify/Vercel)
   if (GITHUB_TOKEN) {
-    const result = await triggerGitHubActionsScan();
+    const result = await triggerGitHubActionsScan(GITHUB_REPO, GITHUB_TOKEN);
     if (result.success) {
       // Read current signal count from Supabase to return in response
       const stats = await readSignalStats();
@@ -49,6 +54,15 @@ export async function POST() {
         workflow_url: result.workflow_url,
       });
     }
+
+    return NextResponse.json(
+      {
+        status: "error",
+        error: `GitHub API rejected the scan dispatch (HTTP ${result.status ?? "unknown"}). Check that GITHUB_TOKEN is valid and has Actions: read/write permission on ${GITHUB_REPO}.`,
+        github_status: result.status ?? null,
+      },
+      { status: 502 },
+    );
   }
 
   // Fallback: try running Python locally (only works in dev)
@@ -66,17 +80,21 @@ export async function POST() {
   );
 }
 
-async function triggerGitHubActionsScan(): Promise<{
+async function triggerGitHubActionsScan(
+  githubRepo: string,
+  githubToken: string,
+): Promise<{
   success: boolean;
+  status?: number;
   workflow_url?: string;
 }> {
   try {
-    const url = `https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/crypto-scanner.yml/dispatches`;
+    const url = `https://api.github.com/repos/${githubRepo}/actions/workflows/crypto-scanner.yml/dispatches`;
     const res = await fetch(url, {
       method: "POST",
       headers: {
         Accept: "application/vnd.github+json",
-        Authorization: `Bearer ${GITHUB_TOKEN}`,
+        Authorization: `Bearer ${githubToken}`,
         "X-GitHub-Api-Version": "2022-11-28",
         "Content-Type": "application/json",
       },
@@ -88,13 +106,13 @@ async function triggerGitHubActionsScan(): Promise<{
     if (res.status === 204 || res.ok) {
       return {
         success: true,
-        workflow_url: `https://github.com/${GITHUB_REPO}/actions`,
+        workflow_url: `https://github.com/${githubRepo}/actions`,
       };
     }
 
     const text = await res.text();
     console.error("[scan/run] GitHub API error:", res.status, text);
-    return { success: false };
+    return { success: false, status: res.status };
   } catch (err) {
     console.error("[scan/run] GitHub dispatch failed:", err);
     return { success: false };
@@ -132,6 +150,7 @@ async function readSignalStats(): Promise<ScanSummary & { active: number; new_si
 }
 
 async function runLocalScan() {
+  const PYTHON_BIN = process.env.PYTHON_BIN || "python3";
   try {
     const { stdout, stderr } = await execFileAsync(
       PYTHON_BIN,
