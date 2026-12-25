@@ -29,6 +29,19 @@ class WatchlistManager:
         self.watchlist = self._load()
         self.alerts_sent = self.watchlist.get('_alerts_sent', [])
 
+    @staticmethod
+    def _parse_dt(value) -> Optional[datetime]:
+        """پارس ایمن تاریخ/ساعت.
+        رکوردهای قدیمی فایل naive هستند (بدون تایم‌زون)؛ در آن صورت
+        ساعت تهران فرض می‌شود تا تفاضل با tehran_now (aware) کرش نکند."""
+        try:
+            dt = datetime.fromisoformat(str(value).strip())
+        except Exception:
+            return None
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=config.TEHRAN_TZ)
+        return dt
+
     def _load(self) -> Dict:
         """بارگذاری watchlist از فایل"""
         if os.path.exists(WATCHLIST_FILE):
@@ -118,8 +131,8 @@ class WatchlistManager:
 
         # بررسی انقضا
         if new_status not in ['COMPLETED', 'INVALIDATED']:
-            added_time = datetime.fromisoformat(coin['added_at'].replace('+03:30', '+03:30'))
-            if (config.tehran_now() - added_time).total_seconds() > EXPIRY_HOURS * 3600:
+            added_time = self._parse_dt(coin['added_at'])
+            if added_time is None or (config.tehran_now() - added_time).total_seconds() > EXPIRY_HOURS * 3600:
                 coin['status'] = 'EXPIRED'
                 if alert is None:
                     alert = self._generate_alert(coin, old_status, 'EXPIRED', current_price)
@@ -252,8 +265,8 @@ class WatchlistManager:
         for symbol, coin in coins.items():
             if coin['status'] in ['COMPLETED', 'INVALIDATED', 'EXPIRED']:
                 # حذف بعد از 24 ساعت از تکمیل/ابطال
-                last_update = datetime.fromisoformat(coin['last_update'].replace('+03:30', '+03:30'))
-                if (tehran_now - last_update).total_seconds() > 24 * 3600:
+                last_update = self._parse_dt(coin['last_update'])
+                if last_update is None or (tehran_now - last_update).total_seconds() > 24 * 3600:
                     to_remove.append(symbol)
 
         for symbol in to_remove:
