@@ -6,6 +6,11 @@ on:
     - cron: '0 * * * *'
   workflow_dispatch:
 
+# برای commit/push خودکار watchlist_state.json این دسترسی لازم است
+# (توکن پیش‌فرض read-only است و بدون این، push با 403.fail می‌شود)
+permissions:
+  contents: write
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
@@ -27,11 +32,16 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
+        working-directory: download/crypto_scanner
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Run hourly monitor
+        # اجرا از داخل download/crypto_scanner تا watchlist_state.json
+        # همان فایلی باشد که اسکنر می‌نویسد (قبلاً از ریشه اجرا می‌شد
+        # و فایل دیگری را می‌خواند -> همیشه «watchlist خالی است»)
+        working-directory: download/crypto_scanner
         run: |
           python3 run_hourly_monitor.py
 
@@ -39,6 +49,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add watchlist_state.json || true
+          git add download/crypto_scanner/watchlist_state.json || true
           git diff --staged --quiet || git commit -m "Update watchlist state [skip ci]" || true
+          git pull --rebase origin main || true
           git push || true

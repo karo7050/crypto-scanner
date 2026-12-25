@@ -5,6 +5,10 @@ on:
     - cron: '30 0,4,8,12,16,20 * * *'
   workflow_dispatch:
 
+# برای commit/push خودکار watchlist_state.json این دسترسی لازم است
+permissions:
+  contents: write
+
 jobs:
   run-scanner:
     runs-on: ubuntu-latest
@@ -63,6 +67,17 @@ jobs:
           HEADLESS: "1"
         run: |
           python3 run_scanner.py
+
+      - name: Commit watchlist changes
+        # watchlist در download/crypto_scanner/watchlist_state.json نوشته می‌شود؛
+        # بدون این استپ، تغییرات فقط روی رانر ephemeral می‌ماند و گم می‌شود
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add download/crypto_scanner/watchlist_state.json || true
+          git diff --staged --quiet || git commit -m "Update watchlist state [skip ci]" || true
+          git pull --rebase origin main || true
+          git push || true
 
       - name: Upload reports as artifacts
         if: always()
