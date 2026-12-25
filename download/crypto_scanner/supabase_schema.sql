@@ -200,6 +200,26 @@ create policy "Public read watchlist" on watchlist for select using (true);
 create policy "Public read scan_log" on scan_log for select using (true);
 
 -- ============================================================
+-- TABLE PRIVILEGES (GRANT) - REQUIRED!
+-- RLS policies are NOT enough: Postgres-level GRANTs must also
+-- exist, otherwise the REST API returns 42501 "permission denied
+-- for table". The scanner inserts with service_role; the dashboard
+-- reads with service_role and anon reads publicly.
+-- ============================================================
+
+-- Full access for service_role (scanner + dashboard server)
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+
+-- Public read for anon/authenticated
+grant select on all tables in schema public to anon, authenticated;
+
+-- Apply automatically to tables created in the future
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
+alter default privileges in schema public grant select on tables to anon, authenticated;
+
+-- ============================================================
 -- VIEWS for convenience
 -- ============================================================
 
