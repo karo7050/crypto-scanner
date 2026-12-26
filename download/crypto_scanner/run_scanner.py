@@ -239,8 +239,9 @@ def run():
                     reasons_con=d.reasons_con,
                     reasoning=d.brain_reasoning,
                 )
-                # ذخیره داده مشتقات
-                if hasattr(d, 'data') and d.data.get('coinalyze'):
+                # ذخیره داده مشتقات — فقط وقتی Coinalyze داده واقعی برگردانده
+                # (available=False یعنی داده‌ای نیست؛ ذخیره صفرها گمراه‌کننده است)
+                if hasattr(d, 'data') and d.data.get('coinalyze', {}).get('available'):
                     db.save_derivatives(d.symbol.replace('/USDT', ''), d.data['coinalyze'])
             except Exception as e:
                 logger.warning(f"خطا در دیتابیس: {e}")
