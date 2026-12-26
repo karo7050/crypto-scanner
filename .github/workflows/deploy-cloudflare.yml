@@ -37,11 +37,16 @@ jobs:
           # (createZstdDecompress), unavailable in Node <= 23.
           node-version: '24'
 
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
       - name: Install dependencies
-        run: npm install
+        run: bun install
 
       - name: Build OpenNext bundle
-        run: npm run build:cloudflare
+        run: bun run build:cloudflare
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
@@ -55,8 +60,3 @@ jobs:
           echo "### MarketPlus deployed to Cloudflare Workers" >> $GITHUB_STEP_SUMMARY
           echo "Worker: \`marketplus\`" >> $GITHUB_STEP_SUMMARY
           echo "URL: https://marketplus.<account-subdomain>.workers.dev" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Required Worker secrets** (Cloudflare Dashboard → Workers & Pages → marketplus → Settings → Variables and Secrets):" >> $GITHUB_STEP_SUMMARY
-          echo "- SUPABASE_URL" >> $GITHUB_STEP_SUMMARY
-          echo "- SUPABASE_SERVICE_KEY" >> $GITHUB_STEP_SUMMARY
-          echo "- GITHUB_TOKEN (PAT with repo + workflow scopes)" >> $GITHUB_STEP_SUMMARY
