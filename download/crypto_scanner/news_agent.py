@@ -437,24 +437,24 @@ class NewsAgent:
             from database import Database
             _db = Database()
             _saved = 0
-            _translated = 0
+            _fa_saved = 0
             # حداکثر ۱۰ ترجمه در هر اسکن — ترجمه‌ی همه‌ی ۷۷ خبر، اسکن را به سقف timeout می‌رساند
             _MAX_TRANSLATIONS = 10
             for n in important:
                 try:
                     _title_fa = None
-                    if _translated < _MAX_TRANSLATIONS:
+                    if _fa_saved < _MAX_TRANSLATIONS:
                         try:
                             _t = self._translate_to_farsi(n['title'])
                             if _t and _t != n['title']:
                                 _title_fa = _t
-                                _translated += 1
+                                _fa_saved += 1
                             else:
                                 # LLM پاسخ نداد — برای بقیه خبرها دوباره امتحان نکن
                                 # (هر شکست ~۶ ثانیه retry است؛ ۷۷ خبر = ~۸ دقیقه تأخیر)
-                                _translated = _MAX_TRANSLATIONS
+                                _fa_saved = _MAX_TRANSLATIONS
                         except Exception:
-                            _translated = _MAX_TRANSLATIONS  # ترجمه اختیاری است؛ ذخیره نباید شکست بخورد
+                            _fa_saved = _MAX_TRANSLATIONS  # ترجمه اختیاری است؛ ذخیره نباید شکست بخورد
                     _db.save_news(
                         title=n['title'],
                         title_fa=_title_fa,
@@ -468,7 +468,10 @@ class NewsAgent:
                     _saved += 1
                 except Exception as _e:
                     logger.debug(f"save_news failed: {_e}")
-            logger.info(f"اخبار ذخیره‌شده در دیتابیس: {_saved}/{len(important)} (ترجمه‌شده: {_translated})")
+            if _fa_saved >= _MAX_TRANSLATIONS and _saved > 0:
+                logger.info(f"اخبار ذخیره‌شده در دیتابیس: {_saved}/{len(important)} (ترجمه: غیرفعال — LLM در دسترس نیست یا سقف ترجمه پر شد)")
+            else:
+                logger.info(f"اخبار ذخیره‌شده در دیتابیس: {_saved}/{len(important)} (ترجمه‌شده: {_fa_saved})")
         except Exception as e:
             logger.warning(f"ذخیره اخبار در دیتابیس ناموفق: {e}")
 
