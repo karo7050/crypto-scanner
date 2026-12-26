@@ -378,6 +378,9 @@ class UnifiedScanner:
                 'oi': oi_data,
                 'btc': btc_data,
                 'vol_entry': vol_entry,
+                # داده واقعی مشتقات (Coinalyze) — برای ذخیره در Supabase توسط run_scanner
+                # بدون این کلید، save_derivatives هرگز اجرا نمی‌شد و جدول derivatives خالی می‌ماند
+                'coinalyze': coinalyze_data,
             }
 
         except Exception as e:

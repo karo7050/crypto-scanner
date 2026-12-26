@@ -245,6 +245,20 @@ def run():
             except Exception as e:
                 logger.warning(f"خطا در دیتابیس: {e}")
 
+    # 8b. ذخیره مشتقات BTC در دیتابیس (برای داشبورد MarketPlus — مستقل از سیگنال‌ها)
+    # داشبورد آخرین ردیف BTC را برای Funding/OI/Long-Short می‌خواند؛ بدون این،
+    # اگر BTC سیگنال نباشد جدول derivatives خالی می‌ماند
+    try:
+        from coinalyze_data import CoinalyzeData
+        _btc_deriv = CoinalyzeData.get_current_data('BTC')
+        if _btc_deriv.get('available'):
+            Database().save_derivatives('BTC', _btc_deriv)
+            logger.info("مشتقات BTC در دیتابیس ذخیره شد (Supabase)")
+        else:
+            logger.warning("مشتقات BTC از Coinalyze در دسترس نبود")
+    except Exception as e:
+        logger.warning(f"ذخیره مشتقات BTC ناموفق: {e}")
+
     # 9. اخبار
     logger.info("گام 7: اسکن اخبار...")
     try:
