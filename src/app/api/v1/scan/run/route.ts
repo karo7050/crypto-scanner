@@ -123,6 +123,9 @@ async function triggerGitHubActionsScan(
       method: "POST",
       headers: {
         Accept: "application/vnd.github+json",
+        // GitHub requires a User-Agent on every API request; Workers fetch
+        // sends none by default, so set one explicitly (403 otherwise).
+        "User-Agent": "MarketPlus-Worker/2.1",
         Authorization: `Bearer ${githubToken}`,
         "X-GitHub-Api-Version": "2022-11-28",
         "Content-Type": "application/json",
