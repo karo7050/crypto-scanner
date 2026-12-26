@@ -33,7 +33,9 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          # Node 24 required: wrangler's bundled undici uses zlib zstd
+          # (createZstdDecompress), unavailable in Node <= 23.
+          node-version: '24'
 
       - name: Install dependencies
         run: npm install
