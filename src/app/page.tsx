@@ -1,15 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Skeleton,
-} from "@/components/ui/skeleton";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import {
   RefreshCw,
@@ -25,11 +17,13 @@ import {
 import { api, ApiError } from "@/lib/api";
 import type { MarketOverview, ScanResult } from "@/types";
 import {
-  formatPrice,
   formatPercent,
   formatCompactUsd,
   formatFunding,
   formatRatio,
+  formatDateTime,
+  timeAgo,
+  signTone,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { ErrorState } from "@/components/common/states";
@@ -38,6 +32,7 @@ import { StatCard } from "@/components/market/stat-card";
 import { FearGreed } from "@/components/market/fear-greed";
 import { NewsTicker } from "@/components/market/news-ticker";
 import { RecentSignals } from "@/components/market/recent-signals";
+import { SystemMonitor } from "@/components/market/system-monitor";
 import { toast } from "sonner";
 
 export default function DashboardPage() {
@@ -48,25 +43,37 @@ export default function DashboardPage() {
   const [scanResult, setScanResult] = useState<ScanResult | null>(null);
   const reqId = useRef(0);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const id = ++reqId.current;
-    setLoading(true);
-    setError(null);
     try {
       const data = await api.marketOverview();
       if (id !== reqId.current) return;
       setOverview(data);
+      setError(null);
     } catch (err) {
       if (id !== reqId.current) return;
-      setError(err instanceof ApiError ? err.message : "Failed to load market overview");
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "Failed to load market overview",
+      );
     } finally {
       if (id === reqId.current) setLoading(false);
     }
+  }, []);
+
+  // Manual refresh shows the skeleton again (event handler, not an effect).
+  const refresh = () => {
+    setLoading(true);
+    void load();
   };
 
   useEffect(() => {
-    void load();
-  }, []);
+    // Defer the initial fetch to a macrotask so the effect body stays
+    // setState-free (react-hooks/set-state-in-effect).
+    const t = setTimeout(() => void load(), 0);
+    return () => clearTimeout(t);
+  }, [load]);
 
   const handleScan = async () => {
     if (scanning) return;
@@ -74,9 +81,24 @@ export default function DashboardPage() {
     try {
       const result = await api.runScan();
       setScanResult(result);
-      toast.success(
-        `Scan complete: ${result.total} coins, ${result.longs} long / ${result.shorts} short`,
-      );
+      if (result.status === "triggered") {
+        toast.success(
+          result.message ??
+            `Scan triggered: ${result.total} coins, ${result.longs} long / ${result.shorts} short`,
+        );
+      } else if (result.status === "not_configured") {
+        toast.warning("Scan trigger not configured", {
+          description: result.hint ?? undefined,
+        });
+      } else if (result.status === "auth_error") {
+        toast.error(result.error ?? "Scan dispatch rejected", {
+          description: result.hint ?? undefined,
+        });
+      } else {
+        toast.error(
+          result.error ?? `Scan failed with status "${result.status}"`,
+        );
+      }
       // Refresh overview + signals after the scan
       await load();
     } catch (err) {
@@ -87,8 +109,19 @@ export default function DashboardPage() {
     }
   };
 
-  const btcChange = overview?.btc_change_24h ?? 0;
-  const ethChange = overview?.eth_change_24h ?? 0;
+  // Null-safe metric values (backend may send null when a source is down).
+  const btcChange = overview?.btc_change_24h ?? null;
+  const ethChange = overview?.eth_change_24h ?? null;
+  const btcFunding = overview?.btc_funding ?? null;
+  const btcOi = overview?.btc_oi ?? null;
+  const lsLong = overview?.btc_ls_ratio?.long ?? null;
+  const lsShort = overview?.btc_ls_ratio?.short ?? null;
+  const lsTone =
+    lsLong != null && lsShort != null
+      ? lsLong >= lsShort
+        ? "long"
+        : "short"
+      : "default";
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
@@ -106,7 +139,7 @@ export default function DashboardPage() {
           <Button
             variant="outline"
             size="sm"
-            onClick={load}
+            onClick={refresh}
             disabled={loading}
             className="gap-1.5"
           >
@@ -133,6 +166,8 @@ export default function DashboardPage() {
           Last scan: {scanResult.total} coins ·{" "}
           <span className="text-long">{scanResult.longs} longs</span> ·{" "}
           <span className="text-short">{scanResult.shorts} shorts</span>
+          {typeof scanResult.active === "number" &&
+            ` · ${scanResult.active} active`}
         </div>
       )}
 
@@ -161,37 +196,57 @@ export default function DashboardPage() {
         ) : error ? (
           <ErrorState
             message={error}
-            onRetry={load}
+            onRetry={refresh}
             className="py-6"
           />
         ) : overview ? (
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <StatCard
               label="BTC Funding"
-              value={formatFunding(overview.btc_funding)}
-              hint="Perpetual funding rate"
+              value={formatFunding(btcFunding)}
+              hint={
+                btcFunding == null
+                  ? "Data unavailable"
+                  : "Perpetual funding rate"
+              }
               icon={Percent}
-              tone={overview.btc_funding >= 0 ? "long" : "short"}
+              tone={signTone(btcFunding)}
             />
             <StatCard
               label="BTC Open Interest"
-              value={formatCompactUsd(overview.btc_oi)}
-              hint="Total OI value"
+              value={formatCompactUsd(btcOi)}
+              hint={btcOi == null ? "Data unavailable" : "Total OI value"}
               icon={Layers}
             />
             <StatCard
               label="Long / Short Ratio"
-              value={formatRatio(overview.btc_ls_ratio?.long)}
-              hint={`Short ${formatRatio(overview.btc_ls_ratio?.short)}`}
+              value={formatRatio(lsLong)}
+              hint={
+                lsShort == null && lsLong == null
+                  ? "Data unavailable"
+                  : `Short ${formatRatio(lsShort)}`
+              }
               icon={Gauge}
-              tone={overview.btc_ls_ratio?.long >= overview.btc_ls_ratio?.short ? "long" : "short"}
+              tone={lsTone}
             />
             <StatCard
               label="BTC 24h Change"
               value={formatPercent(btcChange)}
-              hint={btcChange >= 0 ? "Bullish bias" : "Bearish bias"}
-              icon={btcChange >= 0 ? TrendingUp : TrendingDown}
-              tone={btcChange >= 0 ? "long" : "short"}
+              hint={
+                btcChange == null
+                  ? "Data unavailable"
+                  : btcChange >= 0
+                    ? "Bullish bias"
+                    : "Bearish bias"
+              }
+              icon={
+                btcChange == null
+                  ? Activity
+                  : btcChange >= 0
+                    ? TrendingUp
+                    : TrendingDown
+              }
+              tone={signTone(btcChange)}
             />
           </div>
         ) : null}
@@ -224,12 +279,13 @@ export default function DashboardPage() {
       {overview?.timestamp && (
         <p className="mt-6 text-center text-xs text-muted-foreground">
           <Activity className="mr-1 inline size-3" aria-hidden="true" />
-          Market data updated {new Date(overview.timestamp).toLocaleString()}
+          Market data updated {formatDateTime(overview.timestamp)} ·{" "}
+          {timeAgo(overview.timestamp)}
         </p>
       )}
+
+      {/* System monitoring */}
+      <SystemMonitor overviewTimestamp={overview?.timestamp ?? null} />
     </div>
   );
 }
-
-// Re-export formatPrice so it remains available for SSR of ticker fallback.
-void formatPrice;

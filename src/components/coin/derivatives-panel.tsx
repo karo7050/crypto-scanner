@@ -7,12 +7,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Layers, Percent, Users, Flame } from "lucide-react";
+import { Layers, Percent, Users, Flame, CircleAlert } from "lucide-react";
 import type { DerivativesData } from "@/types";
 import {
   formatCompactUsd,
   formatFunding,
   formatRatio,
+  signTone,
 } from "@/lib/format";
 
 interface DerivativesPanelProps {
@@ -20,21 +21,38 @@ interface DerivativesPanelProps {
 }
 
 export function DerivativesPanel({ data }: DerivativesPanelProps) {
-  const oi = data?.oi ?? 0;
-  const oiChange = data?.oi_change ?? 0;
-  const funding = data?.funding ?? 0;
-  const longRatio = data?.long_ratio ?? 0;
-  const shortRatio = data?.short_ratio ?? 0;
-  const longLiq = data?.liquidations_long ?? 0;
-  const shortLiq = data?.liquidations_short ?? 0;
+  // Keep nulls as null — never substitute zeros for missing market data.
+  const oi = data?.oi ?? null;
+  const oiChange = data?.oi_change ?? null;
+  const funding = data?.funding ?? null;
+  const longRatio = data?.long_ratio ?? null;
+  const shortRatio = data?.short_ratio ?? null;
+  const longLiq = data?.liquidations_long ?? null;
+  const shortLiq = data?.liquidations_short ?? null;
 
-  const totalRatio = longRatio + shortRatio;
-  const longPct = totalRatio > 0 ? (longRatio / totalRatio) * 100 : 50;
-  const shortPct = totalRatio > 0 ? (shortRatio / totalRatio) * 100 : 50;
+  const allUnavailable = [
+    oi,
+    oiChange,
+    funding,
+    longRatio,
+    shortRatio,
+    longLiq,
+    shortLiq,
+  ].every((v) => v == null);
 
-  const totalLiq = longLiq + shortLiq;
-  const longLiqPct = totalLiq > 0 ? (longLiq / totalLiq) * 100 : 50;
-  const shortLiqPct = totalLiq > 0 ? (shortLiq / totalLiq) * 100 : 50;
+  const longPct =
+    longRatio != null && shortRatio != null && longRatio + shortRatio > 0
+      ? (longRatio / (longRatio + shortRatio)) * 100
+      : null;
+  const shortPct = longPct != null ? 100 - longPct : null;
+
+  const totalLiq =
+    longLiq != null && shortLiq != null ? longLiq + shortLiq : null;
+  const longLiqPct =
+    longLiq != null && shortLiq != null && longLiq + shortLiq > 0
+      ? (longLiq / (longLiq + shortLiq)) * 100
+      : null;
+  const shortLiqPct = longLiqPct != null ? 100 - longLiqPct : null;
 
   return (
     <Card>
@@ -45,28 +63,39 @@ export function DerivativesPanel({ data }: DerivativesPanelProps) {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
+        {allUnavailable && (
+          <div className="flex items-center gap-2 rounded-md border border-dashed border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+            <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
+            Derivatives data is unavailable for this coin right now.
+          </div>
+        )}
+
         <div className="grid grid-cols-2 gap-3">
           <Metric
             icon={Layers}
             label="Open Interest"
             value={formatCompactUsd(oi)}
-            tone={oiChange >= 0 ? "long" : "short"}
+            tone={signTone(oiChange)}
             sub={
-              <span
-                className={cn(
-                  oiChange >= 0 ? "text-long" : "text-short",
-                )}
-              >
-                {oiChange >= 0 ? "+" : ""}
-                {oiChange.toFixed(2)}%
-              </span>
+              oiChange != null ? (
+                <span
+                  className={cn(
+                    oiChange >= 0 ? "text-long" : "text-short",
+                  )}
+                >
+                  {oiChange >= 0 ? "+" : ""}
+                  {oiChange.toFixed(2)}%
+                </span>
+              ) : (
+                <span className="text-muted-foreground">Change —</span>
+              )
             }
           />
           <Metric
             icon={Percent}
             label="Funding Rate"
             value={formatFunding(funding)}
-            tone={funding >= 0 ? "long" : "short"}
+            tone={signTone(funding)}
             sub={<span className="text-muted-foreground">8h interval</span>}
           />
         </div>
@@ -84,21 +113,28 @@ export function DerivativesPanel({ data }: DerivativesPanelProps) {
               <span className="text-short">{formatRatio(shortRatio)}</span>
             </span>
           </div>
-          <div className="flex h-2 w-full overflow-hidden rounded-full">
+          {longPct != null && shortPct != null ? (
+            <div className="flex h-2 w-full overflow-hidden rounded-full">
+              <div
+                className="bg-long transition-all"
+                style={{ width: `${longPct}%` }}
+                aria-label={`Long ${longPct.toFixed(1)}%`}
+              />
+              <div
+                className="bg-short transition-all"
+                style={{ width: `${shortPct}%` }}
+                aria-label={`Short ${shortPct.toFixed(1)}%`}
+              />
+            </div>
+          ) : (
             <div
-              className="bg-long transition-all"
-              style={{ width: `${longPct}%` }}
-              aria-label={`Long ${longPct.toFixed(1)}%`}
+              className="h-2 w-full rounded-full bg-muted"
+              aria-label="Long/Short ratio unavailable"
             />
-            <div
-              className="bg-short transition-all"
-              style={{ width: `${shortPct}%` }}
-              aria-label={`Short ${shortPct.toFixed(1)}%`}
-            />
-          </div>
+          )}
           <div className="mt-1 flex justify-between text-[10px] text-muted-foreground">
-            <span>{longPct.toFixed(1)}% Long</span>
-            <span>{shortPct.toFixed(1)}% Short</span>
+            <span>{longPct != null ? `${longPct.toFixed(1)}% Long` : "—"}</span>
+            <span>{shortPct != null ? `${shortPct.toFixed(1)}% Short` : "—"}</span>
           </div>
         </div>
 
@@ -110,23 +146,30 @@ export function DerivativesPanel({ data }: DerivativesPanelProps) {
               24h Liquidations
             </span>
             <span className="font-mono tabular-nums text-foreground">
-              {formatCompactUsd(totalLiq)}
+              {totalLiq != null ? formatCompactUsd(totalLiq) : "—"}
             </span>
           </div>
-          <div className="flex h-2 w-full overflow-hidden rounded-full">
+          {longLiqPct != null && shortLiqPct != null ? (
+            <div className="flex h-2 w-full overflow-hidden rounded-full">
+              <div
+                className="bg-short transition-all"
+                style={{ width: `${longLiqPct}%` }}
+                aria-label={`Long liquidations ${longLiqPct.toFixed(1)}%`}
+                title={`Longs liquidated: ${formatCompactUsd(longLiq)}`}
+              />
+              <div
+                className="bg-long transition-all"
+                style={{ width: `${shortLiqPct}%` }}
+                aria-label={`Short liquidations ${shortLiqPct.toFixed(1)}%`}
+                title={`Shorts liquidated: ${formatCompactUsd(shortLiq)}`}
+              />
+            </div>
+          ) : (
             <div
-              className="bg-short transition-all"
-              style={{ width: `${longLiqPct}%` }}
-              aria-label={`Long liquidations ${longLiqPct.toFixed(1)}%`}
-              title={`Longs liquidated: ${formatCompactUsd(longLiq)}`}
+              className="h-2 w-full rounded-full bg-muted"
+              aria-label="Liquidation data unavailable"
             />
-            <div
-              className="bg-long transition-all"
-              style={{ width: `${shortLiqPct}%` }}
-              aria-label={`Short liquidations ${shortLiqPct.toFixed(1)}%`}
-              title={`Shorts liquidated: ${formatCompactUsd(shortLiq)}`}
-            />
-          </div>
+          )}
           <div className="mt-1 flex justify-between text-[10px]">
             <span className="text-short" title="Long positions liquidated">
               Long {formatCompactUsd(longLiq)}

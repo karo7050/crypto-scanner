@@ -82,7 +82,12 @@ export function SignalCard({ signal, currentPrice }: SignalCardProps) {
           />
           <PriceCell
             label="Risk / Reward"
-            value={signal.risk_reward != null ? `${signal.risk_reward.toFixed(2)}R` : null}
+            value={
+              signal.risk_reward != null
+                ? `${signal.risk_reward.toFixed(2)}R`
+                : null
+            }
+            raw
             tone="default"
           />
         </div>
@@ -208,11 +213,15 @@ function PriceCell({
   icon: Icon,
   value,
   tone = "default",
+  raw = false,
 }: {
   label: string;
-  icon: typeof Target;
-  value: number | null | undefined;
+  icon?: typeof Target;
+  /** USD price number, or a pre-formatted string when `raw` is set. */
+  value: number | string | null | undefined;
   tone?: "default" | "long" | "short";
+  /** Render the value as-is instead of formatting it as USD. */
+  raw?: boolean;
 }) {
   const toneText =
     tone === "long" ? "text-long" : tone === "short" ? "text-short" : "text-foreground";
@@ -222,10 +231,16 @@ function PriceCell({
         <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
           {label}
         </span>
-        <Icon className={cn("size-3.5", toneText)} aria-hidden="true" />
+        {Icon && <Icon className={cn("size-3.5", toneText)} aria-hidden="true" />}
       </div>
       <p className={cn("mt-1 font-mono text-sm font-semibold tabular-nums", toneText)}>
-        {value != null && value > 0 ? `$${formatPrice(value)}` : "—"}
+        {raw
+          ? value != null && value !== ""
+            ? String(value)
+            : "—"
+          : typeof value === "number" && value > 0
+            ? `$${formatPrice(value)}`
+            : "—"}
       </p>
     </div>
   );

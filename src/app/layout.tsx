@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KARO Crypto Intelligence",
+  title: "MarketPlus — Smart Crypto Market Intelligence",
   description:
-    "Real-time crypto market intelligence dashboard with multi-timeframe technical analysis, derivatives data, and signal tracking.",
+    "Professional crypto market intelligence dashboard: live scanner, multi-timeframe technical analysis, derivatives data (OI, funding, long/short, CVD), and signal tracking.",
   keywords: [
     "crypto",
     "bitcoin",
@@ -29,15 +29,14 @@ export const metadata: Metadata = {
     "derivatives",
     "SMC",
     "market intelligence",
+    "MarketPlus",
   ],
-  authors: [{ name: "KARO" }],
-  icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
-  },
+  authors: [{ name: "MarketPlus" }],
   openGraph: {
-    title: "KARO Crypto Intelligence",
-    description: "Real-time crypto market intelligence dashboard",
-    siteName: "KARO",
+    title: "MarketPlus — Smart Crypto Market Intelligence",
+    description:
+      "Professional crypto market intelligence dashboard: live scanner, multi-timeframe technical analysis, derivatives data, and signal tracking.",
+    siteName: "MarketPlus",
     type: "website",
   },
 };

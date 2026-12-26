@@ -1,5 +1,10 @@
 {
-  "name": "crypto-scanner",
+  // MarketPlus — Smart Crypto Market Intelligence
+  // NOTE: the worker name is "marketplus". Deploying creates a NEW Cloudflare
+  // Worker at https://marketplus.<account-subdomain>.workers.dev
+  // (the legacy "crypto-scanner" worker can be deleted from the Cloudflare
+  // dashboard once MarketPlus is live and its env secrets are set).
+  "name": "marketplus",
   "main": "./.open-next/worker.js",
   "compatibility_date": "2026-11-10",
   "compatibility_flags": ["nodejs_compat"],

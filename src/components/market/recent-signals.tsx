@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Signal as SignalIcon } from "lucide-react";
 import {
   Card,
@@ -22,25 +22,27 @@ export function RecentSignals({ limit = 5 }: { limit?: number }) {
   const [error, setError] = useState<string | null>(null);
   const reqId = useRef(0);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const id = ++reqId.current;
-    setLoading(true);
-    setError(null);
     try {
       const data = await api.signals(limit);
       if (id !== reqId.current) return;
       setSignals(data.signals);
+      setError(null);
     } catch (err) {
       if (id !== reqId.current) return;
       setError(err instanceof ApiError ? err.message : "Failed to load signals");
     } finally {
       if (id === reqId.current) setLoading(false);
     }
-  };
+  }, [limit]);
 
   useEffect(() => {
-    void load();
-  }, [limit]);
+    // Defer the initial fetch to a macrotask so the effect body stays
+    // setState-free (react-hooks/set-state-in-effect).
+    const t = setTimeout(() => void load(), 0);
+    return () => clearTimeout(t);
+  }, [load]);
 
   return (
     <Card>

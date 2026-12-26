@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -20,12 +20,14 @@ import {
   Hexagon,
   TrendingUp,
   TrendingDown,
+  Layers,
 } from "lucide-react";
 
 import { api, ApiError } from "@/lib/api";
 import type { CoinAnalysis, Signal } from "@/types";
 import {
   formatPrice,
+  formatDateTime,
   baseSymbol,
 } from "@/lib/format";
 import { ErrorState } from "@/components/common/states";
@@ -49,6 +51,88 @@ function adxTone(v: number | null | undefined) {
   return "default" as const;
 }
 
+function trendTone(value?: string | null) {
+  const v = (value || "").toLowerCase();
+  return v.includes("up") || v.includes("bull")
+    ? "text-long"
+    : v.includes("down") || v.includes("bear")
+      ? "text-short"
+      : "text-muted-foreground";
+}
+
+function TrendDot({ value }: { value: string | null | undefined }) {
+  const v = (value || "").toLowerCase();
+  const up = v.includes("up") || v.includes("bull");
+  const down = v.includes("down") || v.includes("bear");
+  return (
+    <span
+      className={cn(
+        "inline-block size-2 shrink-0 rounded-full",
+        value == null
+          ? "bg-muted-foreground/40"
+          : up
+            ? "bg-long"
+            : down
+              ? "bg-short"
+              : "bg-muted-foreground",
+      )}
+      aria-hidden="true"
+    />
+  );
+}
+
+function MtfRow({
+  tf,
+  rsi,
+  trend,
+  unavailableNote,
+}: {
+  tf: string;
+  rsi: number | null;
+  trend: string | null;
+  unavailableNote?: string;
+}) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-secondary/40 px-3 py-2">
+      <span className="flex items-center gap-2 text-sm font-semibold">
+        <TrendDot value={trend} />
+        {tf}
+      </span>
+      {unavailableNote ? (
+        <span className="text-xs text-muted-foreground">
+          Unavailable — {unavailableNote}
+        </span>
+      ) : (
+        <span className="flex items-center gap-3 text-xs">
+          <span className="text-muted-foreground">
+            RSI{" "}
+            <span className="font-mono font-semibold tabular-nums text-foreground">
+              {rsi != null ? rsi.toFixed(1) : "—"}
+            </span>
+          </span>
+          <span className={cn("min-w-16 text-right capitalize", trendTone(trend))}>
+            {trend ? trend : "Unavailable"}
+          </span>
+        </span>
+      )}
+    </div>
+  );
+}
+
+function TrendCell({ label, value }: { label: string; value?: string | null }) {
+  const tone = trendTone(value);
+  return (
+    <div className="rounded-md border border-border bg-secondary/40 p-3">
+      <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
+        {label}
+      </p>
+      <p className={cn("mt-1 text-sm font-medium capitalize", tone)}>
+        {value || "Unavailable"}
+      </p>
+    </div>
+  );
+}
+
 export default function CoinDetailPage() {
   const params = useParams<{ symbol: string }>();
   const rawSymbol = decodeURIComponent(params?.symbol || "");
@@ -60,10 +144,8 @@ export default function CoinDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const reqId = useRef(0);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const id = ++reqId.current;
-    setLoading(true);
-    setError(null);
     try {
       const [a, sigs] = await Promise.all([
         api.coinAnalysis(symbol),
@@ -76,18 +158,30 @@ export default function CoinDetailPage() {
         (s) => baseSymbol(s.symbol).toUpperCase() === symbol.toUpperCase(),
       );
       setSignal(match || null);
+      setError(null);
     } catch (err) {
       if (id !== reqId.current) return;
-      setError(err instanceof ApiError ? err.message : "Failed to load analysis");
+      setError(
+        err instanceof ApiError ? err.message : "Failed to load analysis",
+      );
     } finally {
       if (id === reqId.current) setLoading(false);
     }
-  };
+  }, [symbol]);
 
   useEffect(() => {
     if (!symbol) return;
+    // Defer the initial fetch to a macrotask so the effect body stays
+    // setState-free (react-hooks/set-state-in-effect).
+    const t = setTimeout(() => void load(), 0);
+    return () => clearTimeout(t);
+  }, [load, symbol]);
+
+  // Manual refresh shows the skeleton again (event handler, not an effect).
+  const refresh = () => {
+    setLoading(true);
     void load();
-  }, [symbol]);
+  };
 
   // For BTC/ETH we can show a live price too.
   const livePrices = useLivePrices();
@@ -113,7 +207,7 @@ export default function CoinDetailPage() {
             Back to Scanner
           </Link>
         </Button>
-        <Button variant="outline" size="sm" onClick={load} disabled={loading}>
+        <Button variant="outline" size="sm" onClick={refresh} disabled={loading}>
           <RefreshCw
             className={cn("size-3.5", loading && "animate-spin")}
             aria-hidden="true"
@@ -180,17 +274,7 @@ export default function CoinDetailPage() {
             {analysis?.trend_1h && (
               <span className="text-muted-foreground">
                 1h trend:{" "}
-                <span
-                  className={cn(
-                    analysis.trend_1h.toLowerCase().includes("up") ||
-                      analysis.trend_1h.toLowerCase().includes("bull")
-                      ? "text-long"
-                      : analysis.trend_1h.toLowerCase().includes("down") ||
-                          analysis.trend_1h.toLowerCase().includes("bear")
-                        ? "text-short"
-                        : "text-foreground",
-                  )}
-                >
+                <span className={trendTone(analysis.trend_1h)}>
                   {analysis.trend_1h}
                 </span>
               </span>
@@ -208,7 +292,7 @@ export default function CoinDetailPage() {
           <Skeleton className="h-64" />
         </div>
       ) : error ? (
-        <ErrorState message={error} onRetry={load} className="mt-6 py-8" />
+        <ErrorState message={error} onRetry={refresh} className="mt-6 py-8" />
       ) : analysis ? (
         <div className="mt-6 space-y-4">
           {/* Indicators */}
@@ -223,11 +307,13 @@ export default function CoinDetailPage() {
                   value: analysis.rsi_1h,
                   icon: Activity,
                   hint:
-                    analysis.rsi_1h >= 70
-                      ? "Overbought"
-                      : analysis.rsi_1h <= 30
-                        ? "Oversold"
-                        : "Neutral",
+                    analysis.rsi_1h == null
+                      ? "Data unavailable"
+                      : analysis.rsi_1h >= 70
+                        ? "Overbought"
+                        : analysis.rsi_1h <= 30
+                          ? "Oversold"
+                          : "Neutral",
                   gauge: analysis.rsi_1h,
                   tone: rsiTone(analysis.rsi_1h),
                 },
@@ -235,7 +321,10 @@ export default function CoinDetailPage() {
                   label: "RSI (4h)",
                   value: analysis.rsi_4h,
                   icon: Activity,
-                  hint: "Higher timeframe",
+                  hint:
+                    analysis.rsi_4h == null
+                      ? "Data unavailable"
+                      : "Higher timeframe",
                   gauge: analysis.rsi_4h,
                   tone: rsiTone(analysis.rsi_4h),
                 },
@@ -243,8 +332,13 @@ export default function CoinDetailPage() {
                   label: "ADX",
                   value: analysis.adx,
                   icon: TrendingUp,
-                  hint: analysis.adx >= 25 ? "Trending" : "Ranging",
-                  gauge: Math.min(100, analysis.adx * 2),
+                  hint:
+                    analysis.adx == null
+                      ? "Data unavailable"
+                      : analysis.adx >= 25
+                        ? "Trending"
+                        : "Ranging",
+                  gauge: analysis.adx == null ? null : Math.min(100, analysis.adx * 2),
                   tone: adxTone(analysis.adx),
                 },
                 {
@@ -252,7 +346,7 @@ export default function CoinDetailPage() {
                   value: analysis.atr,
                   icon: TrendingDown,
                   format: (v) => formatPrice(v),
-                  hint: "Volatility",
+                  hint: analysis.atr == null ? "Data unavailable" : "Volatility",
                 },
                 ...(analysis.macd
                   ? [
@@ -290,6 +384,39 @@ export default function CoinDetailPage() {
             />
           </section>
 
+          {/* Multi-timeframe overview */}
+          <section>
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Multi-Timeframe
+            </h2>
+            <Card className="py-4">
+              <CardHeader className="px-4 pb-1">
+                <CardTitle className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+                  <Layers className="size-3.5 text-primary" aria-hidden="true" />
+                  RSI &amp; Trend per timeframe
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="px-4 pt-2 space-y-2">
+                <MtfRow
+                  tf="15m"
+                  rsi={null}
+                  trend={null}
+                  unavailableNote="not collected by scanner"
+                />
+                <MtfRow
+                  tf="1h"
+                  rsi={analysis.rsi_1h}
+                  trend={analysis.trend_1h}
+                />
+                <MtfRow
+                  tf="4h"
+                  rsi={analysis.rsi_4h}
+                  trend={analysis.trend_4h}
+                />
+              </CardContent>
+            </Card>
+          </section>
+
           {/* SMC + Derivatives */}
           <section className="grid gap-4 lg:grid-cols-2">
             <SmcPanel smc={analysis.smc} />
@@ -323,12 +450,20 @@ export default function CoinDetailPage() {
               <CardContent className="px-4 pt-2 space-y-2 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">Direction</span>
-                  <DirectionBadge direction={signal?.direction} size="default" />
+                  {signal ? (
+                    <DirectionBadge direction={signal.direction} size="default" />
+                  ) : (
+                    <span className="text-xs text-muted-foreground">
+                      Unavailable
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">Confidence</span>
                   <span className="font-mono tabular-nums">
-                    {(signal?.confidence ?? 0).toFixed(0)}%
+                    {signal?.confidence != null
+                      ? `${signal.confidence.toFixed(0)}%`
+                      : "—"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
@@ -337,6 +472,12 @@ export default function CoinDetailPage() {
                     {signal?.risk_reward != null
                       ? `${signal.risk_reward.toFixed(2)}R`
                       : "—"}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Last signal</span>
+                  <span className="font-mono text-xs tabular-nums">
+                    {formatDateTime(analysis.last_signal_at ?? null)}
                   </span>
                 </div>
               </CardContent>
@@ -352,23 +493,4 @@ export default function CoinDetailPage() {
       )}
     </div>
   );
-
-  function TrendCell({ label, value }: { label: string; value?: string }) {
-    const v = (value || "").toLowerCase();
-    const tone = v.includes("up") || v.includes("bull")
-      ? "text-long"
-      : v.includes("down") || v.includes("bear")
-        ? "text-short"
-        : "text-muted-foreground";
-    return (
-      <div className="rounded-md border border-border bg-secondary/40 p-3">
-        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
-          {label}
-        </p>
-        <p className={cn("mt-1 text-sm font-medium capitalize", tone)}>
-          {value || "—"}
-        </p>
-      </div>
-    );
-  }
 }

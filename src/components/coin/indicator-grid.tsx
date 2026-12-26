@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -84,14 +85,23 @@ export function IndicatorGrid({ indicators, className }: IndicatorGridProps) {
               </div>
             </CardHeader>
             <CardContent className="px-4 pt-1">
-              <p
-                className={cn(
-                  "font-mono text-lg font-semibold tabular-nums",
-                  toneText(tone),
-                )}
-              >
-                {val ?? "—"}
-              </p>
+              {val != null ? (
+                <p
+                  className={cn(
+                    "font-mono text-lg font-semibold tabular-nums",
+                    toneText(tone),
+                  )}
+                >
+                  {val}
+                </p>
+              ) : (
+                <Badge
+                  variant="outline"
+                  className="border-border bg-muted font-medium text-muted-foreground"
+                >
+                  Unavailable
+                </Badge>
+              )}
               {ind.hint && (
                 <p className="mt-0.5 text-[11px] text-muted-foreground">
                   {ind.hint}

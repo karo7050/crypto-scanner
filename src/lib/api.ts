@@ -50,7 +50,11 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
     let detail = `HTTP ${res.status}`;
     try {
       const data = await res.json();
-      detail = data?.detail || data?.message || detail;
+      // Backend error payloads may use any of these fields:
+      // detail (legacy), error (scan/run, health), message, hint (guidance)
+      const msg =
+        data?.detail || data?.error || data?.message || detail;
+      detail = data?.hint ? `${msg} — ${data.hint}` : msg;
     } catch {
       /* ignore */
     }
@@ -62,8 +66,33 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
 
 // ---- Endpoints ----
 
+export interface HealthCheck {
+  status: "ok" | "degraded";
+  version: string;
+  time: string;
+  runtime: string;
+  checks: {
+    supabase: {
+      configured: boolean;
+      connected: boolean;
+      latency_ms: number | null;
+      error: string | null;
+    };
+    prices: {
+      ok: boolean;
+      source: string;
+      btc_price: number | null;
+      error: string | null;
+    };
+    github: {
+      configured: boolean;
+      hint: string | null;
+    };
+  };
+}
+
 export const api = {
-  health: () => fetchJson<{ status: string; version: string; time: string }>("/health"),
+  health: () => fetchJson<HealthCheck>("/health"),
 
   marketOverview: () => fetchJson<MarketOverview>("/market/overview"),
 

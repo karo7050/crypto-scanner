@@ -95,12 +95,17 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
-    onSelect(api)
+    // Subscribe to external embla events (setState inside callbacks is fine).
     api.on("reInit", onSelect)
     api.on("select", onSelect)
+    // Sync the initial scroll state without calling setState synchronously
+    // in the effect body.
+    const raf = requestAnimationFrame(() => onSelect(api))
 
     return () => {
-      api?.off("select", onSelect)
+      api.off("select", onSelect)
+      api.off("reInit", onSelect)
+      cancelAnimationFrame(raf)
     }
   }, [api, onSelect])
 

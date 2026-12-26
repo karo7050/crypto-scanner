@@ -1,8 +1,12 @@
-import { NextResponse } from "next/server";
+import { jsonCors, optionsCors } from "@/lib/cors";
 import { scannerData } from "@/lib/scanner-data";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
+
+export async function OPTIONS() {
+  return optionsCors();
+}
 
 export async function GET(
   _request: Request,
@@ -11,9 +15,9 @@ export async function GET(
   try {
     const { symbol } = await params;
     const data = await scannerData.coinAnalysis(symbol);
-    return NextResponse.json(data);
+    return jsonCors(data);
   } catch (err) {
-    return NextResponse.json(
+    return jsonCors(
       { error: err instanceof Error ? err.message : "Failed to load analysis" },
       { status: 500 },
     );

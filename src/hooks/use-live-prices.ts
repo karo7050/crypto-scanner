@@ -39,7 +39,7 @@ export function useLivePrices(pollIntervalMs = 5000) {
   const mountedRef = useRef(true);
 
   const applyPrices = useCallback(
-    (btc: number, eth: number, timestamp?: string) => {
+    (btc: number | null, eth: number | null, timestamp?: string) => {
       if (!mountedRef.current) return;
       setState((prev) => ({
         ...prev,

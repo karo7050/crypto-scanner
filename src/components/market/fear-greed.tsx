@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Flame, Frown, Smile, Meh } from "lucide-react";
@@ -57,11 +57,11 @@ export function FearGreed({
   longRatio,
   shortRatio,
 }: FearGreedProps) {
-  const [score, setScore] = useState<number>(50);
-
-  useEffect(() => {
-    setScore(computeScore(fundingRate, longRatio, shortRatio));
-  }, [fundingRate, longRatio, shortRatio]);
+  // Derive the score directly from props — no effect/state round-trip needed.
+  const score = useMemo(
+    () => computeScore(fundingRate, longRatio, shortRatio),
+    [fundingRate, longRatio, shortRatio],
+  );
 
   const meta = labelFor(score);
   const Icon =

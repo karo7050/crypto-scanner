@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -24,25 +24,33 @@ export default function NewsPage() {
   const [direction, setDirection] = useState<DirectionFilter>("ALL");
   const reqId = useRef(0);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const id = ++reqId.current;
-    setLoading(true);
-    setError(null);
     try {
       const data = await api.news(50);
       if (id !== reqId.current) return;
       setNews(data.news);
+      setError(null);
     } catch (err) {
       if (id !== reqId.current) return;
       setError(err instanceof ApiError ? err.message : "Failed to load news");
     } finally {
       if (id === reqId.current) setLoading(false);
     }
+  }, []);
+
+  // Manual refresh shows the skeleton again (event handler, not an effect).
+  const refresh = () => {
+    setLoading(true);
+    void load();
   };
 
   useEffect(() => {
-    void load();
-  }, []);
+    // Defer the initial fetch to a macrotask so the effect body stays
+    // setState-free (react-hooks/set-state-in-effect).
+    const t = setTimeout(() => void load(), 0);
+    return () => clearTimeout(t);
+  }, [load]);
 
   const filtered = useMemo(() => {
     let list = [...news];
@@ -88,7 +96,7 @@ export default function NewsPage() {
             Crypto headlines with impact &amp; direction classification.
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={load} disabled={loading}>
+        <Button variant="outline" size="sm" onClick={refresh} disabled={loading}>
           <RefreshCw
             className={cn("size-3.5", loading && "animate-spin")}
             aria-hidden="true"
@@ -147,7 +155,7 @@ export default function NewsPage() {
         ) : error ? (
           <ErrorState
             message={error}
-            onRetry={load}
+            onRetry={refresh}
             className="py-8"
           />
         ) : filtered.length === 0 ? (

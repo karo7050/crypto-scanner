@@ -4,6 +4,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import path from "node:path";
 import fs from "node:fs";
+import { jsonCors, optionsCors } from "@/lib/cors";
 
 const execFileAsync = promisify(execFile);
 
@@ -14,18 +15,21 @@ export const maxDuration = 60;
 /**
  * POST /api/v1/scan/run
  *
- * On serverless platforms (Netlify/Vercel) Python is not available, so this
- * endpoint triggers a GitHub Actions workflow dispatch via the GitHub API
- * instead. The workflow runs the scanner in a proper Ubuntu environment
- * and writes results to Supabase.
+ * On serverless platforms (Cloudflare Workers) Python is not available, so
+ * this endpoint triggers a GitHub Actions workflow dispatch via the GitHub
+ * API instead. The workflow runs the scanner on Ubuntu, writes results to
+ * Supabase and sends the Telegram report.
  *
- * For local development (where Python is available), it falls back to
- * running the scanner directly via child_process.
+ * Error handling policy (no more opaque HTTP 502 toasts):
+ * - GITHUB_TOKEN missing      -> 200 {status: "not_configured", hint}
+ * - GitHub rejects the token  -> 503 {status: "auth_error", error, hint}
+ * - Success                   -> 200 {status: "triggered", ...stats}
+ *
+ * NOTE: Do NOT read process.env at module scope on Cloudflare Workers.
+ * At global-scope initialization the bindings are not populated yet, so any
+ * value captured here would be empty forever. Read env inside the handler.
  */
 
-// NOTE: Do NOT read process.env at module scope on Cloudflare Workers.
-// At global-scope initialization the bindings are not populated yet, so any
-// value captured here would be empty forever. Read env inside the handler.
 const SCANNER_DIR = path.resolve(process.cwd(), "download/crypto_scanner");
 const SCANNER_SCRIPT = path.join(SCANNER_DIR, "run_scanner.py");
 
@@ -33,6 +37,20 @@ interface ScanSummary {
   total: number;
   longs: number;
   shorts: number;
+  active: number;
+  new_signals: number;
+}
+
+const EMPTY_STATS: ScanSummary = {
+  total: 0,
+  longs: 0,
+  shorts: 0,
+  active: 0,
+  new_signals: 0,
+};
+
+export async function OPTIONS() {
+  return optionsCors();
 }
 
 export async function POST() {
@@ -41,13 +59,14 @@ export async function POST() {
   const GITHUB_REPO = process.env.GITHUB_REPO || "karo7050/crypto-scanner";
   const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 
-  // Try GitHub Actions dispatch first (works on Netlify/Vercel)
+  // Try GitHub Actions dispatch first (works on Cloudflare Workers)
   if (GITHUB_TOKEN) {
     const result = await triggerGitHubActionsScan(GITHUB_REPO, GITHUB_TOKEN);
     if (result.success) {
       // Read current signal count from Supabase to return in response
       const stats = await readSignalStats();
-      return NextResponse.json({
+      console.log("[scan/run] dispatch ok", JSON.stringify({ repo: GITHUB_REPO }));
+      return jsonCors({
         status: "triggered",
         ...stats,
         message: "Scan triggered on GitHub Actions. Results will appear in ~5 minutes.",
@@ -55,13 +74,22 @@ export async function POST() {
       });
     }
 
-    return NextResponse.json(
+    // GitHub rejected the request (401/403 usually = token without
+    // `workflow` scope, or revoked token). Return a clean, actionable
+    // response instead of a bare 502 that the UI showed as "HTTP 502".
+    console.error(
+      "[scan/run] GitHub dispatch rejected",
+      JSON.stringify({ repo: GITHUB_REPO, github_status: result.status ?? null }),
+    );
+    return jsonCors(
       {
-        status: "error",
-        error: `GitHub API rejected the scan dispatch (HTTP ${result.status ?? "unknown"}). Check that GITHUB_TOKEN is valid and has Actions: read/write permission on ${GITHUB_REPO}.`,
+        status: "auth_error",
+        ...EMPTY_STATS,
+        error: `GitHub API rejected the scan dispatch (HTTP ${result.status ?? "unknown"}).`,
+        hint: `The GITHUB_TOKEN configured on this Worker was rejected. Generate a Personal Access Token (classic) with 'repo' AND 'workflow' scopes, then update the GITHUB_TOKEN secret: Cloudflare Dashboard -> Workers & Pages -> crypto-scanner -> Settings -> Variables and Secrets.`,
         github_status: result.status ?? null,
       },
-      { status: 502 },
+      { status: 503 },
     );
   }
 
@@ -70,14 +98,15 @@ export async function POST() {
     return await runLocalScan();
   }
 
-  return NextResponse.json(
-    {
-      status: "error",
-      error:
-        "Cannot trigger scan. Set GITHUB_TOKEN env var to use GitHub Actions, or run locally with Python.",
-    },
-    { status: 502 },
-  );
+  // No token and no local scanner: explain exactly what to configure.
+  // This is a configuration state, not a server fault -> 200 with status.
+  console.error("[scan/run] not configured: GITHUB_TOKEN missing and no local scanner");
+  return jsonCors({
+    status: "not_configured",
+    ...EMPTY_STATS,
+    message: "Scan trigger is not configured on this deployment.",
+    hint: "Add the GITHUB_TOKEN secret (PAT with repo + workflow scopes) to the Worker: Cloudflare Dashboard -> Workers & Pages -> crypto-scanner -> Settings -> Variables and Secrets.",
+  });
 }
 
 async function triggerGitHubActionsScan(
@@ -111,7 +140,7 @@ async function triggerGitHubActionsScan(
     }
 
     const text = await res.text();
-    console.error("[scan/run] GitHub API error:", res.status, text);
+    console.error("[scan/run] GitHub API error:", res.status, text.slice(0, 300));
     return { success: false, status: res.status };
   } catch (err) {
     console.error("[scan/run] GitHub dispatch failed:", err);
@@ -119,11 +148,11 @@ async function triggerGitHubActionsScan(
   }
 }
 
-async function readSignalStats(): Promise<ScanSummary & { active: number; new_signals: number }> {
+async function readSignalStats(): Promise<ScanSummary> {
   const url = process.env.SUPABASE_URL?.trim();
   const key = process.env.SUPABASE_SERVICE_KEY?.trim() || process.env.SUPABASE_ANON_KEY?.trim();
   if (!url || !key) {
-    return { total: 0, longs: 0, shorts: 0, active: 0, new_signals: 0 };
+    return EMPTY_STATS;
   }
 
   try {
@@ -135,7 +164,8 @@ async function readSignalStats(): Promise<ScanSummary & { active: number; new_si
       .limit(100);
 
     if (error || !data) {
-      return { total: 0, longs: 0, shorts: 0, active: 0, new_signals: 0 };
+      if (error) console.error("[scan/run] signals stats query error:", error.message);
+      return EMPTY_STATS;
     }
 
     const total = data.length;
@@ -145,7 +175,7 @@ async function readSignalStats(): Promise<ScanSummary & { active: number; new_si
 
     return { total, longs, shorts, active, new_signals: 0 };
   } catch {
-    return { total: 0, longs: 0, shorts: 0, active: 0, new_signals: 0 };
+    return EMPTY_STATS;
   }
 }
 
@@ -170,16 +200,17 @@ async function runLocalScan() {
 
     const stats = await readSignalStats();
     if (stderr && !stdout) {
-      return NextResponse.json(
+      return jsonCors(
         { status: "partial", ...stats, warning: "Scanner produced stderr" },
         { status: 202 },
       );
     }
-    return NextResponse.json({ status: "ok", ...stats });
+    return jsonCors({ status: "ok", ...stats });
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
+    console.error("[scan/run] local scan failed:", message);
     const stats = await readSignalStats();
-    return NextResponse.json(
+    return jsonCors(
       { status: "error", ...stats, error: message },
       { status: 502 },
     );

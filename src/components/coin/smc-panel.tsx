@@ -14,7 +14,7 @@ interface SmcPanelProps {
   smc?: SmcData | null;
 }
 
-function directionMeta(direction?: string) {
+function directionMeta(direction?: string | null) {
   const v = (direction || "").toUpperCase();
   if (v === "BULLISH" || v === "LONG" || v === "UP") {
     return { label: "Bullish", tone: "text-long", Icon: ArrowUpRight, bg: "bg-long" };
@@ -22,15 +22,25 @@ function directionMeta(direction?: string) {
   if (v === "BEARISH" || v === "SHORT" || v === "DOWN") {
     return { label: "Bearish", tone: "text-short", Icon: ArrowDownRight, bg: "bg-short" };
   }
-  return { label: v || "Neutral", tone: "text-muted-foreground", Icon: Minus, bg: "bg-muted" };
+  if (!v) {
+    // No data from the backend — never guess a direction.
+    return { label: "Unavailable", tone: "text-muted-foreground", Icon: Minus, bg: "bg-muted" };
+  }
+  return { label: v, tone: "text-muted-foreground", Icon: Minus, bg: "bg-muted" };
 }
 
 export function SmcPanel({ smc }: SmcPanelProps) {
   const meta = directionMeta(smc?.direction);
   const Icon = meta.Icon;
-  const score = smc?.score ?? 0;
+  const score = smc?.score ?? null;
   // Score is typically in range -100..100 or 0..100; normalize for display.
-  const pct = Math.max(0, Math.min(100, Math.abs(score) > 1 ? Math.abs(score) : score * 100));
+  const pct =
+    score != null
+      ? Math.max(
+          0,
+          Math.min(100, Math.abs(score) > 1 ? Math.abs(score) : score * 100),
+        )
+      : null;
 
   return (
     <Card>
@@ -56,7 +66,7 @@ export function SmcPanel({ smc }: SmcPanelProps) {
               Score
             </p>
             <p className={cn("mt-1 font-mono text-lg font-semibold tabular-nums", meta.tone)}>
-              {score.toFixed(1)}
+              {score != null ? score.toFixed(1) : "—"}
             </p>
           </div>
         </div>
@@ -68,12 +78,21 @@ export function SmcPanel({ smc }: SmcPanelProps) {
             <span>Bullish</span>
           </div>
           <div className="relative mt-1 h-2 w-full overflow-hidden rounded-full bg-gradient-to-r from-short via-muted to-long">
-            <div
-              className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-foreground shadow"
-              style={{ left: `${pct}%` }}
-              aria-hidden="true"
-            />
+            {pct != null ? (
+              <div
+                className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-foreground shadow"
+                style={{ left: `${pct}%` }}
+                aria-hidden="true"
+              />
+            ) : (
+              <span className="sr-only">SMC score unavailable</span>
+            )}
           </div>
+          {pct == null && (
+            <p className="mt-1 text-[10px] text-muted-foreground">
+              Score unavailable
+            </p>
+          )}
         </div>
 
         <div className="grid grid-cols-2 gap-3">
@@ -96,11 +115,12 @@ function StructureCell({
   full?: boolean;
 }) {
   const meta = directionMeta(value);
+  const unavailable = value == null || value === "";
   return (
     <div className={cn("rounded-md border border-border bg-secondary/40 p-3", full && "col-span-2")}>
       <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className={cn("mt-1 text-sm font-medium", value ? meta.tone : "text-muted-foreground")}>
-        {value ? meta.label : "—"}
+      <p className={cn("mt-1 text-sm font-medium", unavailable ? "text-muted-foreground" : meta.tone)}>
+        {unavailable ? "Unavailable" : meta.label}
       </p>
     </div>
   );

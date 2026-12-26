@@ -43,6 +43,20 @@ export function formatRatio(value: number | null | undefined): string {
   return value.toFixed(2);
 }
 
+/**
+ * Tone for a signed numeric metric.
+ * Returns "default" (neutral) when the value is missing so the UI never
+ * guesses a bullish/bearish direction from fabricated data.
+ */
+export function signTone(
+  value: number | null | undefined,
+): "long" | "short" | "default" {
+  if (value == null || Number.isNaN(value)) return "default";
+  if (value > 0) return "long";
+  if (value < 0) return "short";
+  return "default";
+}
+
 /** Format a relative time string from an ISO timestamp. */
 export function timeAgo(iso: string | null | undefined): string {
   if (!iso) return "—";

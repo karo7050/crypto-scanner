@@ -10,8 +10,10 @@ export function SiteFooter() {
             <Activity className="size-3.5" aria-hidden="true" />
           </span>
           <span>
-            <span className="font-medium text-foreground">KARO</span> Crypto
-            Intelligence
+            <span className="font-medium text-foreground">MarketPlus</span>{" "}
+            <span className="hidden sm:inline">
+              Smart Crypto Market Intelligence
+            </span>
           </span>
         </div>
         <p className="text-center sm:text-right">

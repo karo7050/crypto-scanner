@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Newspaper, ChevronRight, CircleAlert } from "lucide-react";
@@ -55,25 +55,27 @@ export function NewsTicker() {
   const [error, setError] = useState<string | null>(null);
   const reqId = useRef(0);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const id = ++reqId.current;
-    setLoading(true);
-    setError(null);
     try {
       const data = await api.news(30);
       if (id !== reqId.current) return;
       setNews(data.news);
+      setError(null);
     } catch (err) {
       if (id !== reqId.current) return;
       setError(err instanceof ApiError ? err.message : "Failed to load news");
     } finally {
       if (id === reqId.current) setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    void load();
-  }, []);
+    // Defer the initial fetch to a macrotask so the effect body stays
+    // setState-free (react-hooks/set-state-in-effect).
+    const t = setTimeout(() => void load(), 0);
+    return () => clearTimeout(t);
+  }, [load]);
 
   if (loading) {
     return (

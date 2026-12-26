@@ -1,16 +1,17 @@
 // ====== Shared TypeScript types for Crypto Intelligence Dashboard ======
 
 export interface MarketOverview {
-  btc_price: number;
-  btc_change_24h: number;
-  eth_price: number;
-  eth_change_24h: number;
-  btc_funding: number;
-  btc_oi: number;
+  btc_price: number | null;
+  btc_change_24h: number | null;
+  eth_price: number | null;
+  eth_change_24h: number | null;
+  btc_funding: number | null;
+  btc_oi: number | null;
   btc_ls_ratio: {
-    long: number;
-    short: number;
+    long: number | null;
+    short: number | null;
   };
+  price_source?: string;
   timestamp?: string;
 }
 
@@ -45,32 +46,33 @@ export interface CoinsResponse {
 }
 
 export interface DerivativesData {
-  oi: number;
-  oi_change: number;
-  funding: number;
-  long_ratio: number;
-  short_ratio: number;
-  liquidations_long: number;
-  liquidations_short: number;
+  oi: number | null;
+  oi_change: number | null;
+  funding: number | null;
+  long_ratio: number | null;
+  short_ratio: number | null;
+  liquidations_long: number | null;
+  liquidations_short: number | null;
 }
 
 export interface SmcData {
-  direction: string;
-  score: number;
-  bos?: string;
-  choch?: string;
-  structure?: string;
+  direction: string | null;
+  score: number | null;
+  bos?: string | null;
+  choch?: string | null;
+  structure?: string | null;
 }
 
 export interface CoinAnalysis {
   symbol: string;
-  price: number;
-  rsi_1h: number;
-  rsi_4h: number;
-  adx: number;
-  atr: number;
-  trend_1h: string;
-  trend_4h: string;
+  price: number | null;
+  price_source?: string;
+  rsi_1h: number | null;
+  rsi_4h: number | null;
+  adx: number | null;
+  atr: number | null;
+  trend_1h: string | null;
+  trend_4h: string | null;
   macd?: {
     macd: number;
     signal: number;
@@ -78,6 +80,7 @@ export interface CoinAnalysis {
   };
   smc: SmcData;
   derivatives: DerivativesData;
+  last_signal_at?: string | null;
   timestamp?: string;
 }
 
@@ -147,6 +150,11 @@ export interface ScanResult {
   total: number;
   longs: number;
   shorts: number;
+  active?: number;
+  message?: string;
+  error?: string;
+  hint?: string;
+  workflow_url?: string;
 }
 
 export interface LivePriceMessage {

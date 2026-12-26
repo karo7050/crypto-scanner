@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import {
   Card,
@@ -74,7 +75,47 @@ const FILTERS: FilterDef[] = [
   { key: "high-volume", label: "High Volume", hint: "Above-median volume" },
 ];
 
+function SortHeader({
+  label,
+  sort,
+  sortKey,
+  sortDir,
+  onSort,
+}: {
+  label: string;
+  sort?: SortKey;
+  sortKey: SortKey;
+  sortDir: "asc" | "desc";
+  onSort: (key: SortKey) => void;
+}) {
+  const active = sort != null && sortKey === sort;
+  return (
+    <button
+      type="button"
+      onClick={sort ? () => onSort(sort) : undefined}
+      className={cn(
+        "inline-flex items-center gap-1 text-xs font-medium uppercase tracking-wide transition-colors",
+        active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+      )}
+      disabled={!sort}
+    >
+      {label}
+      {sort &&
+        (active ? (
+          sortDir === "asc" ? (
+            <ArrowUp className="size-3" />
+          ) : (
+            <ArrowDown className="size-3" />
+          )
+        ) : (
+          <ArrowUpDown className="size-3 opacity-50" />
+        ))}
+    </button>
+  );
+}
+
 export default function ScannerPage() {
+  const router = useRouter();
   const [coins, setCoins] = useState<CoinRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -84,25 +125,33 @@ export default function ScannerPage() {
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
   const reqId = useRef(0);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const id = ++reqId.current;
-    setLoading(true);
-    setError(null);
     try {
       const data = await api.coins();
       if (id !== reqId.current) return;
       setCoins(data.coins);
+      setError(null);
     } catch (err) {
       if (id !== reqId.current) return;
       setError(err instanceof ApiError ? err.message : "Failed to load coins");
     } finally {
       if (id === reqId.current) setLoading(false);
     }
+  }, []);
+
+  // Manual refresh shows the skeleton again (event handler, not an effect).
+  const refresh = () => {
+    setLoading(true);
+    void load();
   };
 
   useEffect(() => {
-    void load();
-  }, []);
+    // Defer the initial fetch to a macrotask so the effect body stays
+    // setState-free (react-hooks/set-state-in-effect).
+    const t = setTimeout(() => void load(), 0);
+    return () => clearTimeout(t);
+  }, [load]);
 
   // Derived stats for filtering
   const volumeMedian = useMemo(() => {
@@ -148,7 +197,7 @@ export default function ScannerPage() {
         break;
     }
 
-    // Sort
+    // Sort (missing values sort as 0 and render as "—")
     const getVal = (c: CoinRow): number => {
       switch (sortKey) {
         case "symbol":
@@ -192,41 +241,6 @@ export default function ScannerPage() {
     }
   };
 
-  const SortHeader = ({
-    label,
-    sort,
-    className,
-  }: {
-    label: string;
-    sort?: SortKey;
-    className?: string;
-  }) => {
-    const active = sort && sortKey === sort;
-    return (
-      <button
-        type="button"
-        onClick={sort ? () => toggleSort(sort) : undefined}
-        className={cn(
-          "inline-flex items-center gap-1 text-xs font-medium uppercase tracking-wide transition-colors",
-          active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-        )}
-        disabled={!sort}
-      >
-        {label}
-        {sort &&
-          (active ? (
-            sortDir === "asc" ? (
-              <ArrowUp className="size-3" />
-            ) : (
-              <ArrowDown className="size-3" />
-            )
-          ) : (
-            <ArrowUpDown className="size-3 opacity-50" />
-          ))}
-      </button>
-    );
-  };
-
   const stats = useMemo(() => {
     const longs = coins.filter((c) => c.direction?.toUpperCase() === "LONG").length;
     const shorts = coins.filter((c) => c.direction?.toUpperCase() === "SHORT").length;
@@ -250,7 +264,7 @@ export default function ScannerPage() {
             Multi-timeframe technical scan across the top market-cap universe.
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={load} disabled={loading}>
+        <Button variant="outline" size="sm" onClick={refresh} disabled={loading}>
           <RefreshCw
             className={cn("size-3.5", loading && "animate-spin")}
             aria-hidden="true"
@@ -335,7 +349,7 @@ export default function ScannerPage() {
             </div>
           ) : error ? (
             <div className="p-4">
-              <ErrorState message={error} onRetry={load} />
+              <ErrorState message={error} onRetry={refresh} />
             </div>
           ) : filtered.length === 0 ? (
             <EmptyState
@@ -350,26 +364,26 @@ export default function ScannerPage() {
                 <TableHeader className="sticky top-0 z-10 bg-card">
                   <TableRow className="hover:bg-transparent">
                     <TableHead className="w-[120px]">
-                      <SortHeader label="Symbol" sort="symbol" />
+                      <SortHeader label="Symbol" sort="symbol" sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} />
                     </TableHead>
                     <TableHead className="text-right">
-                      <SortHeader label="Price" sort="price" />
+                      <SortHeader label="Price" sort="price" sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} />
                     </TableHead>
                     <TableHead className="text-right">
-                      <SortHeader label="24h %" sort="change_24h" />
+                      <SortHeader label="24h %" sort="change_24h" sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} />
                     </TableHead>
                     <TableHead className="text-right hidden md:table-cell">
-                      <SortHeader label="Volume" sort="volume_24h" />
+                      <SortHeader label="Volume" sort="volume_24h" sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} />
                     </TableHead>
                     <TableHead className="text-right">
-                      <SortHeader label="RSI" sort="rsi_1h" />
+                      <SortHeader label="RSI" sort="rsi_1h" sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} />
                     </TableHead>
                     <TableHead className="text-right hidden sm:table-cell">
-                      <SortHeader label="ADX" sort="adx" />
+                      <SortHeader label="ADX" sort="adx" sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} />
                     </TableHead>
                     <TableHead>Signal</TableHead>
                     <TableHead className="text-right">
-                      <SortHeader label="Conf." sort="confidence" />
+                      <SortHeader label="Conf." sort="confidence" sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} />
                     </TableHead>
                   </TableRow>
                 </TableHeader>
@@ -382,11 +396,7 @@ export default function ScannerPage() {
                       <TableRow
                         key={`${coin.symbol}-${coin.created_at}`}
                         className="cursor-pointer"
-                        onClick={() => {
-                          if (typeof window !== "undefined") {
-                            window.location.href = href;
-                          }
-                        }}
+                        onClick={() => router.push(href)}
                       >
                         <TableCell className="font-medium">
                           <Link

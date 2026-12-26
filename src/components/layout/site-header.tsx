@@ -70,17 +70,17 @@ export function SiteHeader() {
         <Link
           href="/"
           className="flex items-center gap-2.5 shrink-0"
-          aria-label="KARO Crypto Intelligence home"
+          aria-label="MarketPlus home"
         >
           <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <Activity className="size-5" aria-hidden="true" />
           </span>
           <span className="hidden sm:flex flex-col leading-none">
             <span className="text-sm font-semibold tracking-tight">
-              KARO
+              MarketPlus
             </span>
             <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-              Crypto Intelligence
+              Smart Crypto Market Intelligence
             </span>
           </span>
         </Link>
@@ -118,7 +118,12 @@ export function SiteHeader() {
                   <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
                     <Activity className="size-4" aria-hidden="true" />
                   </span>
-                  KARO
+                  <span className="flex flex-col leading-none">
+                    MarketPlus
+                    <span className="mt-1 text-[9px] font-normal uppercase tracking-wider text-muted-foreground">
+                      Smart Crypto Market Intelligence
+                    </span>
+                  </span>
                 </SheetTitle>
               </SheetHeader>
               <div className="mt-4 flex flex-col gap-1 px-2">

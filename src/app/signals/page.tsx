@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
   Card,
@@ -40,10 +40,8 @@ export default function SignalsPage() {
   const [dirFilter, setDirFilter] = useState<DirectionFilter>("ALL");
   const reqId = useRef(0);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const id = ++reqId.current;
-    setLoading(true);
-    setError(null);
     try {
       const [act, rec, p] = await Promise.all([
         api.activeSignals().catch(() => ({ signals: [] as Signal[], count: 0 })),
@@ -54,17 +52,27 @@ export default function SignalsPage() {
       setActive(act.signals);
       setRecent(rec.signals);
       setPerf(p);
+      setError(null);
     } catch (err) {
       if (id !== reqId.current) return;
       setError(err instanceof ApiError ? err.message : "Failed to load signals");
     } finally {
       if (id === reqId.current) setLoading(false);
     }
+  }, []);
+
+  // Manual refresh shows the skeleton again (event handler, not an effect).
+  const refresh = () => {
+    setLoading(true);
+    void load();
   };
 
   useEffect(() => {
-    void load();
-  }, []);
+    // Defer the initial fetch to a macrotask so the effect body stays
+    // setState-free (react-hooks/set-state-in-effect).
+    const t = setTimeout(() => void load(), 0);
+    return () => clearTimeout(t);
+  }, [load]);
 
   const filterByDirection = (list: Signal[]) => {
     if (dirFilter === "ALL") return list;
@@ -96,7 +104,7 @@ export default function SignalsPage() {
             Active setups, recent history and overall performance.
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={load} disabled={loading}>
+        <Button variant="outline" size="sm" onClick={refresh} disabled={loading}>
           <RefreshCw
             className={cn("size-3.5", loading && "animate-spin")}
             aria-hidden="true"
@@ -172,7 +180,7 @@ export default function SignalsPage() {
                     </div>
                   ) : error ? (
                     <div className="p-4">
-                      <ErrorState message={error} onRetry={load} />
+                      <ErrorState message={error} onRetry={refresh} />
                     </div>
                   ) : activeFiltered.length === 0 ? (
                     <EmptyState
@@ -209,7 +217,7 @@ export default function SignalsPage() {
                     </div>
                   ) : error ? (
                     <div className="p-4">
-                      <ErrorState message={error} onRetry={load} />
+                      <ErrorState message={error} onRetry={refresh} />
                     </div>
                   ) : recentFiltered.length === 0 ? (
                     <EmptyState

@@ -1,0 +1,60 @@
+name: Deploy MarketPlus to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "wrangler.jsonc"
+      - "open-next.config.ts"
+      - ".github/workflows/deploy-cloudflare.yml"
+  workflow_dispatch:
+
+# One deploy at a time; do not cancel a running deploy
+concurrency:
+  group: deploy-marketplus-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+      deployments: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build OpenNext bundle
+        run: npm run build:cloudflare
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: Deployment summary
+        run: |
+          echo "### MarketPlus deployed to Cloudflare Workers" >> $GITHUB_STEP_SUMMARY
+          echo "Worker: \`marketplus\`" >> $GITHUB_STEP_SUMMARY
+          echo "URL: https://marketplus.<account-subdomain>.workers.dev" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Required Worker secrets** (Cloudflare Dashboard → Workers & Pages → marketplus → Settings → Variables and Secrets):" >> $GITHUB_STEP_SUMMARY
+          echo "- SUPABASE_URL" >> $GITHUB_STEP_SUMMARY
+          echo "- SUPABASE_SERVICE_KEY" >> $GITHUB_STEP_SUMMARY
+          echo "- GITHUB_TOKEN (PAT with repo + workflow scopes)" >> $GITHUB_STEP_SUMMARY

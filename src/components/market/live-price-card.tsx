@@ -8,8 +8,8 @@ import { formatPrice, formatPercent } from "@/lib/format";
 
 interface LivePriceCardProps {
   symbol: "BTC" | "ETH";
-  /** Initial change_24h value coming from server-side render. */
-  initialChange24h?: number;
+  /** Initial change_24h value coming from the market overview (null = unavailable). */
+  initialChange24h?: number | null;
 }
 
 /**
@@ -48,8 +48,9 @@ export function LivePriceCard({ symbol, initialChange24h }: LivePriceCardProps) 
     };
   }, []);
 
-  const change = initialChange24h ?? 0;
-  const isUp = change >= 0;
+  const change = initialChange24h ?? null;
+  const hasChange = change != null;
+  const isUp = (change ?? 0) > 0;
   const Icon = symbol === "BTC" ? Bitcoin : Hexagon;
   const symbolColor = symbol === "BTC" ? "text-amber-400" : "text-sky-400";
 
@@ -111,7 +112,11 @@ export function LivePriceCard({ symbol, initialChange24h }: LivePriceCardProps) 
           <p
             className={cn(
               "mt-1 font-mono text-sm tabular-nums",
-              isUp ? "text-long" : "text-short",
+              !hasChange
+                ? "text-muted-foreground"
+                : isUp
+                  ? "text-long"
+                  : "text-short",
             )}
           >
             {formatPercent(change)}{" "}
