@@ -314,7 +314,14 @@ async function fetchBinanceTicker(binSymbol: string): Promise<Ticker | null> {
     const res = await fetchWithTimeout(
       `${host}/api/v3/ticker/24hr?symbol=${encodeURIComponent(binSymbol)}`,
     );
-    if (!res || !res.ok) continue;
+    if (!res) {
+      console.error("[scanner-data] binance fetch-failed:", host);
+      continue;
+    }
+    if (!res.ok) {
+      console.error("[scanner-data] binance status:", res.status, host);
+      continue;
+    }
     try {
       const j = (await res.json()) as {
         lastPrice?: string;
@@ -338,13 +345,89 @@ async function fetchBinanceTicker(binSymbol: string): Promise<Ticker | null> {
   return null;
 }
 
+// Bybit spot ticker — same exchange the scanner uses, so prices stay
+// consistent between the scanner pipeline and the dashboard.
+async function fetchBybitTicker(binSymbol: string): Promise<Ticker | null> {
+  const res = await fetchWithTimeout(
+    `https://api.bybit.com/v5/market/tickers?category=spot&symbol=${encodeURIComponent(binSymbol)}`,
+  );
+  if (!res) {
+    console.error("[scanner-data] bybit fetch-failed");
+    return null;
+  }
+  if (!res.ok) {
+    console.error("[scanner-data] bybit status:", res.status);
+    return null;
+  }
+  try {
+    const j = (await res.json()) as {
+      retCode?: number;
+      result?: {
+        list?: Array<{ lastPrice?: string; price24hPcnt?: string; turnover24h?: string }>;
+      };
+    };
+    const row = j.result?.list?.[0];
+    const price = parseFloat(row?.lastPrice ?? "");
+    if (j.retCode !== 0 || !Number.isFinite(price) || price <= 0) return null;
+    const pctRaw = parseFloat(row?.price24hPcnt ?? "");
+    const volRaw = parseFloat(row?.turnover24h ?? "");
+    return {
+      price,
+      // Bybit reports the 24h change as a fraction (0.0123 = +1.23%)
+      change24h: Number.isFinite(pctRaw) ? pctRaw * 100 : null,
+      quoteVolume: Number.isFinite(volRaw) ? volRaw : null,
+      source: "bybit",
+    };
+  } catch {
+    return null;
+  }
+}
+
+// Coinbase public stats (USD pairs). Second-line fallback for the majors.
+async function fetchCoinbaseTicker(binSymbol: string): Promise<Ticker | null> {
+  const m = binSymbol.match(/^([A-Z0-9]+)USDT?$/);
+  if (!m) return null;
+  const base = m[1];
+  const res = await fetchWithTimeout(
+    `https://api.exchange.coinbase.com/products/${encodeURIComponent(base)}-USD/stats`,
+  );
+  if (!res) {
+    console.error("[scanner-data] coinbase fetch-failed");
+    return null;
+  }
+  if (!res.ok) {
+    console.error("[scanner-data] coinbase status:", res.status);
+    return null;
+  }
+  try {
+    const j = (await res.json()) as { open?: string; last?: string };
+    const last = parseFloat(j.last ?? "");
+    const open = parseFloat(j.open ?? "");
+    if (!Number.isFinite(last) || last <= 0) return null;
+    const change =
+      Number.isFinite(last) && Number.isFinite(open) && open > 0
+        ? ((last - open) / open) * 100
+        : null;
+    return { price: last, change24h: change, quoteVolume: null, source: "coinbase" };
+  } catch {
+    return null;
+  }
+}
+
 async function fetchCoingeckoTicker(base: string): Promise<Ticker | null> {
   const id = COINGECKO_IDS[base.toUpperCase()];
   if (!id) return null;
   const res = await fetchWithTimeout(
     `https://api.coingecko.com/api/v3/simple/price?ids=${id}&vs_currencies=usd&include_24hr_change=true`,
   );
-  if (!res || !res.ok) return null;
+  if (!res) {
+    console.error("[scanner-data] coingecko fetch-failed");
+    return null;
+  }
+  if (!res.ok) {
+    console.error("[scanner-data] coingecko status:", res.status);
+    return null;
+  }
   try {
     const j = (await res.json()) as Record<string, { usd?: number; usd_24h_change?: number }>;
     const entry = j[id];
@@ -373,6 +456,12 @@ async function getTicker(symbol: string): Promise<Ticker | null> {
   const base = key.split("/")[0];
 
   let data: Ticker | null = await fetchBinanceTicker(binSymbol);
+  if (!data) {
+    data = await fetchBybitTicker(binSymbol);
+  }
+  if (!data) {
+    data = await fetchCoinbaseTicker(binSymbol);
+  }
   if (!data) {
     data = await fetchCoingeckoTicker(base);
   }
