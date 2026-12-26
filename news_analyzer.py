@@ -91,7 +91,7 @@ class NewsAnalyzer:
     def _fetch_rss(cls, url: str, source: str, max_items: int) -> List[Dict]:
         """دریافت و parse یک RSS feed"""
         resp = requests.get(url, timeout=15, headers={
-            'User-Agent': 'Mozilla/5.0 (compatible; CryptoScanner/1.0)'
+            'User-Agent': 'Mozilla/5.0 (compatible; MarketPlus/2.1)'
         })
         if resp.status_code != 200:
             return []

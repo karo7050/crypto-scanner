@@ -86,7 +86,7 @@ export async function POST() {
         status: "auth_error",
         ...EMPTY_STATS,
         error: `GitHub API rejected the scan dispatch (HTTP ${result.status ?? "unknown"}).`,
-        hint: `The GITHUB_TOKEN configured on this Worker was rejected. Generate a Personal Access Token (classic) with 'repo' AND 'workflow' scopes, then update the GITHUB_TOKEN secret: Cloudflare Dashboard -> Workers & Pages -> crypto-scanner -> Settings -> Variables and Secrets.`,
+        hint: `The GITHUB_TOKEN configured on this Worker was rejected. Generate a Personal Access Token (classic) with 'repo' AND 'workflow' scopes, then update the GITHUB_TOKEN secret: Cloudflare Dashboard -> Workers & Pages -> marketplus -> Settings -> Variables and Secrets.`,
         github_status: result.status ?? null,
       },
       { status: 503 },
@@ -105,7 +105,7 @@ export async function POST() {
     status: "not_configured",
     ...EMPTY_STATS,
     message: "Scan trigger is not configured on this deployment.",
-    hint: "Add the GITHUB_TOKEN secret (PAT with repo + workflow scopes) to the Worker: Cloudflare Dashboard -> Workers & Pages -> crypto-scanner -> Settings -> Variables and Secrets.",
+    hint: "Add the GITHUB_TOKEN secret (PAT with repo + workflow scopes) to the Worker: Cloudflare Dashboard -> Workers & Pages -> marketplus -> Settings -> Variables and Secrets.",
   });
 }
 
